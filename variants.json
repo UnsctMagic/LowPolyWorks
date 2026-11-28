@@ -874,5 +874,19 @@
         "label": "Hero"
       }
     ]
+  },
+  {
+    "id": "nurgling-of-nurgle",
+    "name": "Nurgling of Nurgle",
+    "variants": [
+      {
+        "id": "nurgling-of-nurgle",
+        "label": "Little Unclean One"
+      },
+      {
+        "id": "nurgling-of-nurgle-one-eyed-knight",
+        "label": "One Eyed Knight"
+      }
+    ]
   }
 ]
