@@ -2,8 +2,10 @@
 import {createViewer} from '/viewer.js';
 const rows=await fetch('/catalogue.json').then(r=>r.json()),armies=await fetch('/armies.json').then(r=>r.json()),groups=await fetch('/variants.json').then(r=>r.json());
 const selected=new URLSearchParams(location.search).get('models')?.split(',');
+if(selected?.some(id=>id==='nurgling-of-nurgle'||id==='nurgling-of-nurgle-one-eyed-knight'))for(const id of ['nurgling-of-nurgle','nurgling-of-nurgle-one-eyed-knight'])if(!selected.includes(id))selected.push(id);
 const frames=new Map();
 function referenceRow(row){
+ if(row.id==='nurgling-of-nurgle-one-eyed-knight')return rows.find(r=>r.id==='nurgling-of-nurgle');
  const unit=row.id.endsWith('-hero')&&rows.find(r=>r.id===row.id.slice(0,-5));
  if(unit)return unit;
  const group=groups.find(group=>group.variants.some(v=>v.id===row.id)),variant=group?.variants.find(v=>v.id===row.id);
