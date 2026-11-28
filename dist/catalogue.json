@@ -37808,7 +37808,7 @@
     ],
     "bytes": 120507,
     "sha256": "02e546e698a2433496f44242bac6100258bfff8a71b0f2c2029178011e251d81",
-    "imageVersion": "20261128-nurglings-shared-frame",
+    "imageVersion": "20261128-nurglings-6cb0e98b",
     "searchDescription": "Little Unclean One, a Nurgling of Nurgle variation for Warcraft III Classic."
   },
   {
@@ -37947,9 +37947,9 @@
       "Portrait Talk - 2",
       "Portrait Talk - 1"
     ],
-    "bytes": 144471,
-    "sha256": "2bc59733d4ef8c36b96ca10259ddf06a159a88618159abe173c79889cac25db7",
-    "imageVersion": "20261128-nurglings-shared-frame",
+    "bytes": 144375,
+    "sha256": "6cb0e98b522d826ead64275fb0f2adca2c3dbddc67be5a5a10b512e68237615e",
+    "imageVersion": "20261128-nurglings-6cb0e98b",
     "searchDescription": "One Eyed Knight, a Nurgling of Nurgle variation for Warcraft III Classic."
   }
 ]
