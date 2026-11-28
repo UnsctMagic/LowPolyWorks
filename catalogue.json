@@ -37808,7 +37808,7 @@
     ],
     "bytes": 120507,
     "sha256": "02e546e698a2433496f44242bac6100258bfff8a71b0f2c2029178011e251d81",
-    "imageVersion": "20261128-nurglings-6cb0e98b",
+    "imageVersion": "20261128-spoon-gladiator-shared",
     "searchDescription": "Little Unclean One, a Nurgling of Nurgle variation for Warcraft III Classic."
   },
   {
@@ -37949,7 +37949,245 @@
     ],
     "bytes": 144375,
     "sha256": "6cb0e98b522d826ead64275fb0f2adca2c3dbddc67be5a5a10b512e68237615e",
-    "imageVersion": "20261128-nurglings-6cb0e98b",
+    "imageVersion": "20261128-spoon-gladiator-shared",
     "searchDescription": "One Eyed Knight, a Nurgling of Nurgle variation for Warcraft III Classic."
+  },
+  {
+    "id": "nurgling-of-nurgle-spoon-gladiator",
+    "file": "WH_DOC_NurglingV301.mdx",
+    "name": "Spoon Gladiator",
+    "army": "demons-of-chaos",
+    "description": "Nurglings are Lesser Daemons of Nurgle that are the very image of Father Nurgle himself, having friendly, mischievous faces and bloated, green bodies fitted with disproportionate limbs. The only difference is their size; a Nurgling is no taller than a foot high.\n\nEven as disgusting as they are, nothing compares to how they are often created. A Nurgling grows in the rotting flesh of a Greater Daemon of the Plague Lord, a Great Unclean One. Like infants, they feed on the nutrients of the mother, though in this case, it is the rancid milk of pestilence. In time, a diet of filth enables the Nurgling to grow large enough to allow it to eat its way out of the Greater Daemon's wet innards, born to whatever horrid existence it faces. These foul things inhabit the bodies of larger Daemons, preferably the Great Unclean Ones who spawn them. They creep into the crevices, burying themselves beneath the diseased flab of the larger Daemons' bulky forms and suckle on the cancerous wounds that weep foul pus.\n\nWhile covering their host, they jockey for the favour of their master, purring with pleasure when caressed or squealing with delight when offered a choice morsel of flesh. Queerly, Great Unclean Ones tend to see these vermin as their children. They coddle them, coo at them, and caress them, showering them with affection -- though such endearments are no obstacle to the Greater Daemon's tantrums and bottomless hunger. Many Nurglings rot away, get caught between the Greater Daemon's prodigious toes, or are dissolved in its gastric juices.\n\n— Warhammer Fantasy Roleplay 2nd Edition: Tome of Corruption (RPG), p. 226",
+    "credits": "Model Base - Warhammer Nurgling by Credits unknown\n\nFound on Ninja, reworked and retextured by UnsanctionedMagic\n\nPortrait/Death animations - Abomination by johnwar and Blizzard Entertainment\n\nHelm - Infernal Gladiator Helmet by Blood Raven",
+    "authors": [
+      {
+        "name": "UnsanctionedMagic",
+        "url": "https://xgm.guru/user/UnsanctMagic"
+      }
+    ],
+    "creditLinks": [
+      {
+        "text": "Warhammer Nurgling",
+        "url": "https://wc3.ninja/models/4104441#d=805.3&y=0.000&p=0.300&tx=0.0&ty=0.0&tz=100.0"
+      },
+      {
+        "text": "Ninja",
+        "url": "https://wc3.ninja/models/4104441"
+      },
+      {
+        "text": "UnsanctionedMagic",
+        "url": "https://xgm.guru/user/UnsanctMagic"
+      },
+      {
+        "text": "Abomination",
+        "url": "https://www.hiveworkshop.com/media/abomination.141108/"
+      },
+      {
+        "text": "johnwar",
+        "url": "https://www.hiveworkshop.com/members/johnwar.264426/"
+      },
+      {
+        "text": "Blizzard Entertainment",
+        "url": "https://www.blizzard.com/"
+      },
+      {
+        "text": "Infernal Gladiator Helmet",
+        "url": "https://www.hiveworkshop.com/threads/infernal-gladiator-helmet.292571/"
+      },
+      {
+        "text": "Blood Raven",
+        "url": "https://www.hiveworkshop.com/members/blood-raven.194769/"
+      }
+    ],
+    "geosets": [
+      {
+        "index": 0,
+        "vertices": 171,
+        "triangles": 302,
+        "material": 0,
+        "textures": [
+          "UI\\Glues\\SinglePlayer\\OrcCampaign3D\\CampaignOrc.blp"
+        ]
+      },
+      {
+        "index": 1,
+        "vertices": 23,
+        "triangles": 25,
+        "material": 1,
+        "textures": [
+          "Textures\\Skeleton.blp"
+        ]
+      },
+      {
+        "index": 2,
+        "vertices": 12,
+        "triangles": 10,
+        "material": 2,
+        "textures": [
+          "Textures\\Abomination.blp"
+        ]
+      },
+      {
+        "index": 3,
+        "vertices": 18,
+        "triangles": 14,
+        "material": 2,
+        "textures": [
+          "Textures\\Abomination.blp"
+        ]
+      },
+      {
+        "index": 4,
+        "vertices": 6,
+        "triangles": 6,
+        "material": 3,
+        "textures": [
+          "Units\\Other\\FleshGolem\\FleshGolem.blp"
+        ]
+      },
+      {
+        "index": 5,
+        "vertices": 6,
+        "triangles": 4,
+        "material": 4,
+        "textures": [
+          "Textures\\Abomination.blp"
+        ]
+      },
+      {
+        "index": 6,
+        "vertices": 4,
+        "triangles": 2,
+        "material": 4,
+        "textures": [
+          "Textures\\Abomination.blp"
+        ]
+      },
+      {
+        "index": 7,
+        "vertices": 4,
+        "triangles": 2,
+        "material": 2,
+        "textures": [
+          "Textures\\Abomination.blp"
+        ]
+      },
+      {
+        "index": 8,
+        "vertices": 26,
+        "triangles": 36,
+        "material": 5,
+        "textures": [
+          "Units\\Undead\\HeroDreadLord\\HeroDreadlord.blp"
+        ]
+      },
+      {
+        "index": 9,
+        "vertices": 13,
+        "triangles": 11,
+        "material": 6,
+        "textures": [
+          "Units\\Undead\\Ghoul\\Ghoul.blp"
+        ]
+      },
+      {
+        "index": 10,
+        "vertices": 37,
+        "triangles": 30,
+        "material": 4,
+        "textures": [
+          "Textures\\Abomination.blp"
+        ]
+      },
+      {
+        "index": 11,
+        "vertices": 36,
+        "triangles": 28,
+        "material": 0,
+        "textures": [
+          "UI\\Glues\\SinglePlayer\\OrcCampaign3D\\CampaignOrc.blp"
+        ]
+      },
+      {
+        "index": 12,
+        "vertices": 4,
+        "triangles": 2,
+        "material": 7,
+        "textures": [
+          "Team colour / glow"
+        ]
+      },
+      {
+        "index": 13,
+        "vertices": 39,
+        "triangles": 53,
+        "material": 8,
+        "textures": [
+          "buildings\\human\\arcanesanctum\\arcanesanctum.blp"
+        ]
+      },
+      {
+        "index": 14,
+        "vertices": 65,
+        "triangles": 57,
+        "material": 9,
+        "textures": [
+          "Units\\Creeps\\HeroTinker\\HeroTinkerTank.blp"
+        ]
+      },
+      {
+        "index": 15,
+        "vertices": 20,
+        "triangles": 24,
+        "material": 10,
+        "textures": [
+          "Textures\\BatTroll.blp"
+        ]
+      },
+      {
+        "index": 16,
+        "vertices": 26,
+        "triangles": 20,
+        "material": 9,
+        "textures": [
+          "Units\\Creeps\\HeroTinker\\HeroTinkerTank.blp"
+        ]
+      },
+      {
+        "index": 17,
+        "vertices": 29,
+        "triangles": 34,
+        "material": 9,
+        "textures": [
+          "Units\\Creeps\\HeroTinker\\HeroTinkerTank.blp"
+        ]
+      },
+      {
+        "index": 18,
+        "vertices": 32,
+        "triangles": 46,
+        "material": 11,
+        "textures": [
+          "Units\\Creeps\\HeroTinker\\HeroTinkerTank.blp"
+        ]
+      }
+    ],
+    "sequences": [
+      "Walk",
+      "Stand",
+      "Attack 1",
+      "Attack 2",
+      "Stand Channel",
+      "Death",
+      "Decay Flesh",
+      "Decay Bone",
+      "Portrait - 2",
+      "Portrait Talk - 1",
+      "Portrait Talk - 2"
+    ],
+    "bytes": 118928,
+    "sha256": "e960d46a2072ae0d9e3950e4cd997d9d0cdcd57fed2fdf0e50bcc868bd13d5ea",
+    "imageVersion": "20261128-spoon-gladiator-shared",
+    "searchDescription": "Spoon Gladiator, a Nurgling of Nurgle variation for Warcraft III Classic."
   }
 ]

@@ -18,9 +18,9 @@ let baseCatalogue=[],armies=[],variantGroups=[],armyCardOrder=[],catalogueLoad;
 function loadCatalogue(){
  return catalogueLoad??=(async()=>{
   [baseCatalogue,armies,variantGroups]=await Promise.all([
-   fetch('catalogue.json?v=20261128-nurglings-6cb0e98b').then(r=>r.json()),
+   fetch('catalogue.json?v=20261128-spoon-gladiator').then(r=>r.json()),
    fetch('armies.json?v=20261113-daemons-spelling').then(r=>r.json()),
-   fetch('variants.json?v=20261128-nurgling-variations').then(r=>r.json()).catch(()=>[])
+   fetch('variants.json?v=20261128-spoon-gladiator').then(r=>r.json()).catch(()=>[])
   ]);
   // Keep the first three army cards fixed and shuffle the remaining cards once per load.
   const pinnedArmyIds=['warriors-of-chaos','vampire-counts','demons-of-chaos'];
