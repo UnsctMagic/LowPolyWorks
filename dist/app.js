@@ -18,7 +18,7 @@ let baseCatalogue=[],armies=[],variantGroups=[],armyCardOrder=[],catalogueLoad;
 function loadCatalogue(){
  return catalogueLoad??=(async()=>{
   [baseCatalogue,armies,variantGroups]=await Promise.all([
-   fetch('catalogue.json?v=20261128-one-eyed-66001c08').then(r=>r.json()),
+   fetch('catalogue.json?v=20261128-nurglings-02e546e6').then(r=>r.json()),
    fetch('armies.json?v=20261113-daemons-spelling').then(r=>r.json()),
    fetch('variants.json?v=20261128-nurgling-variations').then(r=>r.json()).catch(()=>[])
   ]);

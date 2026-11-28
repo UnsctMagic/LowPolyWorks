@@ -37630,7 +37630,7 @@
   },
   {
     "id": "nurgling-of-nurgle",
-    "file": "WH_DOC_Nurgling01.mdx",
+    "file": "WH_DOC_NurglingV102.mdx",
     "name": "Little Unclean One",
     "army": "demons-of-chaos",
     "description": "Nurglings are Lesser Daemons of Nurgle that are the very image of Father Nurgle himself, having friendly, mischievous faces and bloated, green bodies fitted with disproportionate limbs. The only difference is their size; a Nurgling is no taller than a foot high.\n\nEven as disgusting as they are, nothing compares to how they are often created. A Nurgling grows in the rotting flesh of a Greater Daemon of the Plague Lord, a Great Unclean One. Like infants, they feed on the nutrients of the mother, though in this case, it is the rancid milk of pestilence. In time, a diet of filth enables the Nurgling to grow large enough to allow it to eat its way out of the Greater Daemon's wet innards, born to whatever horrid existence it faces. These foul things inhabit the bodies of larger Daemons, preferably the Great Unclean Ones who spawn them. They creep into the crevices, burying themselves beneath the diseased flab of the larger Daemons' bulky forms and suckle on the cancerous wounds that weep foul pus.\n\nWhile covering their host, they jockey for the favour of their master, purring with pleasure when caressed or squealing with delight when offered a choice morsel of flesh. Queerly, Great Unclean Ones tend to see these vermin as their children. They coddle them, coo at them, and caress them, showering them with affection -- though such endearments are no obstacle to the Greater Daemon's tantrums and bottomless hunger. Many Nurglings rot away, get caught between the Greater Daemon's prodigious toes, or are dissolved in its gastric juices.\n\n— Warhammer Fantasy Roleplay 2nd Edition: Tome of Corruption (RPG), p. 226",
@@ -37803,12 +37803,12 @@
       "Decay Flesh",
       "Decay Bone",
       "Portrait - 2",
-      "Portrait Talk - 2",
-      "Portrait Talk - 1"
+      "Portrait Talk - 1",
+      "Portrait Talk - 2"
     ],
-    "bytes": 110463,
-    "sha256": "4eb6b82376dced8f81724cfdaaf46619d865d1ecd9ba8413b59192b772d2b2cb",
-    "imageVersion": "20261126-nurgling-4eb6b823",
+    "bytes": 120507,
+    "sha256": "02e546e698a2433496f44242bac6100258bfff8a71b0f2c2029178011e251d81",
+    "imageVersion": "20261128-little-02e546e6",
     "searchDescription": "Little Unclean One, a Nurgling of Nurgle variation for Warcraft III Classic."
   },
   {
