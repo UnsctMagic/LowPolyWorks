@@ -650,5 +650,9 @@
   {
     "file": "WH_DOC_NurglingV201.mdx",
     "sha256": "6cb0e98b522d826ead64275fb0f2adca2c3dbddc67be5a5a10b512e68237615e"
+  },
+  {
+    "file": "WH_DOC_NurglingV301.mdx",
+    "sha256": "e960d46a2072ae0d9e3950e4cd997d9d0cdcd57fed2fdf0e50bcc868bd13d5ea"
   }
 ]

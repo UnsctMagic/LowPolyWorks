@@ -886,6 +886,10 @@
       {
         "id": "nurgling-of-nurgle-one-eyed-knight",
         "label": "One Eyed Knight"
+      },
+      {
+        "id": "nurgling-of-nurgle-spoon-gladiator",
+        "label": "Spoon Gladiator"
       }
     ]
   }
