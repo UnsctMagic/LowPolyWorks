@@ -1,10 +1,61 @@
 import {MOUSE,TOUCH} from 'three';
 import {EditorCameraControls,preserveShiftCameraAction,zoomEditorCamera} from './vendor/mdlxl/app/editor-camera-controls.js';
+import {MODEL_CAMERA_FOV_FACTOR} from './vendor/mdlxl/app/portrait-view.js';
 import {bindScrollSensitivity,pointerSensitivityValue} from './vendor/mdlxl/app/viewport-performance.js';
+
+// Match MDLxL 0.40.4 zoom without modifying the vendored controls.
+const MAX_BACK_AWAY=50;
+class WebsiteCameraControls extends EditorCameraControls {
+ _customWheelEvent(event){
+  const shifted=event.shiftKey&&!event.deltaY&&event.deltaX?{clientX:event.clientX,clientY:event.clientY,deltaMode:event.deltaMode,ctrlKey:event.ctrlKey,deltaY:event.deltaX}:event;
+  return {...super._customWheelEvent(shifted),shiftKey:event.shiftKey};
+ }
+ _handleMouseWheel(event){
+  this.lensZoom=!!event.shiftKey;
+  try{super._handleMouseWheel(event);}finally{this.lensZoom=false;}
+ }
+ zoomView(scale){if(scale>0&&scale!==1)this._projectionZoom(scale);}
+ _projectionZoom(scale){
+  const perspective=this.object.isPerspectiveCamera,portrait=this.portraitDolly?.();
+  if(portrait&&!this.lensZoom&&perspective){
+   const offset=this.object.position.clone().sub(this.target);
+   offset.multiplyScalar(1/scale);this.object.position.copy(this.target).add(offset);this.object.updateMatrixWorld();
+  }else if(perspective&&!portrait&&!this.wideLensZoom?.()){
+   this._backAwayZoom(scale);
+  }else{
+   let zoom=this.object.zoom*scale;
+   if(portrait&&perspective){
+    const minimum=Math.tan(this.object.fov*Math.PI/360)/Math.tan((Math.PI-.0001)*MODEL_CAMERA_FOV_FACTOR/2);
+    zoom=Math.max(minimum,zoom);
+   }
+   zoomEditorCamera(this.object,zoom);
+  }
+  this.dispatchEvent({type:'change'});
+ }
+ _backAwayZoom(scale){
+  const camera=this.object,offset=camera.position.clone().sub(this.target),distance=offset.length();
+  let away=this._backedAway;
+  if(away&&Math.abs(away.distance-distance)>distance*1e-6)away=null;
+  let lens=camera.zoom,next=distance;
+  if(scale<1){
+   const wanted=lens*scale;lens=lens>1?Math.max(1,wanted):lens;
+   const rest=wanted/lens;
+   if(rest<1&&distance>0){away||={start:distance};next=Math.min(distance/rest,away.start*MAX_BACK_AWAY);}
+  }else{
+   let rest=scale;
+   if(away&&distance>away.start){next=Math.max(away.start,distance/scale);rest=scale*next/distance;}
+   if(away&&next<=away.start)away=null;
+   lens*=rest;
+  }
+  if(lens!==camera.zoom)zoomEditorCamera(camera,lens);
+  if(next!==distance){camera.position.copy(this.target).addScaledVector(offset,next/distance);camera.updateMatrixWorld();}
+  this._backedAway=away&&{start:away.start,distance:next};
+ }
+}
 
 // Navigation settings and capture ordering from MDLxL's vertex Viewport.
 export function bindVertexCamera(camera,canvas,onModeChange){
- const controls=new EditorCameraControls(camera,canvas);
+ const controls=new WebsiteCameraControls(camera,canvas);
  controls.enableDamping=false;
  controls.touches={ONE:TOUCH.ROTATE,TWO:TOUCH.DOLLY_PAN};
  controls.mouseButtons={LEFT:MOUSE.ROTATE,MIDDLE:null,RIGHT:MOUSE.PAN};
@@ -32,13 +83,14 @@ export function bindVertexCamera(camera,canvas,onModeChange){
   controls.mouseButtons.LEFT=preserveShiftCameraAction(mouseAction(action),event);
   if(event.shiftKey&&action!=='work')controls.rotateSpeed=controls.panSpeed*=preferences.fineSensitivity;
   if(event.button===0&&action==='zoom'){
-   zoomDrag={id:event.pointerId,y:event.clientY,zoom:camera.zoom,sensitivity:preferences.pointerSensitivity};
+   zoomDrag={id:event.pointerId,y:event.clientY,factor:1,sensitivity:preferences.pointerSensitivity};
    controls.enabled=false;canvas.setPointerCapture(event.pointerId);
   }
  }
  function pointerMove(event){
   if(!zoomDrag||event.pointerId!==zoomDrag.id)return;
-  zoomEditorCamera(camera,zoomDrag.zoom*Math.exp(-(event.clientY-zoomDrag.y)*zoomDrag.sensitivity*.01));
+  const factor=Math.exp(-(event.clientY-zoomDrag.y)*zoomDrag.sensitivity*.01);
+  controls.zoomView(factor/zoomDrag.factor);zoomDrag.factor=factor;
   controls.update();
  }
  function pointerUp(event){if(zoomDrag?.id===event.pointerId)cancelGesture();}
