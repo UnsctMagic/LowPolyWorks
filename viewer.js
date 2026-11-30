@@ -76,16 +76,12 @@ export async function createViewer(canvas,row,{thumbnail=false,portrait=false,fo
  previous=advanceShowcaseModel(native,model,{frame:model.Sequences[sequence].Interval[0],sequenceIndex:sequence,globalTime:0,revision,segment:sequence},previous);
  // Frame the drawn pose, excluding portrait scenery and invisible variants.
  const matrices=new Map((native.rendererData?.nodes||[]).flatMap((node,index)=>node?.matrix?[[index,new THREE.Matrix4().fromArray(node.matrix)]]:[]));
- const box=new THREE.Box3(),point=new THREE.Vector3();
- for(const [index,g] of model.Geosets.entries()){const layers=(model.Materials[g.MaterialID]?.Layers||[]).filter(layer=>previewGeosetTint(model,index,layer,native.getFrame(),sequence,0)[3]>.001);if(scenery.has(index)||!layers.length)continue;const vertices=skinGeoset(g,matrices);for(const id of new Set(g.Faces))box.expandByPoint(point.fromArray(vertices,id*3));}
+ const box=new THREE.Box3(),point=new THREE.Vector3(),framePoints=[];
+ // Glows and additive or modulated overlays fade well inside their quads, so the
+ // live framing uses only the solid surfaces; the capture bounds keep every layer.
+ const solidLayer=layer=>(layer.FilterMode??0)<=2&&model.Textures[layer.TextureID]?.ReplaceableId!==2;
+ for(const [index,g] of model.Geosets.entries()){const layers=(model.Materials[g.MaterialID]?.Layers||[]).filter(layer=>previewGeosetTint(model,index,layer,native.getFrame(),sequence,0)[3]>.001);if(scenery.has(index)||!layers.length)continue;const vertices=skinGeoset(g,matrices),solid=layers.some(solidLayer);for(const id of new Set(g.Faces)){box.expandByPoint(point.fromArray(vertices,id*3));if(solid)framePoints.push(point.clone());}}
  const center=box.getCenter(new THREE.Vector3());let radius=Math.max(1,box.getSize(new THREE.Vector3()).length()/2);
- // MDLxL's model-only Fit uses the authored mesh bounds, independent of the playing pose.
- const viewBounds=new THREE.Box3();
- if(!thumbnail){
-  for(const geoset of model.Geosets)for(let i=0;i<geoset.Vertices.length;i+=3)viewBounds.expandByPoint(point.fromArray(geoset.Vertices,i));
-  if(viewBounds.isEmpty())viewBounds.set(new THREE.Vector3(-50,-50,0),new THREE.Vector3(50,50,100));
- }
- const viewCenter=viewBounds.getCenter(new THREE.Vector3()),viewRadius=Math.max(1,viewBounds.getSize(new THREE.Vector3()).length()/2);
  // Depth range for one sequence: its authored extents plus the geometry it actually
  // draws. Other sequences' extents are excluded; the Champion's placeholder "Decay For
  // Hive" extent (832 units) pulled the near plane to 0.47 and made close layers z-fight.
@@ -127,9 +123,20 @@ export async function createViewer(canvas,row,{thumbnail=false,portrait=false,fo
   controls.target.add(panCorrection);
   camera.updateMatrixWorld();
  }
- // Match MDLxL's default perspective direction and sphere fit for interactive views.
+ // The live view faces the model head-on, centred on its body, and frames the drawn pose
+ // tightly, so every model fills the same share of the viewport.
+ function frontView(aspect){
+  const up=new THREE.Vector3(0,0,1),direction=new THREE.Vector3(...(row.viewerDirection??[1,0,.32])).normalize(),right=new THREE.Vector3().crossVectors(up,direction).normalize(),screenUp=new THREE.Vector3().crossVectors(direction,right);
+  const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity],axes=[right,screenUp,direction];
+  for(const p of framePoints)axes.forEach((axis,i)=>{const v=p.dot(axis);min[i]=Math.min(min[i],v);max[i]=Math.max(max[i],v);});
+  if(!framePoints.length)return {target:center.clone(),direction,distance:perspectiveFitDistance(radius,camera.fov??42,aspect)};
+  const across=framePoints.map(p=>p.dot(right)).sort((a,b)=>a-b),mid=min.map((v,i)=>i===0?across[across.length>>1]:(v+max[i])/2),target=right.clone().multiplyScalar(mid[0]).addScaledVector(screenUp,mid[1]).addScaledVector(direction,mid[2]);
+  const fill=.86,tanV=Math.tan((camera.fov??42)*Math.PI/360)*fill,tanH=tanV*aspect;let distance=1;
+  for(const p of framePoints){const x=p.dot(right)-mid[0],y=p.dot(screenUp)-mid[1],z=p.dot(direction)-mid[2];distance=Math.max(distance,z+Math.max(Math.abs(x)/tanH,Math.abs(y)/tanV));}
+  return {target,direction,distance};
+ }
  function fit(){const aspect=Math.max(1,canvas.clientWidth)/Math.max(1,canvas.clientHeight);camera.zoom=1;camera.aspect=aspect;
-  if(!thumbnail){const direction=new THREE.Vector3(...(row.viewerDirection??[1,-1.5,.9])).normalize(),distance=perspectiveFitDistance(viewRadius,camera.fov??42,aspect);panAnchor.copy(viewCenter);camera.position.copy(viewCenter).addScaledVector(direction,distance);camera.lookAt(viewCenter);if(controls){controls.target.copy(viewCenter);controls.minDistance=0;controls.maxDistance=Infinity;controls.update();}return;}
+  if(!thumbnail){const view=frontView(aspect);panAnchor.copy(view.target);camera.position.copy(view.target).addScaledVector(view.direction,view.distance);camera.lookAt(view.target);if(controls){controls.target.copy(view.target);controls.minDistance=0;controls.maxDistance=Infinity;controls.update();}return;}
   const distance=perspectiveFitDistance(radius,camera.fov??32,aspect);camera.position.copy(center).addScaledVector(formation?new THREE.Vector3(Math.cos(formationYaw),Math.sin(formationYaw),.12).normalize():new THREE.Vector3(Math.cos(.75),Math.sin(.75),.18).normalize(),distance);camera.lookAt(center);if(controls){controls.target.copy(center);controls.minDistance=radius*.4;controls.maxDistance=distance*3;controls.update();}}
  fit();
  if(thumbnail&&row.captureCameraAngles){setEditorCameraAngles(camera,center,row.captureCameraAngles);if(captureOrthographic){camera.left=-radius;camera.right=radius;camera.top=radius;camera.bottom=-radius;camera.updateProjectionMatrix();}}
