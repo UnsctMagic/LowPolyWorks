@@ -9,7 +9,7 @@ import {compileRules} from './lib/feedback-filter.js';
 
 // A small stand-in for the D1 binding, backed by Node's built-in SQLite.
 function sqliteD1(){
- const sqlite=new DatabaseSync(':memory:');sqlite.exec(readFileSync(new URL('./migrations/0003_feedback.sql',import.meta.url),'utf8'));
+ const sqlite=new DatabaseSync(':memory:');for(const file of ['0003_feedback.sql','0004_feedback_blocked.sql'])sqlite.exec(readFileSync(new URL('./migrations/'+file,import.meta.url),'utf8'));
  const statement=(sql,params=[])=>({bind:(...values)=>statement(sql,values),async first(){return sqlite.prepare(sql).get(...params)??null;},async all(){return {results:sqlite.prepare(sql).all(...params)};},async run(){const info=sqlite.prepare(sql).run(...params);return {meta:{changes:Number(info.changes)}};}});
  return {prepare:sql=>statement(sql),sqlite};
 }
@@ -138,6 +138,9 @@ test('a report matching the private rules is answered like a saved one and nothi
  assert.equal((await call({body:report(2,{name:'Grapefruit',message:'The tool crashed.'})})).status,204);
  assert.equal((await call({body:report(3,{message:'The tool crashed when I opened the Movement editor.'})})).status,204);
  assert.deepEqual(db.sqlite.prepare('SELECT pc FROM feedback ORDER BY id').all().map(row=>row.pc),[pcs(3)]);
+ // Only a count of dropped reports is kept, and the owner's inbox shows it.
+ assert.equal((await call({method:'GET',query:'?inbox=1',headers:token})).body.blocked,2);
+ assert.equal(JSON.stringify(db.sqlite.prepare('SELECT * FROM feedback_settings').all()).includes('anana'),false);
  // Over a limit or paused, a matching report gets the same refusal as any other, so the rules cannot be probed.
  for(let i=0;i<3;i++)await call({body:report(9),ip:'192.0.2.'+i});
  assert.deepEqual((await call({body:report(9,{message:'melons'}),ip:'192.0.2.50'})).body,{error:'pc'});

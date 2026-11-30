@@ -228,7 +228,7 @@ async function reports_tab(){
  toggle.onclick=async()=>{toggle.disabled=true;try{await api('feedback-open',{open:!data.open});await reports_tab();}catch(error){toggle.disabled=false;note.textContent=error.message;}};
  const label=document.createElement('label'),check=Object.assign(document.createElement('input'),{type:'checkbox',checked:showReviewed});
  check.onchange=()=>{showReviewed=check.checked;reports_tab().catch(error=>{note.textContent=error.message;});};
- label.append(check,' Show reviewed');controls.append(toggle,label);head.append(Object.assign(document.createElement('h2'),{textContent:'Reports'}),controls);
+ label.append(check,' Show reviewed');controls.append(Object.assign(document.createElement('span'),{className:'status',textContent:'Blocked: '+(data.blocked??0)}),toggle,label);head.append(Object.assign(document.createElement('h2'),{textContent:'Reports'}),controls);
  const note=Object.assign(document.createElement('p'),{className:'status'});
  panel.append(head,note);
  if(!data.reports.length){panel.append(Object.assign(document.createElement('p'),{className:'empty',textContent:'No reports.'}));return;}
