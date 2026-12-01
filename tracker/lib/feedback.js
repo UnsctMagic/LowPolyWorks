@@ -35,8 +35,10 @@ export function createFeedback(db,env={},now=()=>Date.now()){
    rules={at:now(),value:compileRules(rows.map(row=>row.term))};return rules.value;
   },
   // Answers as submit() would, without saving anything: used for reports that are dropped silently.
+  // Only the number of dropped reports is kept, never their text.
   async check({pc,ip}){
    if(!await isOpen())return 'paused';
+   await db.prepare('UPDATE feedback_settings SET blocked=blocked+1 WHERE id=1').run();
    const {today,hash}=await context(ip);return refusal(today,hash,pc);
   },
   // Returns null when saved, otherwise why not: 'paused', 'day', 'ip' or 'pc'.
@@ -51,7 +53,8 @@ export function createFeedback(db,env={},now=()=>Date.now()){
   },
   async inbox({all=false}={}){
    const rows=(await db.prepare(`SELECT id,received_at,version,os,name,message,reviewed FROM feedback ${all?'':'WHERE reviewed=0 '}ORDER BY id DESC LIMIT ${limits.stored}`).all()).results;
-   return {open:await isOpen(),reports:rows.map(view)};
+   const settings=await db.prepare('SELECT open,blocked FROM feedback_settings WHERE id=1').first();
+   return {open:Boolean(settings?.open),blocked:settings?.blocked??0,reports:rows.map(view)};
   },
   async review(ids){for(const id of ids)await db.prepare('UPDATE feedback SET reviewed=1 WHERE id=?').bind(id).run();}
  };
