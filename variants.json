@@ -908,6 +908,10 @@
       {
         "id": "lord-of-change-entropy-hero",
         "label": "Hero"
+      },
+      {
+        "id": "lord-of-change-havoc-hero",
+        "label": "Hero V2"
       }
     ]
   }
