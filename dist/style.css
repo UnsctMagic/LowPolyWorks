@@ -312,3 +312,22 @@ body a[href]:any-link:hover,body #mdlxl-ffmpeg-source[href]:any-link:hover{color
 @container (min-width:520px) and (max-width:629px){.controls .model-actions{grid-template-columns:repeat(3,minmax(0,1fr))}.controls .model-actions .viewer-effects{grid-column:1/-1}}
 .model-card .card-portrait img[src^="thumbs/unit-nurgling-of-nurgle"]{transform:translateY(5%) scale(.345)}
 .model-card .card-portrait img[src^="thumbs/unit-daemonette-of-slaanesh"]{transform:scale(.8)}
+
+/* Roomier side menus on wide screens. */
+@media(min-width:1101px){
+ .site-shell{grid-template-columns:230px minmax(0,1fr) 210px;gap:28px}
+ .side-menu{padding:18px 16px}
+ .side-left{padding-top:14px;padding-bottom:14px}
+ .side-menu nav{gap:4px}
+ .side-menu nav a{padding:9px 12px;line-height:1.35}
+ .side-menu nav .all-armies{margin-bottom:8px;padding-bottom:12px}
+ .side-right h2{font-size:1.3rem;margin-bottom:14px}
+ .side-stat{padding:12px 2px;font-size:.9rem}
+ .side-stat strong{font-size:1.6rem}
+ .side-downloads{gap:10px;margin-top:20px}
+ .side-downloads .iron-button{display:block;padding:8px 10px;font-size:.85rem;border-width:5px}
+ .model-follow{margin-top:20px;padding-top:16px;font-size:.82rem;line-height:1.55}
+ .model-follow-label{font-size:.95rem}
+ .model-follow input[type=email]{padding:8px;font-size:.85rem}
+ .model-follow .iron-button{padding:8px 6px;font-size:.78rem}
+}
