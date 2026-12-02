@@ -3,7 +3,7 @@
 // means the stone never squeezes when the panel's content changes height.
 const FRAME_SIZE = 1254;
 const FRAME_SLICE = 180;
-const SELECTOR = '.slab,.side-menu';
+const SELECTOR = '.slab:not(.army-card),.side-menu';
 
 const watched = new WeakSet();
 let resizes;
