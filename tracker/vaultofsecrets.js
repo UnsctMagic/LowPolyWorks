@@ -204,8 +204,12 @@ function bucketLabel(key,grain,long=false){
 function niceScale(max){if(max<=0)return {top:1,step:1};const rough=max/3,power=10**Math.floor(Math.log10(rough)),step=[1,2,5,10].map(n=>n*power).find(n=>n>=rough)||power*10,top=Math.ceil(max/step)*step;return {top,step:Math.max(1,step)};}
 const activity_state=(()=>({army:'',unit:'',format:'',grain:'day',sort:'total',query:'',unitsOpen:false,...(prefs.activity||{})}))();
 const saveActivity=()=>{prefs.activity=activity_state;savePrefs();};
+const activityFamilyNames=new Map([
+ ['nurgling-of-nurgle','Nurgling'],
+ ['lord-of-change','Lord of Change of Tzeentch'],
+]);
 function unitIndex(report){
- const name=(row,title=row.name)=>{const variant=variantLabels.get(row.id);if(!variant)return title;const base=variant.groupId==='nurgling-of-nurgle'?'Nurgling':title;return base+' · '+variant.label;};
+ const name=(row,title=row.name)=>{const variant=variantLabels.get(row.id);if(!variant)return title;const base=activityFamilyNames.get(variant.groupId)??title;return base+' · '+variant.label;};
  const index=new Map(units().map(row=>[row.id,{id:row.id,name:name(row,row.id==='nurgle'?'Knight of Nurgle - Old':row.name),army:row.army,group:row.group||'Other projects',tag:row.removeAt?'Removing':row.hidden?'Hidden':row.kind==='vault'?'Vault':''}])),removed=new Set(account.removedModels||[]);
  for(const row of report.models)if(!index.has(row.id))index.set(row.id,{id:row.id,name:name(row),army:'',group:'Removed or unlisted',tag:removed.has(row.id)||row.id.startsWith('unit-')?'Removed':'Unlisted'});
  return index;
