@@ -66,7 +66,7 @@ async function loadCatalogue(){
   if(!response.ok)throw Error('The original catalogue is unavailable right now.');
   if(!variants.ok)throw Error('The model variants are unavailable right now.');
   const [rows,groups]=await Promise.all([response.json(),variants.json()]);
-  variantLabels=new Map(groups.flatMap(group=>group.variants.filter(variant=>['Hero','Unit'].includes(variant.label)).map(variant=>[variant.id,variant.label])));
+  variantLabels=new Map(groups.flatMap(group=>group.variants.map(variant=>[variant.id,variant.label])));
   catalogueRows=rows;
  }
  return catalogueRows;
