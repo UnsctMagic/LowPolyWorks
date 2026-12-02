@@ -39313,7 +39313,7 @@
       }
     ],
     "optimizedNote": "is about 21 KB smaller. It removes per-animation bounding boxes and reduces animation keyframes. Model editors may warn about missing extents, which is harmless. Use the full version if you want to edit the model.",
-    "imageVersion": "20261202-lord-of-change",
+    "imageVersion": "20261202-entropy-hero-glow",
     "textureFiles": {
       "replaceabletextures\\teamcolor\\teamcolor16.blp": "textures/team/teamcolor16.png"
     }
