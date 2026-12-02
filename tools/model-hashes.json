@@ -654,5 +654,17 @@
   {
     "file": "WH_DOC_NurglingV301.mdx",
     "sha256": "1ad458050a47dd4e0c69af47e4e69351f5de6410eeac3da68acae4280bfbb0bb"
+  },
+  {
+    "file": "WH_DOC_LordofChange01.mdx",
+    "sha256": "829356188715d5fa502a367f3f96768638bd5f145f45f6134033b90bac58b2f7"
+  },
+  {
+    "file": "WH_DOC_LordofChangeV201.mdx",
+    "sha256": "d3b88343baf904d14ae37870d47f5b848ffbd8f0a55ffca709eb0c2ee67a3b46"
+  },
+  {
+    "file": "WH_DOC_LordofChangeHero01.mdx",
+    "sha256": "0c2834c9526f24b4602de3b214964971dd190715e7755dbfc3660398a98f00da"
   }
 ]

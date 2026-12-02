@@ -892,5 +892,23 @@
         "label": "Spoon Gladiator"
       }
     ]
+  },
+  {
+    "id": "lord-of-change",
+    "name": "Lord of Change",
+    "variants": [
+      {
+        "id": "lord-of-change",
+        "label": "Entropy"
+      },
+      {
+        "id": "lord-of-change-havoc",
+        "label": "Havoc"
+      },
+      {
+        "id": "lord-of-change-entropy-hero",
+        "label": "Hero"
+      }
+    ]
   }
 ]
