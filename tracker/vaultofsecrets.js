@@ -66,7 +66,7 @@ async function loadCatalogue(){
   if(!response.ok)throw Error('The original catalogue is unavailable right now.');
   if(!variants.ok)throw Error('The model variants are unavailable right now.');
   const [rows,groups]=await Promise.all([response.json(),variants.json()]);
-  variantLabels=new Map(groups.flatMap(group=>group.variants.map(variant=>[variant.id,variant.label])));
+  variantLabels=new Map(groups.flatMap(group=>group.variants.map(variant=>[variant.id,{groupId:group.id,label:variant.label}])));
   catalogueRows=rows;
  }
  return catalogueRows;
@@ -205,7 +205,7 @@ function niceScale(max){if(max<=0)return {top:1,step:1};const rough=max/3,power=
 const activity_state=(()=>({army:'',unit:'',format:'',grain:'day',sort:'total',query:'',unitsOpen:false,...(prefs.activity||{})}))();
 const saveActivity=()=>{prefs.activity=activity_state;savePrefs();};
 function unitIndex(report){
- const name=(row,title=row.name)=>{const label=variantLabels.get(row.id);return label?title+' · '+label:title;};
+ const name=(row,title=row.name)=>{const variant=variantLabels.get(row.id);if(!variant)return title;const base=variant.groupId==='nurgling-of-nurgle'?'Nurgling':title;return base+' · '+variant.label;};
  const index=new Map(units().map(row=>[row.id,{id:row.id,name:name(row,row.id==='nurgle'?'Knight of Nurgle - Old':row.name),army:row.army,group:row.group||'Other projects',tag:row.removeAt?'Removing':row.hidden?'Hidden':row.kind==='vault'?'Vault':''}])),removed=new Set(account.removedModels||[]);
  for(const row of report.models)if(!index.has(row.id))index.set(row.id,{id:row.id,name:name(row),army:'',group:'Removed or unlisted',tag:removed.has(row.id)||row.id.startsWith('unit-')?'Removed':'Unlisted'});
  return index;
