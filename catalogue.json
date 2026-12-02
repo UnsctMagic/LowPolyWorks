@@ -38189,5 +38189,1133 @@
     "sha256": "1ad458050a47dd4e0c69af47e4e69351f5de6410eeac3da68acae4280bfbb0bb",
     "imageVersion": "20261128-spoon-gladiator-shared",
     "searchDescription": "Spoon Gladiator, a Nurgling of Nurgle variation for Warcraft III Classic."
+  },
+  {
+    "id": "lord-of-change",
+    "name": "Lord of Change",
+    "army": "demons-of-chaos",
+    "description": "A Lord of Change, also known as a \"Winged Watcher\", the \"Eyes of Tzeentch\" and a \"Feathered Lord\", is the Greater Daemon of Tzeentch, the Chaos God of change and intrigue.\n\nLords of Change are the greatest and most magically powerful of all Daemonkind. These bird-Daemons of Tzeentch are hideously unpredictable and manipulative. Behind its gaze lies a curious and wreckful mind, deeply intelligent, yet as uncaring of consequence as it is fascinated by it.\n\nThe Lord of Change is like a child playing upon some gigantic anthill, poking with a stick at its inhabitants and laughing at the hopeless antics of their defence. Nothing pleases it more than to see the mortal world broken and made anew, to redirect the course of a life or even mortal history itself, spilling hope upon the ground while raising the ambition of others up to an unexpected pinnacle of power.\n\nWith bright, multi-coloured wings, and a gigantic vulture-like face, a Lord of Change is the most bizarre of all the Greater Daemons of Chaos. A massive, feathered creature with the head of a carrion bird wobbling on top of a wattled neck, it seems almost frail, almost too weak to support what it does. Its skin writhes with unnatural energies -- magic courses through its warping body as blood pumps through a mortal. No secret can be kept from the all-seeing gaze of a Lord of Change, for all ambitions and woes are laid bare before its immortal stare. When a Lord of Change reveals itself, it is a vision of horror.\n\nA Lord of Change does not regard it as essential to retain consistency of colour, appearance, or even shape unless it pleases its whimsy to do so, and the Daemon therefore can assume any shape or hue that takes its fancy. In all its splendoured presence, a Lord of Change's most striking and dangerous feature are their eyes. Few mortals can withstand the scrutiny of this gaze, and it is said that when a Lord of Change looks upon a mortal it perceives not only the creature's ephemeral flesh but also the ultimate failure or realisation of their hopes and dreams.\n\nYet a Lord of Change is as skilled at concealing truth as at revealing it. Indeed, it is said that other Daemons -- even other Lords of Change -- cannot fully glean a truth that one of the Feathered Lords wishes to remain hidden. Thus a symposium of the Lords of Change is a riddlesome and confusing affair, where every question is met with another, and where truth is smothered in layers of deceit.\n\n— Warhammer Armies: Daemons of Chaos (8th Edition), p. 37",
+    "authors": [
+      {
+        "name": "UnsanctionedMagic",
+        "url": "https://xgm.guru/user/UnsanctMagic"
+      },
+      {
+        "name": "IronMaiden",
+        "url": "https://www.hiveworkshop.com/members/ironmaiden.180550/"
+      }
+    ],
+    "credits": "Model Base - Lord of Changes by IronMaiden\n\nReskin and additional mesh - UnsanctionedMagic\n\nHelmet - World of Warcraft asset by Blizzard Entertainment\n\nGauntlets - Tyrande Ascended Classic by FerSZ\n\nAdditional bits - From IronMaiden’s Tzeentch units\n\nAnimation enhancements - Claude",
+    "creditLinks": [
+      {
+        "text": "Lord of Changes",
+        "url": "https://xgm.guru/p/wc3/lord-of-changes"
+      },
+      {
+        "text": "UnsanctionedMagic",
+        "url": "https://xgm.guru/user/UnsanctMagic"
+      },
+      {
+        "text": "IronMaiden",
+        "url": "https://www.hiveworkshop.com/members/ironmaiden.180550/"
+      },
+      {
+        "text": "World of Warcraft asset",
+        "url": "https://wc3.ninja/models/1604007"
+      },
+      {
+        "text": "Blizzard Entertainment",
+        "url": "https://www.blizzard.com/"
+      },
+      {
+        "text": "Tyrande Ascended Classic",
+        "url": "https://www.hiveworkshop.com/threads/tyrande-ascended-classic.374502/"
+      },
+      {
+        "text": "FerSZ",
+        "url": "https://www.hiveworkshop.com/members/fersz.252357/"
+      }
+    ],
+    "searchDescription": "Lord of Change – Entropy, a Daemons of Chaos model for Warcraft III Classic.",
+    "file": "WH_DOC_LordofChange01.mdx",
+    "bytes": 438144,
+    "sha256": "829356188715d5fa502a367f3f96768638bd5f145f45f6134033b90bac58b2f7",
+    "geosets": [
+      {
+        "index": 0,
+        "vertices": 962,
+        "triangles": 988,
+        "material": 0,
+        "textures": [
+          "Textures\\hippogryph.blp"
+        ]
+      },
+      {
+        "index": 1,
+        "vertices": 56,
+        "triangles": 40,
+        "material": 1,
+        "textures": [
+          "Textures\\hippogryph.blp"
+        ]
+      },
+      {
+        "index": 2,
+        "vertices": 28,
+        "triangles": 14,
+        "material": 21,
+        "textures": [
+          "Buildings\\Other\\DragonBuildingBlack\\DragonRoostBlack.blp"
+        ]
+      },
+      {
+        "index": 3,
+        "vertices": 212,
+        "triangles": 174,
+        "material": 10,
+        "textures": [
+          "Units\\Creeps\\HarpyQueen\\HarpyQueen.blp"
+        ]
+      },
+      {
+        "index": 4,
+        "vertices": 772,
+        "triangles": 755,
+        "material": 4,
+        "textures": [
+          "Textures\\InfernalCannon.blp"
+        ]
+      },
+      {
+        "index": 5,
+        "vertices": 17,
+        "triangles": 24,
+        "material": 12,
+        "textures": [
+          "ReplaceableTextures\\CommandButtons\\BTNMagicalSentry.blp"
+        ]
+      },
+      {
+        "index": 6,
+        "vertices": 85,
+        "triangles": 97,
+        "material": 5,
+        "textures": [
+          "Team colour / glow",
+          "Buildings\\Undead\\AltarOfDarkness\\CreepyAltarOfDark.blp"
+        ]
+      },
+      {
+        "index": 7,
+        "vertices": 48,
+        "triangles": 40,
+        "material": 6,
+        "textures": [
+          "Doodads\\Cinematic\\RockinArthas\\ArthasCloakCredits.blp"
+        ]
+      },
+      {
+        "index": 8,
+        "vertices": 48,
+        "triangles": 40,
+        "material": 7,
+        "textures": [
+          "Abilities\\Spells\\Human\\DevotionAura\\AuraRuneArrow1.blp"
+        ]
+      },
+      {
+        "index": 9,
+        "vertices": 153,
+        "triangles": 132,
+        "material": 9,
+        "textures": [
+          "Units\\Creeps\\HarpyWitch\\HarpyWitch.blp"
+        ]
+      },
+      {
+        "index": 10,
+        "vertices": 59,
+        "triangles": 56,
+        "material": 8,
+        "textures": [
+          "Units\\Creeps\\WindSerpent\\Dragonhawk.blp"
+        ]
+      },
+      {
+        "index": 11,
+        "vertices": 12,
+        "triangles": 8,
+        "material": 3,
+        "textures": [
+          "UI\\Glues\\BattleNet\\BattlenetWorkingExpansion\\BNetWorkingExp0000.blp"
+        ]
+      },
+      {
+        "index": 12,
+        "vertices": 126,
+        "triangles": 128,
+        "material": 5,
+        "textures": [
+          "Team colour / glow",
+          "Buildings\\Undead\\AltarOfDarkness\\CreepyAltarOfDark.blp"
+        ]
+      },
+      {
+        "index": 13,
+        "vertices": 267,
+        "triangles": 115,
+        "material": 13,
+        "textures": [
+          "Doodads\\Cinematic\\IcecrownObelisk\\glow_runes.blp"
+        ]
+      },
+      {
+        "index": 14,
+        "vertices": 45,
+        "triangles": 48,
+        "material": 14,
+        "textures": [
+          "Textures\\CityStructures.blp"
+        ]
+      },
+      {
+        "index": 15,
+        "vertices": 96,
+        "triangles": 174,
+        "material": 15,
+        "textures": [
+          "Doodads\\Icecrown\\Structures\\Icecrown_Rubble\\Ice_Strucures.blp"
+        ]
+      },
+      {
+        "index": 16,
+        "vertices": 48,
+        "triangles": 72,
+        "material": 16,
+        "textures": [
+          "Textures\\FrostmMourne.blp"
+        ]
+      },
+      {
+        "index": 17,
+        "vertices": 20,
+        "triangles": 20,
+        "material": 17,
+        "textures": [
+          "Objects\\InventoryItems\\tomeBrown\\tomeBrown.blp"
+        ]
+      },
+      {
+        "index": 18,
+        "vertices": 66,
+        "triangles": 124,
+        "material": 18,
+        "textures": [
+          "Units\\Creeps\\HumanBattleship\\HumanBattleShip.blp"
+        ]
+      },
+      {
+        "index": 19,
+        "vertices": 49,
+        "triangles": 49,
+        "material": 2,
+        "textures": [
+          "Team colour / glow",
+          "Textures\\Priest.blp"
+        ]
+      },
+      {
+        "index": 20,
+        "vertices": 188,
+        "triangles": 212,
+        "material": 11,
+        "textures": [
+          "UI\\Glues\\SinglePlayer\\NightElfCampaign3D\\Cape.blp",
+          "ReplaceableTextures\\TeamColor\\TeamColor16.blp"
+        ]
+      },
+      {
+        "index": 21,
+        "vertices": 8,
+        "triangles": 4,
+        "material": 19,
+        "textures": [
+          "Textures\\Ballista.blp"
+        ]
+      },
+      {
+        "index": 22,
+        "vertices": 4,
+        "triangles": 2,
+        "material": 20,
+        "textures": [
+          "Abilities\\Spells\\Undead\\VampiricAura\\AuraRune6.blp"
+        ]
+      },
+      {
+        "index": 23,
+        "vertices": 186,
+        "triangles": 282,
+        "material": 22,
+        "textures": [
+          "Textures\\BlackDragon.blp"
+        ]
+      },
+      {
+        "index": 24,
+        "vertices": 72,
+        "triangles": 88,
+        "material": 23,
+        "textures": [
+          "Textures\\UndeadAirBarge.blp"
+        ]
+      },
+      {
+        "index": 25,
+        "vertices": 48,
+        "triangles": 72,
+        "material": 24,
+        "textures": [
+          "Textures\\GenericGlow64.blp"
+        ]
+      },
+      {
+        "index": 26,
+        "vertices": 48,
+        "triangles": 72,
+        "material": 25,
+        "textures": [
+          "Textures\\FrostmMourne.blp"
+        ]
+      },
+      {
+        "index": 27,
+        "vertices": 96,
+        "triangles": 174,
+        "material": 26,
+        "textures": [
+          "ReplaceableTextures\\Weather\\Lightning.blp"
+        ]
+      },
+      {
+        "index": 28,
+        "vertices": 96,
+        "triangles": 174,
+        "material": 27,
+        "textures": [
+          "ReplaceableTextures\\Weather\\Lightning.blp"
+        ]
+      },
+      {
+        "index": 29,
+        "vertices": 4,
+        "triangles": 2,
+        "material": 29,
+        "textures": [
+          "Team colour / glow"
+        ]
+      }
+    ],
+    "sequences": [
+      "Walk",
+      "Stand",
+      "Stand - 2",
+      "Attack",
+      "Attack - 2",
+      "Spell",
+      "Spell Throw",
+      "Spell Slam",
+      "Stand Channel",
+      "Death",
+      "Decay",
+      "Dissipate",
+      "Morph",
+      "Morph Alternate",
+      "Walk Alternate",
+      "Walk Alternate - 2",
+      "Stand Alternate",
+      "Attack Alternate",
+      "Spell Alternate",
+      "Spell Throw Alternate",
+      "Attack Slam Alternate",
+      "Stand Channel Alternate",
+      "Portrait",
+      "Portrait Talk"
+    ],
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_DOC_LordofChange01.mdx",
+        "bytes": 438144
+      },
+      {
+        "label": "Optimized MDX",
+        "path": "models/WH_DOC_LordofChange01Optimized.mdx",
+        "bytes": 417600
+      }
+    ],
+    "optimizedNote": "is about 20 KB smaller. It removes per-animation bounding boxes and reduces animation keyframes. Model editors may warn about missing extents, which is harmless. Use the full version if you want to edit the model.",
+    "imageVersion": "20261202-lord-of-change",
+    "textureFiles": {
+      "replaceabletextures\\teamcolor\\teamcolor16.blp": "textures/team/teamcolor16.png"
+    }
+  },
+  {
+    "id": "lord-of-change-havoc",
+    "name": "Lord of Change",
+    "army": "demons-of-chaos",
+    "description": "A Lord of Change, also known as a \"Winged Watcher\", the \"Eyes of Tzeentch\" and a \"Feathered Lord\", is the Greater Daemon of Tzeentch, the Chaos God of change and intrigue.\n\nLords of Change are the greatest and most magically powerful of all Daemonkind. These bird-Daemons of Tzeentch are hideously unpredictable and manipulative. Behind its gaze lies a curious and wreckful mind, deeply intelligent, yet as uncaring of consequence as it is fascinated by it.\n\nThe Lord of Change is like a child playing upon some gigantic anthill, poking with a stick at its inhabitants and laughing at the hopeless antics of their defence. Nothing pleases it more than to see the mortal world broken and made anew, to redirect the course of a life or even mortal history itself, spilling hope upon the ground while raising the ambition of others up to an unexpected pinnacle of power.\n\nWith bright, multi-coloured wings, and a gigantic vulture-like face, a Lord of Change is the most bizarre of all the Greater Daemons of Chaos. A massive, feathered creature with the head of a carrion bird wobbling on top of a wattled neck, it seems almost frail, almost too weak to support what it does. Its skin writhes with unnatural energies -- magic courses through its warping body as blood pumps through a mortal. No secret can be kept from the all-seeing gaze of a Lord of Change, for all ambitions and woes are laid bare before its immortal stare. When a Lord of Change reveals itself, it is a vision of horror.\n\nA Lord of Change does not regard it as essential to retain consistency of colour, appearance, or even shape unless it pleases its whimsy to do so, and the Daemon therefore can assume any shape or hue that takes its fancy. In all its splendoured presence, a Lord of Change's most striking and dangerous feature are their eyes. Few mortals can withstand the scrutiny of this gaze, and it is said that when a Lord of Change looks upon a mortal it perceives not only the creature's ephemeral flesh but also the ultimate failure or realisation of their hopes and dreams.\n\nYet a Lord of Change is as skilled at concealing truth as at revealing it. Indeed, it is said that other Daemons -- even other Lords of Change -- cannot fully glean a truth that one of the Feathered Lords wishes to remain hidden. Thus a symposium of the Lords of Change is a riddlesome and confusing affair, where every question is met with another, and where truth is smothered in layers of deceit.\n\n— Warhammer Armies: Daemons of Chaos (8th Edition), p. 37",
+    "authors": [
+      {
+        "name": "UnsanctionedMagic",
+        "url": "https://xgm.guru/user/UnsanctMagic"
+      },
+      {
+        "name": "IronMaiden",
+        "url": "https://www.hiveworkshop.com/members/ironmaiden.180550/"
+      }
+    ],
+    "credits": "Model Base - Lord of Changes by IronMaiden\n\nReskin and additional mesh - UnsanctionedMagic\n\nHelmet - World of Warcraft asset by Blizzard Entertainment\n\nGauntlets - Tyrande Ascended Classic by FerSZ\n\nAdditional bits - From IronMaiden’s Tzeentch units\n\nAnimation enhancements - Claude",
+    "creditLinks": [
+      {
+        "text": "Lord of Changes",
+        "url": "https://xgm.guru/p/wc3/lord-of-changes"
+      },
+      {
+        "text": "UnsanctionedMagic",
+        "url": "https://xgm.guru/user/UnsanctMagic"
+      },
+      {
+        "text": "IronMaiden",
+        "url": "https://www.hiveworkshop.com/members/ironmaiden.180550/"
+      },
+      {
+        "text": "World of Warcraft asset",
+        "url": "https://wc3.ninja/models/1604007"
+      },
+      {
+        "text": "Blizzard Entertainment",
+        "url": "https://www.blizzard.com/"
+      },
+      {
+        "text": "Tyrande Ascended Classic",
+        "url": "https://www.hiveworkshop.com/threads/tyrande-ascended-classic.374502/"
+      },
+      {
+        "text": "FerSZ",
+        "url": "https://www.hiveworkshop.com/members/fersz.252357/"
+      }
+    ],
+    "searchDescription": "Lord of Change – Havoc, a Daemons of Chaos model for Warcraft III Classic.",
+    "file": "WH_DOC_LordofChangeV201.mdx",
+    "bytes": 437828,
+    "sha256": "d3b88343baf904d14ae37870d47f5b848ffbd8f0a55ffca709eb0c2ee67a3b46",
+    "geosets": [
+      {
+        "index": 0,
+        "vertices": 962,
+        "triangles": 988,
+        "material": 0,
+        "textures": [
+          "Textures\\hippogryph.blp"
+        ]
+      },
+      {
+        "index": 1,
+        "vertices": 56,
+        "triangles": 40,
+        "material": 1,
+        "textures": [
+          "Textures\\hippogryph.blp"
+        ]
+      },
+      {
+        "index": 2,
+        "vertices": 28,
+        "triangles": 14,
+        "material": 20,
+        "textures": [
+          "Buildings\\Other\\DragonBuildingBlack\\DragonRoostBlack.blp"
+        ]
+      },
+      {
+        "index": 3,
+        "vertices": 212,
+        "triangles": 174,
+        "material": 9,
+        "textures": [
+          "Units\\Creeps\\HarpyWitch\\HarpyWitch.blp"
+        ]
+      },
+      {
+        "index": 4,
+        "vertices": 772,
+        "triangles": 755,
+        "material": 4,
+        "textures": [
+          "Textures\\InfernalCannon.blp"
+        ]
+      },
+      {
+        "index": 5,
+        "vertices": 17,
+        "triangles": 24,
+        "material": 11,
+        "textures": [
+          "ReplaceableTextures\\CommandButtons\\BTNMagicalSentry.blp"
+        ]
+      },
+      {
+        "index": 6,
+        "vertices": 85,
+        "triangles": 97,
+        "material": 5,
+        "textures": [
+          "Team colour / glow",
+          "Buildings\\Undead\\AltarOfDarkness\\CreepyAltarOfDark.blp"
+        ]
+      },
+      {
+        "index": 7,
+        "vertices": 48,
+        "triangles": 40,
+        "material": 6,
+        "textures": [
+          "Doodads\\Cinematic\\RockinArthas\\ArthasCloakCredits.blp"
+        ]
+      },
+      {
+        "index": 8,
+        "vertices": 48,
+        "triangles": 40,
+        "material": 7,
+        "textures": [
+          "Abilities\\Spells\\Human\\DevotionAura\\AuraRuneArrow1.blp"
+        ]
+      },
+      {
+        "index": 9,
+        "vertices": 153,
+        "triangles": 132,
+        "material": 9,
+        "textures": [
+          "Units\\Creeps\\HarpyWitch\\HarpyWitch.blp"
+        ]
+      },
+      {
+        "index": 10,
+        "vertices": 59,
+        "triangles": 56,
+        "material": 8,
+        "textures": [
+          "Units\\Creeps\\WindSerpent\\Dragonhawk.blp"
+        ]
+      },
+      {
+        "index": 11,
+        "vertices": 12,
+        "triangles": 8,
+        "material": 3,
+        "textures": [
+          "UI\\Glues\\BattleNet\\BattlenetWorkingExpansion\\BNetWorkingExp0000.blp"
+        ]
+      },
+      {
+        "index": 12,
+        "vertices": 126,
+        "triangles": 128,
+        "material": 5,
+        "textures": [
+          "Team colour / glow",
+          "Buildings\\Undead\\AltarOfDarkness\\CreepyAltarOfDark.blp"
+        ]
+      },
+      {
+        "index": 13,
+        "vertices": 267,
+        "triangles": 115,
+        "material": 12,
+        "textures": [
+          "Doodads\\Cinematic\\IcecrownObelisk\\glow_runes.blp"
+        ]
+      },
+      {
+        "index": 14,
+        "vertices": 45,
+        "triangles": 48,
+        "material": 13,
+        "textures": [
+          "Textures\\CityStructures.blp"
+        ]
+      },
+      {
+        "index": 15,
+        "vertices": 96,
+        "triangles": 174,
+        "material": 14,
+        "textures": [
+          "Doodads\\Icecrown\\Structures\\Icecrown_Rubble\\Ice_Strucures.blp"
+        ]
+      },
+      {
+        "index": 16,
+        "vertices": 48,
+        "triangles": 72,
+        "material": 15,
+        "textures": [
+          "Textures\\FrostmMourne.blp"
+        ]
+      },
+      {
+        "index": 17,
+        "vertices": 20,
+        "triangles": 20,
+        "material": 16,
+        "textures": [
+          "Objects\\InventoryItems\\tomeBrown\\tomeBrown.blp"
+        ]
+      },
+      {
+        "index": 18,
+        "vertices": 66,
+        "triangles": 124,
+        "material": 17,
+        "textures": [
+          "Units\\Creeps\\HumanBattleship\\HumanBattleShip.blp"
+        ]
+      },
+      {
+        "index": 19,
+        "vertices": 49,
+        "triangles": 49,
+        "material": 2,
+        "textures": [
+          "Team colour / glow",
+          "Textures\\Priest.blp"
+        ]
+      },
+      {
+        "index": 20,
+        "vertices": 188,
+        "triangles": 212,
+        "material": 10,
+        "textures": [
+          "UI\\Glues\\SinglePlayer\\NightElfCampaign3D\\Cape.blp",
+          "ReplaceableTextures\\TeamColor\\TeamColor16.blp"
+        ]
+      },
+      {
+        "index": 21,
+        "vertices": 8,
+        "triangles": 4,
+        "material": 18,
+        "textures": [
+          "Textures\\Ballista.blp"
+        ]
+      },
+      {
+        "index": 22,
+        "vertices": 4,
+        "triangles": 2,
+        "material": 19,
+        "textures": [
+          "Abilities\\Spells\\Undead\\VampiricAura\\AuraRune6.blp"
+        ]
+      },
+      {
+        "index": 23,
+        "vertices": 186,
+        "triangles": 282,
+        "material": 21,
+        "textures": [
+          "Textures\\BlackDragon.blp"
+        ]
+      },
+      {
+        "index": 24,
+        "vertices": 72,
+        "triangles": 88,
+        "material": 22,
+        "textures": [
+          "Textures\\UndeadAirBarge.blp"
+        ]
+      },
+      {
+        "index": 25,
+        "vertices": 48,
+        "triangles": 72,
+        "material": 23,
+        "textures": [
+          "Textures\\GenericGlow64.blp"
+        ]
+      },
+      {
+        "index": 26,
+        "vertices": 48,
+        "triangles": 72,
+        "material": 24,
+        "textures": [
+          "Textures\\FrostmMourne.blp"
+        ]
+      },
+      {
+        "index": 27,
+        "vertices": 96,
+        "triangles": 174,
+        "material": 25,
+        "textures": [
+          "ReplaceableTextures\\Weather\\Lightning.blp"
+        ]
+      },
+      {
+        "index": 28,
+        "vertices": 96,
+        "triangles": 174,
+        "material": 26,
+        "textures": [
+          "ReplaceableTextures\\Weather\\Lightning.blp"
+        ]
+      },
+      {
+        "index": 29,
+        "vertices": 4,
+        "triangles": 2,
+        "material": 28,
+        "textures": [
+          "Team colour / glow"
+        ]
+      }
+    ],
+    "sequences": [
+      "Walk",
+      "Stand",
+      "Stand - 2",
+      "Attack",
+      "Attack - 2",
+      "Spell",
+      "Spell Throw",
+      "Spell Slam",
+      "Stand Channel",
+      "Death",
+      "Decay",
+      "Dissipate",
+      "Morph",
+      "Morph Alternate",
+      "Walk Alternate",
+      "Walk Alternate - 2",
+      "Stand Alternate",
+      "Attack Alternate",
+      "Spell Alternate",
+      "Spell Throw Alternate",
+      "Attack Slam Alternate",
+      "Stand Channel Alternate",
+      "Portrait",
+      "Portrait Talk"
+    ],
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_DOC_LordofChangeV201.mdx",
+        "bytes": 437828
+      },
+      {
+        "label": "Optimized MDX",
+        "path": "models/WH_DOC_LordofChangeV201Optimized.mdx",
+        "bytes": 417284
+      }
+    ],
+    "optimizedNote": "is about 20 KB smaller. It removes per-animation bounding boxes and reduces animation keyframes. Model editors may warn about missing extents, which is harmless. Use the full version if you want to edit the model.",
+    "imageVersion": "20261202-lord-of-change",
+    "textureFiles": {
+      "replaceabletextures\\teamcolor\\teamcolor16.blp": "textures/team/teamcolor16.png"
+    }
+  },
+  {
+    "id": "lord-of-change-entropy-hero",
+    "name": "Lord of Change",
+    "army": "demons-of-chaos",
+    "description": "A Lord of Change, also known as a \"Winged Watcher\", the \"Eyes of Tzeentch\" and a \"Feathered Lord\", is the Greater Daemon of Tzeentch, the Chaos God of change and intrigue.\n\nLords of Change are the greatest and most magically powerful of all Daemonkind. These bird-Daemons of Tzeentch are hideously unpredictable and manipulative. Behind its gaze lies a curious and wreckful mind, deeply intelligent, yet as uncaring of consequence as it is fascinated by it.\n\nThe Lord of Change is like a child playing upon some gigantic anthill, poking with a stick at its inhabitants and laughing at the hopeless antics of their defence. Nothing pleases it more than to see the mortal world broken and made anew, to redirect the course of a life or even mortal history itself, spilling hope upon the ground while raising the ambition of others up to an unexpected pinnacle of power.\n\nWith bright, multi-coloured wings, and a gigantic vulture-like face, a Lord of Change is the most bizarre of all the Greater Daemons of Chaos. A massive, feathered creature with the head of a carrion bird wobbling on top of a wattled neck, it seems almost frail, almost too weak to support what it does. Its skin writhes with unnatural energies -- magic courses through its warping body as blood pumps through a mortal. No secret can be kept from the all-seeing gaze of a Lord of Change, for all ambitions and woes are laid bare before its immortal stare. When a Lord of Change reveals itself, it is a vision of horror.\n\nA Lord of Change does not regard it as essential to retain consistency of colour, appearance, or even shape unless it pleases its whimsy to do so, and the Daemon therefore can assume any shape or hue that takes its fancy. In all its splendoured presence, a Lord of Change's most striking and dangerous feature are their eyes. Few mortals can withstand the scrutiny of this gaze, and it is said that when a Lord of Change looks upon a mortal it perceives not only the creature's ephemeral flesh but also the ultimate failure or realisation of their hopes and dreams.\n\nYet a Lord of Change is as skilled at concealing truth as at revealing it. Indeed, it is said that other Daemons -- even other Lords of Change -- cannot fully glean a truth that one of the Feathered Lords wishes to remain hidden. Thus a symposium of the Lords of Change is a riddlesome and confusing affair, where every question is met with another, and where truth is smothered in layers of deceit.\n\n— Warhammer Armies: Daemons of Chaos (8th Edition), p. 37",
+    "authors": [
+      {
+        "name": "UnsanctionedMagic",
+        "url": "https://xgm.guru/user/UnsanctMagic"
+      },
+      {
+        "name": "IronMaiden",
+        "url": "https://www.hiveworkshop.com/members/ironmaiden.180550/"
+      }
+    ],
+    "credits": "Model Base - Lord of Changes by IronMaiden\n\nReskin and additional mesh - UnsanctionedMagic\n\nHelmet - World of Warcraft asset by Blizzard Entertainment\n\nGauntlets - Tyrande Ascended Classic by FerSZ\n\nAdditional bits - From IronMaiden’s Tzeentch units\n\nAnimation enhancements - Claude",
+    "creditLinks": [
+      {
+        "text": "Lord of Changes",
+        "url": "https://xgm.guru/p/wc3/lord-of-changes"
+      },
+      {
+        "text": "UnsanctionedMagic",
+        "url": "https://xgm.guru/user/UnsanctMagic"
+      },
+      {
+        "text": "IronMaiden",
+        "url": "https://www.hiveworkshop.com/members/ironmaiden.180550/"
+      },
+      {
+        "text": "World of Warcraft asset",
+        "url": "https://wc3.ninja/models/1604007"
+      },
+      {
+        "text": "Blizzard Entertainment",
+        "url": "https://www.blizzard.com/"
+      },
+      {
+        "text": "Tyrande Ascended Classic",
+        "url": "https://www.hiveworkshop.com/threads/tyrande-ascended-classic.374502/"
+      },
+      {
+        "text": "FerSZ",
+        "url": "https://www.hiveworkshop.com/members/fersz.252357/"
+      }
+    ],
+    "searchDescription": "Lord of Change – Hero, a Daemons of Chaos model for Warcraft III Classic.",
+    "file": "WH_DOC_LordofChangeHero01.mdx",
+    "bytes": 442748,
+    "sha256": "0c2834c9526f24b4602de3b214964971dd190715e7755dbfc3660398a98f00da",
+    "geosets": [
+      {
+        "index": 0,
+        "vertices": 962,
+        "triangles": 988,
+        "material": 0,
+        "textures": [
+          "Textures\\hippogryph.blp"
+        ]
+      },
+      {
+        "index": 1,
+        "vertices": 56,
+        "triangles": 40,
+        "material": 1,
+        "textures": [
+          "Textures\\hippogryph.blp"
+        ]
+      },
+      {
+        "index": 2,
+        "vertices": 28,
+        "triangles": 14,
+        "material": 21,
+        "textures": [
+          "Buildings\\Other\\DragonBuildingBlack\\DragonRoostBlack.blp"
+        ]
+      },
+      {
+        "index": 3,
+        "vertices": 212,
+        "triangles": 174,
+        "material": 10,
+        "textures": [
+          "Units\\Creeps\\HarpyQueen\\HarpyQueen.blp"
+        ]
+      },
+      {
+        "index": 4,
+        "vertices": 772,
+        "triangles": 755,
+        "material": 4,
+        "textures": [
+          "Textures\\InfernalCannon.blp"
+        ]
+      },
+      {
+        "index": 5,
+        "vertices": 17,
+        "triangles": 24,
+        "material": 12,
+        "textures": [
+          "ReplaceableTextures\\CommandButtons\\BTNMagicalSentry.blp"
+        ]
+      },
+      {
+        "index": 6,
+        "vertices": 85,
+        "triangles": 97,
+        "material": 5,
+        "textures": [
+          "Team colour / glow",
+          "Buildings\\Undead\\AltarOfDarkness\\CreepyAltarOfDark.blp"
+        ]
+      },
+      {
+        "index": 7,
+        "vertices": 48,
+        "triangles": 40,
+        "material": 6,
+        "textures": [
+          "Doodads\\Cinematic\\RockinArthas\\ArthasCloakCredits.blp"
+        ]
+      },
+      {
+        "index": 8,
+        "vertices": 48,
+        "triangles": 40,
+        "material": 7,
+        "textures": [
+          "Abilities\\Spells\\Human\\DevotionAura\\AuraRuneArrow1.blp"
+        ]
+      },
+      {
+        "index": 9,
+        "vertices": 153,
+        "triangles": 132,
+        "material": 9,
+        "textures": [
+          "Units\\Creeps\\HarpyWitch\\HarpyWitch.blp"
+        ]
+      },
+      {
+        "index": 10,
+        "vertices": 59,
+        "triangles": 56,
+        "material": 8,
+        "textures": [
+          "Units\\Creeps\\WindSerpent\\Dragonhawk.blp"
+        ]
+      },
+      {
+        "index": 11,
+        "vertices": 12,
+        "triangles": 8,
+        "material": 3,
+        "textures": [
+          "UI\\Glues\\BattleNet\\BattlenetWorkingExpansion\\BNetWorkingExp0000.blp"
+        ]
+      },
+      {
+        "index": 12,
+        "vertices": 126,
+        "triangles": 128,
+        "material": 5,
+        "textures": [
+          "Team colour / glow",
+          "Buildings\\Undead\\AltarOfDarkness\\CreepyAltarOfDark.blp"
+        ]
+      },
+      {
+        "index": 13,
+        "vertices": 267,
+        "triangles": 115,
+        "material": 13,
+        "textures": [
+          "Doodads\\Cinematic\\IcecrownObelisk\\glow_runes.blp"
+        ]
+      },
+      {
+        "index": 14,
+        "vertices": 45,
+        "triangles": 48,
+        "material": 14,
+        "textures": [
+          "Textures\\CityStructures.blp"
+        ]
+      },
+      {
+        "index": 15,
+        "vertices": 96,
+        "triangles": 174,
+        "material": 15,
+        "textures": [
+          "Doodads\\Icecrown\\Structures\\Icecrown_Rubble\\Ice_Strucures.blp"
+        ]
+      },
+      {
+        "index": 16,
+        "vertices": 48,
+        "triangles": 72,
+        "material": 16,
+        "textures": [
+          "Textures\\FrostmMourne.blp"
+        ]
+      },
+      {
+        "index": 17,
+        "vertices": 20,
+        "triangles": 20,
+        "material": 17,
+        "textures": [
+          "Objects\\InventoryItems\\tomeBrown\\tomeBrown.blp"
+        ]
+      },
+      {
+        "index": 18,
+        "vertices": 66,
+        "triangles": 124,
+        "material": 18,
+        "textures": [
+          "Units\\Creeps\\HumanBattleship\\HumanBattleShip.blp"
+        ]
+      },
+      {
+        "index": 19,
+        "vertices": 49,
+        "triangles": 49,
+        "material": 2,
+        "textures": [
+          "Team colour / glow",
+          "Textures\\Priest.blp"
+        ]
+      },
+      {
+        "index": 20,
+        "vertices": 188,
+        "triangles": 212,
+        "material": 11,
+        "textures": [
+          "UI\\Glues\\SinglePlayer\\NightElfCampaign3D\\Cape.blp",
+          "ReplaceableTextures\\TeamColor\\TeamColor16.blp"
+        ]
+      },
+      {
+        "index": 21,
+        "vertices": 8,
+        "triangles": 4,
+        "material": 19,
+        "textures": [
+          "Textures\\Ballista.blp"
+        ]
+      },
+      {
+        "index": 22,
+        "vertices": 4,
+        "triangles": 2,
+        "material": 20,
+        "textures": [
+          "Abilities\\Spells\\Undead\\VampiricAura\\AuraRune6.blp"
+        ]
+      },
+      {
+        "index": 23,
+        "vertices": 186,
+        "triangles": 282,
+        "material": 22,
+        "textures": [
+          "Textures\\BlackDragon.blp"
+        ]
+      },
+      {
+        "index": 24,
+        "vertices": 72,
+        "triangles": 88,
+        "material": 23,
+        "textures": [
+          "Textures\\UndeadAirBarge.blp"
+        ]
+      },
+      {
+        "index": 25,
+        "vertices": 48,
+        "triangles": 72,
+        "material": 24,
+        "textures": [
+          "Textures\\GenericGlow64.blp"
+        ]
+      },
+      {
+        "index": 26,
+        "vertices": 48,
+        "triangles": 72,
+        "material": 25,
+        "textures": [
+          "Textures\\FrostmMourne.blp"
+        ]
+      },
+      {
+        "index": 27,
+        "vertices": 96,
+        "triangles": 174,
+        "material": 26,
+        "textures": [
+          "ReplaceableTextures\\Weather\\Lightning.blp"
+        ]
+      },
+      {
+        "index": 28,
+        "vertices": 96,
+        "triangles": 174,
+        "material": 27,
+        "textures": [
+          "ReplaceableTextures\\Weather\\Lightning.blp"
+        ]
+      },
+      {
+        "index": 29,
+        "vertices": 4,
+        "triangles": 2,
+        "material": 29,
+        "textures": [
+          "Team colour / glow"
+        ]
+      },
+      {
+        "index": 30,
+        "vertices": 12,
+        "triangles": 6,
+        "material": 30,
+        "textures": [
+          "Team colour / glow"
+        ]
+      },
+      {
+        "index": 31,
+        "vertices": 16,
+        "triangles": 8,
+        "material": 30,
+        "textures": [
+          "Team colour / glow"
+        ]
+      }
+    ],
+    "sequences": [
+      "Walk",
+      "Stand",
+      "Stand - 2",
+      "Attack",
+      "Attack - 2",
+      "Spell",
+      "Spell Throw",
+      "Spell Slam",
+      "Stand Channel",
+      "Death",
+      "Decay",
+      "Dissipate",
+      "Morph",
+      "Morph Alternate",
+      "Walk Alternate",
+      "Walk Alternate - 2",
+      "Stand Alternate",
+      "Attack Alternate",
+      "Spell Alternate",
+      "Spell Throw Alternate",
+      "Attack Slam Alternate",
+      "Stand Channel Alternate",
+      "Portrait",
+      "Portrait Talk"
+    ],
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_DOC_LordofChangeHero01.mdx",
+        "bytes": 442748
+      },
+      {
+        "label": "Optimized MDX",
+        "path": "models/WH_DOC_LordofChangeHero01Optimized.mdx",
+        "bytes": 420860
+      }
+    ],
+    "optimizedNote": "is about 21 KB smaller. It removes per-animation bounding boxes and reduces animation keyframes. Model editors may warn about missing extents, which is harmless. Use the full version if you want to edit the model.",
+    "imageVersion": "20261202-lord-of-change",
+    "textureFiles": {
+      "replaceabletextures\\teamcolor\\teamcolor16.blp": "textures/team/teamcolor16.png"
+    }
   }
 ]
