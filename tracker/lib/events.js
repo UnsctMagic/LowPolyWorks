@@ -6,7 +6,10 @@ export async function trackedModels({loadUnits=savedUnits,includeRemoved=false}=
  // A fresh query bypasses the Pages CDN copy, so a just-published model is accepted at once.
  const response=await fetch('https://www.lowpolyworks.com/catalogue.json?tracking='+Date.now(),{cache:'no-store'});
  if(!response.ok)throw Error('Tracking catalogue unavailable (HTTP '+response.status+')');
- const base=(await response.json()).map(model=>({id:model.id,name:model.name,slug:model.slug||model.id,hasPack:Boolean(model.downloadPack)}));
+ const base=(await response.json()).map(model=>({
+  id:model.id,name:model.name,slug:model.slug||model.id,
+  hasPack:Boolean(model.downloadPack||model.downloadOptions?.some(file=>file.path.endsWith('.zip')))
+ }));
  const units=await loadUnits();return [...base,...units.filter(card=>includeRemoved||!card.deletedAt).map(card=>({id:card.id,name:card.name,slug:card.id,url:'https://www.lowpolyworks.com/#model/'+card.id,hasPack:card.downloads.some(file=>/\.zip$/i.test(file.name))}))];
 }
 // Usage days follow Amsterdam time (CET/CEST), the owner's calendar day.

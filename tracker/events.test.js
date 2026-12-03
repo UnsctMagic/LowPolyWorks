@@ -168,6 +168,20 @@ test('the website reuses its browser ID after a refresh and on downloads',async(
  saved.clear();await page();assert.notEqual(events[0].visitorId,events[3].visitorId);
  await page({getItem(){throw Error('Storage disabled');}});assert.equal(events.length,5);assert.equal(events[4].visitorId,undefined);assert.equal(warnings.length,1);
 });
+test('catalogue download options allow ZIP tracking without a legacy downloadPack',async t=>{
+ const rows=[
+  {id:'zip-options',name:'ZIP options',downloadOptions:[{path:'downloads/full.zip'},{path:'downloads/optimized.zip'}]},
+  {id:'mdx-options',name:'MDX options',downloadOptions:[{path:'models/full.mdx'},{path:'models/optimized.mdx'}]},
+  {id:'legacy-pack',name:'Legacy pack',downloadPack:'downloads/legacy.zip'}
+ ];
+ t.mock.method(globalThis,'fetch',async()=>({ok:true,json:async()=>rows}));
+ const tracked=await trackedModels({loadUnits:async()=>[]});
+ const click=(model,format)=>validateModelEvent({id:randomUUID(),kind:'download',model,format},tracked);
+ assert.equal(click('zip-options','pack')?.format,'pack');
+ assert.equal(click('mdx-options','mdx')?.format,'mdx');
+ assert.equal(click('mdx-options','pack'),null);
+ assert.equal(click('legacy-pack','pack')?.format,'pack');
+});
 test('every unit is listed with its own count, including new units without downloads and removed units with history',async t=>{
  t.mock.method(globalThis,'fetch',async()=>({ok:true,json:async()=>[{id:'old-model',name:'Old Model'},{id:'new-model',name:'New Model'}]}));
  const units=[{id:'unit-live',name:'Live Unit',downloads:[{name:'live.mdx'}]},{id:'unit-hidden',name:'Hidden Unit',deletedAt:'2026-10-06T00:00:00Z',downloads:[{name:'pack.zip'}]}];
