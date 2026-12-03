@@ -1,5 +1,5 @@
 // This source is copied into the generated Pages _worker.js, with its release manifest.
-export function createAssetWorker(assets, previewBackend = null) {
+export function createAssetWorker(assets, previewBackend = null, handleChest = null) {
   const matches = (value, etag, weak = false) => value.split(',').some(item => {
     const tag = item.trim();
     return tag === '*' || (weak ? tag.replace(/^W\//, '') === etag.replace(/^W\//, '') : tag === etag);
@@ -7,6 +7,10 @@ export function createAssetWorker(assets, previewBackend = null) {
   const seconds = date => Math.floor(new Date(date).getTime() / 1000);
   return {
     async fetch(request, env) {
+      if (handleChest) {
+        const response = await handleChest(request,env);
+        if (response) return response;
+      }
       const url = new URL(request.url);
       if (previewBackend && ['/__preview-backend/api/publishing', '/__preview-backend/api/events'].includes(url.pathname)) {
         // Preview browser requests need the existing public-site Origin. No author cookies or credentials are forwarded.

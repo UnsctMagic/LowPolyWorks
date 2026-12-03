@@ -44,6 +44,7 @@ export function modelPage(template, row, thumbnail, army) {
   const description = (row.searchDescription ?? row.description).replace(/\s+/g, ' ').trim();
   const width = thumbnail.readUInt32BE(16), height = thumbnail.readUInt32BE(20);
   const metadata = [
+    ...(row.unlisted ? ['<meta name="robots" content="noindex, nofollow">'] : []),
     `<link rel="canonical" href="${url}">`,
     `<meta property="og:type" content="website">`,
     `<meta property="og:site_name" content="LowPolyWorks">`,
@@ -118,7 +119,9 @@ export function generateModelPages(root) {
   };
   writePage(cataloguePath, cataloguePage(template, armies, rows));
   for (const army of armies) writePage(armyPath(army), cataloguePage(template, armies, rows, army));
-  for (const row of rows) {
+  const secret = path.join(root, 'model/krell/unit.json');
+  const modelPages = fs.existsSync(secret) ? [...rows, JSON.parse(fs.readFileSync(secret, 'utf8'))] : rows;
+  for (const row of modelPages) {
     const army = armies.find(entry => entry.id === row.army);
     const thumbnail = fs.readFileSync(path.join(root, 'thumbs', `unit-${row.id}.png`));
     writePage(modelPath(row), modelPage(template, row, thumbnail, army));

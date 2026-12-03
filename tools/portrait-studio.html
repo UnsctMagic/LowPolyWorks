@@ -2,6 +2,7 @@
 import {createViewer} from '/viewer.js';
 const rows=await fetch('/catalogue.json').then(r=>r.json()),armies=await fetch('/armies.json').then(r=>r.json()),groups=await fetch('/variants.json').then(r=>r.json());
 const selected=new URLSearchParams(location.search).get('models')?.split(',');
+if(selected?.includes('krell')) rows.push(await fetch('/model/krell/unit.json').then(r=>r.json()));
 if(selected?.some(id=>id==='nurgling-of-nurgle'||id==='nurgling-of-nurgle-one-eyed-knight'||id==='nurgling-of-nurgle-spoon-gladiator'))for(const id of ['nurgling-of-nurgle','nurgling-of-nurgle-one-eyed-knight','nurgling-of-nurgle-spoon-gladiator'])if(!selected.includes(id))selected.push(id);
 const frames=new Map();
 function referenceRow(row){

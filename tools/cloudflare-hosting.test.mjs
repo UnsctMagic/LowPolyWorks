@@ -121,3 +121,30 @@ test('existing public tools URLs are copied as static assets',async t=>{
   const {site,out}=await fixture(t);await fs.mkdir(path.join(site,'tools'));await fs.writeFile(path.join(site,'tools/model-updates.mjs'),'export const published=true;');
   const manifest=await prepare({site,out});assert(manifest.files.some(file=>file.path==='tools/model-updates.mjs'));assert.equal(await fs.readFile(path.join(out,'pages/tools/model-updates.mjs'),'utf8'),'export const published=true;');
 });
+
+test('the chest routes check the session before reading private R2 objects', async t=>{
+  const {serveChest,chestObjects}=await import('../cloudflare/chest.mjs');
+  const cookie='__Host-lpwChest='+'a'.repeat(64), origin='https://www.lowpolyworks.com';
+  let opened=false, reads=0;
+  t.mock.method(globalThis,'fetch',async(url,{headers})=>{
+    assert.equal(headers.get('Cookie'),cookie);
+    if(url.endsWith('/open')){opened=true;return new Response(null,{status:204});}
+    return new Response(null,{status:opened?204:404});
+  });
+  const env={LARGE_ASSETS:{get:async()=>{reads++;return {size:4,body:'unit'};}}};
+  const get=(path,headers={})=>serveChest(new Request(origin+path,{headers}),env);
+  for(const path of ['/model/krell','/model/krell/',...Object.keys(chestObjects)]){
+    assert.equal((await get(path)).status,404);
+    assert.equal((await get(path,{Cookie:cookie})).status,404);
+  }
+  assert.equal(reads,0);
+  const post=site=>serveChest(new Request(origin+'/shredder/chest/open',{method:'POST',headers:{Origin:site,Cookie:cookie}}),env);
+  assert.equal((await post('https://elsewhere.example')).status,403);
+  assert.equal((await post(origin)).status,204);
+  for(const path of Object.keys(chestObjects)){
+    const response=await get(path,{Cookie:cookie});
+    assert.equal(await response.text(),'unit');
+    assert.match(response.headers.get('Cache-Control'),/no-store/);
+    assert.equal((await get(path)).status,404);
+  }
+});

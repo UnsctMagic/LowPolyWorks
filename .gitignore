@@ -10,3 +10,8 @@ tracker/.dev.vars*
 .cloudflare-build/
 .cloudflare-source/
 .wrangler/
+
+# Private chest contents are served from R2 after opening.
+/dist/model/krell/
+/dist/models/WH_VC_Krell.mdx
+/dist/thumbs/unit-krell.png

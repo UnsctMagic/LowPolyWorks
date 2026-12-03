@@ -2,7 +2,7 @@ import {timingSafeEqual} from 'node:crypto';
 // Removed Vault cards stay as named tombstones so their earlier downloads remain readable.
 export const unitsOf=state=>[...state.unitCards||[],...Object.entries(state.removedCards||{}).map(([id,row])=>({id,name:row.name,deletedAt:row.removedAt,downloads:[]}))];
 const savedUnits=async()=>{const {blobState}=await import('./publishing-state.js');return unitsOf((await blobState.read()).state);};
-export async function trackedModels({loadUnits=savedUnits,includeRemoved=false}={}){
+export async function trackedModels({loadUnits=savedUnits,includeRemoved=false,includeChest=true}={}){
  // A fresh query bypasses the Pages CDN copy, so a just-published model is accepted at once.
  const response=await fetch('https://www.lowpolyworks.com/catalogue.json?tracking='+Date.now(),{cache:'no-store'});
  if(!response.ok)throw Error('Tracking catalogue unavailable (HTTP '+response.status+')');
@@ -10,6 +10,7 @@ export async function trackedModels({loadUnits=savedUnits,includeRemoved=false}=
   id:model.id,name:model.name,slug:model.slug||model.id,
   hasPack:Boolean(model.downloadPack||model.downloadOptions?.some(file=>file.path.endsWith('.zip')))
  }));
+ if(includeChest)base.push({id:"krell",name:"Krell",slug:"krell",hasPack:false});
  const units=await loadUnits();return [...base,...units.filter(card=>includeRemoved||!card.deletedAt).map(card=>({id:card.id,name:card.name,slug:card.id,url:'https://www.lowpolyworks.com/#model/'+card.id,hasPack:card.downloads.some(file=>/\.zip$/i.test(file.name))}))];
 }
 // Usage days follow Amsterdam time (CET/CEST), the owner's calendar day.
@@ -31,7 +32,7 @@ export function authorized(header,secret){
 // Shredder interactions arrive as one batched count per page session; the counts live in the event path
 // (for example peek2.grab1.feed1.crack0.follow0.attack1) so reports can still be built from Blob listings alone.
 // Paths recorded before Bird Attack end at follow and read as attack0.
-export const shredderKinds=['peek','grab','feed','crack','follow','attack'];
+export const shredderKinds=['peek','grab','feed','crack','follow','attack','chest'];
 export function shredderCounts(counts){
  if(!counts||typeof counts!=='object'||Array.isArray(counts)||Object.keys(counts).some(key=>!shredderKinds.includes(key)))return null;
  const values=shredderKinds.map(kind=>counts[kind]??0);
@@ -40,7 +41,8 @@ export function shredderCounts(counts){
 }
 function parseShredderCounts(segment){
  const parts=String(segment).split('.');
- if(parts.length===shredderKinds.length-1)parts.push('attack0');
+ if(parts.length===5)parts.push('attack0');
+ if(parts.length===6)parts.push('chest0');
  if(parts.length!==shredderKinds.length)return null;
  const counts={};
  for(const [index,kind] of shredderKinds.entries()){const match=new RegExp('^'+kind+'(\\d{1,3})$').exec(parts[index]);if(!match)return null;counts[kind]=Number(match[1]);}

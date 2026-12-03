@@ -46,6 +46,8 @@ function fixture(testMode = true, random = .6, extras = {}) {
   const location = {href:'http://localhost/', origin:'http://localhost', pathname:'/', search:testMode ? '?peanut-test=1' : '',
     get hash(){return hash;}, set hash(value){if(value!==hash){hash=value;listeners.get('hashchange')?.({});}}};
   const context = vm.createContext({document, window:events, location,
+    ResizeObserver:class {observe(){} unobserve(){} disconnect(){}},
+    MutationObserver:class {observe(){} disconnect(){}},
     URL, URLSearchParams, Math:math, performance:{now:()=>now}, innerHeight:800,
     Image:class {complete=true; naturalWidth=1536; naturalHeight=1098;},
     getComputedStyle:()=>({visibility:'visible',borderLeftWidth:'18',borderRightWidth:'18',borderTopWidth:'18',borderBottomWidth:'18'}),
@@ -135,6 +137,7 @@ test('dropping commits immediately even with the hand over the peanut; he carrie
   const nut=f.state().peanut; f.click(nut.x,nut.y); f.move(700,300); f.advance(1000);
   f.click(700,300);
   assert.equal(f.state().phase,'chase'); assert.equal(f.state().peanut.state,'dropped');
+  f.context.Math.random=()=>.75; // Ordinary exit when the chest roll misses.
   let carry=false;
   for(let i=0; i<300 && f.state().peanut; i++) {f.step(); carry ||= f.state().peanut?.state === 'carried';}
   assert(carry); assert.equal(f.state().peanut,null); assert.equal(f.state().phase,'rest');
@@ -366,6 +369,7 @@ test('gravity bends a throw downward and air resistance reduces its horizontal s
 test('Shredder catches a moving throw and leaves with it', () => {
   const f=heldFixture(); f.move(530,390); f.step(); f.move(580,375); f.click(580,375);
   assert.equal(f.state().phase,'chase'); assert(f.state().peanut.vx>500);
+  f.context.Math.random=()=>.75;
   let carrying=false;
   for(let i=0;i<300 && f.state().peanut;i++) {f.step(); carrying ||= f.state().peanut?.state==='carried';}
   assert(carrying); assert.equal(f.state().peanut,null); assert.equal(f.state().phase,'rest');
@@ -426,6 +430,7 @@ test('ordinary downward drops bounce without breaking the shell', () => {
 
 test('Shredder collects the exposed kernels after a hard impact', () => {
   const f=heldFixture(); throwDown(f);
+  f.context.Math.random=()=>.75;
   let broken=false, carriedKernels=false;
   for(let i=0;i<300 && f.state().peanut;i++) {
     f.step(); broken ||= f.state().peanut?.broken===true;
@@ -881,4 +886,32 @@ test('the hat renderer loads only when a costume can show, and he waits for it',
   assert.notEqual(f.state().phase, 'rest', 'he appears once the crown is ready');
   assert.equal(bird.dataset.hat, 'morgoth');
   assert.equal(extras.hatImports.length, 1);
+});
+
+test('each eligible interaction rolls once at its own chest threshold', () => {
+  for (const [kind,chance] of [['peek',.20],['feed',.75],['attack',.25]]) {
+    for (const roll of [chance-.001,chance]) {
+      const f=kind==='feed'?heldOutsideTestView():fixture(false,.6);
+      if(kind==='peek'){f.context.visitor.choose('peek');f.advance(1600);}
+      f.context.Math.random=()=>roll;
+      if(kind==='peek'){const p=f.state().point;f.move(p.x,p.y);f.step();}
+      if(kind==='feed'){f.move(500,400);f.advance(300);f.click(500,400);}
+      if(kind==='attack'){
+        const target=f.nodes.find(n=>n.className==='slab');
+        const event=f.emit('lowpolyworks:bird-attack',{detail:{element:target,onHit(){}}});
+        assert(event.prevented);
+      }
+      f.advance(7500);
+      const chest=f.nodes.find(n=>n.className==='menu-buried-chest');
+      assert.equal(chest.hidden,roll>=chance,kind+' roll '+roll);
+      if(roll<chance){
+        assert.equal(chest.dataset.state,'landed');
+        chest.onclick();
+        assert.equal(chest.hidden,true,'opening consumes the chest immediately');
+        f.advance(1000); f.emit('pageshow',{persisted:true}); f.step();
+        assert.equal(chest.hidden,true,'the consumed chest stays hidden on Back');
+        chest.onclick(); assert.equal(playedIn(f).filter(k=>k==='chest').length,1);
+      }
+    }
+  }
 });

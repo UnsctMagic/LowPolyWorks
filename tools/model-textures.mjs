@@ -18,7 +18,7 @@ const mdlxl = path.resolve(options['--mdlxl'] || path.join(os.homedir(), 'Docume
 const archives = path.resolve(options['--archives'] || 'D:/WarcraftStuff');
 const game = path.resolve(options['--game'] || 'D:/Warcraft III');
 const rows = JSON.parse(await fs.readFile(path.join(root, 'dist/catalogue.json'), 'utf8'));
-const row = rows.find(entry => entry.id === id);
+const row = id === 'krell' ? JSON.parse(await fs.readFile(path.join(root, 'dist/model/krell/unit.json'), 'utf8')) : rows.find(entry => entry.id === id);
 if (!row) throw Error(`Unknown catalogue ID: ${id}`);
 const modelPath = path.join(root, 'dist/models', row.file);
 const bytes = await fs.readFile(modelPath);

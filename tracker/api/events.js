@@ -12,6 +12,7 @@ export function createEventsHandler({writeBlob=put,loadModels=trackedModels}={})
  if(Number(req.headers['content-length'])>512){res.status(413).end();return;}
  if(typeof input==='string'){try{input=JSON.parse(input);}catch{res.status(400).end();return;}}
  // An app ping carries only its kind and version; the event ID is made here.
+ if(input?.kind==='shredder' && input.counts?.chest){res.status(400).end();return;}
  if(app)input={kind:input?.kind,version:input?.version,id:crypto.randomUUID()};
  try{
   const models=(input?.kind==='download'&&input.model!=='mdlxl'||input?.kind==='view')?await loadModels():[];

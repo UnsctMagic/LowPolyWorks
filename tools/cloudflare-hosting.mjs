@@ -7,6 +7,8 @@ import {spawn} from 'node:child_process';
 import {S3Client, HeadObjectCommand, GetObjectCommand} from '@aws-sdk/client-s3';
 import {Upload} from '@aws-sdk/lib-storage';
 
+import {chestRoutes,chestObjects} from '../cloudflare/chest.mjs';
+
 export const LIMIT = 25 * 1024 * 1024;
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const backend = 'https://lowpolyworks-vault.lowpolyworks-internal-tracker.workers.dev';
@@ -71,6 +73,7 @@ export async function prepare({site, out = outputRoot, preview = false, revision
   const manifest = {version:1,revision,preview,source:site,files:[],oversized:[],transformed:[],generated:[]};
   for (const name of await filesIn(site)) {
     if (['_worker.js','_routes.json'].includes(name)) throw Error(`The source already owns ${name}; reconcile that hosting configuration before deployment.`);
+    if (Object.hasOwn(chestObjects,'/'+name)) throw Error('Private chest file found in public release: '+name);
     const sourceFile = path.join(site,name), meta = await fingerprint(createReadStream(sourceFile));
     const entry = {path:name,...meta,type:contentType(name)};
     if (meta.size > LIMIT) {
@@ -91,10 +94,12 @@ export async function prepare({site, out = outputRoot, preview = false, revision
     manifest.files.push(entry);
   }
   const assets = Object.fromEntries(manifest.oversized.map(entry=>['/'+entry.path,entry]));
-  const routes = routeRules([...Object.keys(assets),...(preview?['/__preview-backend/api/publishing','/__preview-backend/api/events']:[])]);
+  const hasChest = manifest.files.some(entry=>entry.path==='ui/visitor/buried-chest-closed.webp');
+  const routes = routeRules([...Object.keys(assets),...(hasChest?chestRoutes:[]),...(preview?['/__preview-backend/api/publishing','/__preview-backend/api/events']:[])]);
   if (routes.length) {
     const worker = await fs.readFile(path.join(project,'cloudflare/asset-worker.mjs'),'utf8');
-    await fs.writeFile(path.join(stage,'_worker.js'),`${worker}\nexport default createAssetWorker(${JSON.stringify(assets)}, ${JSON.stringify(preview ? backend : null)});\n`);
+    const chest = hasChest ? await fs.readFile(path.join(project,'cloudflare/chest.mjs'),'utf8') : '';
+    await fs.writeFile(path.join(stage,'_worker.js'),`${chest}\n${worker}\nexport default createAssetWorker(${JSON.stringify(assets)}, ${JSON.stringify(preview ? backend : null)}, ${hasChest?'serveChest':'null'});\n`);
     await fs.writeFile(path.join(stage,'_routes.json'),JSON.stringify({version:1,include:routes,exclude:[]},null,2)+'\n');
     manifest.generated.push('_worker.js','_routes.json');
   }

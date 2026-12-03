@@ -1,0 +1,6 @@
+export function stashMetrics(stats){
+ const number=value=>new Intl.NumberFormat().format(value||0);
+ const rows=[['peek','Played with his peeking','Times they made him duck while he peeked'],['grab','Caught a falling peanut','Peanuts grabbed out of the air'],['feed','Fed him peanuts','Peanuts they threw that he caught'],['crack','Cracked a shell','Hard throws that broke the shell'],['follow','Led him across menus','Menu changes with a peanut in hand'],['attack','Sent him on a Bird Attack','Units he dived through in a model preview'],['chest',"Opened Shredder's buried chest",'First openings of the Krell chest per browser session']];
+ const metric=(value,label)=>`<div class="metric"><strong>${number(value)}</strong><span>${label}</span></div>`;
+ return `<div class="metrics">${metric(stats.people,'People who played with him')}${metric(stats.interactions.feed.count,'Peanuts fed')}${metric(stats.interactions.feed.people,'People who fed him')}${metric(stats.interactions.chest?.count,'Chests opened')}</div><table><thead><tr><th scope="col">What they did</th><th scope="col">People</th><th scope="col">Times</th></tr></thead><tbody>${rows.map(([kind,label,detail])=>`<tr><td>${label}<br><span class="hint">${detail}</span></td><td>${number(stats.interactions[kind]?.people)}</td><td>${number(stats.interactions[kind]?.count)}</td></tr>`).join('')}</tbody></table>`;
+}

@@ -75,6 +75,7 @@ test('newly published models are accepted and reported without restarting the tr
  assert.deepEqual(res.body.models,[
   {id:'future-model',name:'Future Model',mdxClicks:1,packClicks:1,total:2,views:0},
   {id:'existing-model',name:'Existing Model',mdxClicks:1,packClicks:0,total:1,views:0},
+  {id:'krell',name:'Krell',mdxClicks:0,packClicks:0,total:0,views:0},
  ]);
  assert.equal(res.body.totals.downloadClicks,3);
 });
@@ -185,14 +186,15 @@ test('catalogue download options allow ZIP tracking without a legacy downloadPac
 test('every unit is listed with its own count, including new units without downloads and removed units with history',async t=>{
  t.mock.method(globalThis,'fetch',async()=>({ok:true,json:async()=>[{id:'old-model',name:'Old Model'},{id:'new-model',name:'New Model'}]}));
  const units=[{id:'unit-live',name:'Live Unit',downloads:[{name:'live.mdx'}]},{id:'unit-hidden',name:'Hidden Unit',deletedAt:'2026-10-06T00:00:00Z',downloads:[{name:'pack.zip'}]}];
- assert.deepEqual((await trackedModels({loadUnits:async()=>units})).map(model=>model.id),['old-model','new-model','unit-live']);
- const all=await trackedModels({loadUnits:async()=>units,includeRemoved:true});assert.deepEqual(all.map(model=>model.id),['old-model','new-model','unit-live','unit-hidden']);
+ assert.deepEqual((await trackedModels({loadUnits:async()=>units})).map(model=>model.id),['old-model','new-model','krell','unit-live']);
+ const all=await trackedModels({loadUnits:async()=>units,includeRemoved:true});assert.deepEqual(all.map(model=>model.id),['old-model','new-model','krell','unit-live','unit-hidden']);
  const blob=(model,format)=>({pathname:eventPath({id:randomUUID(),kind:'download',model,format},now),uploadedAt:now});
  const report=summarizeEvents([blob('old-model','mdx'),blob('unit-hidden','pack'),blob('unit-hidden','mdx'),blob('retired-model','mdx')],{models:all});
  assert.deepEqual(report.models,[
   {id:'unit-hidden',name:'Hidden Unit',mdxClicks:1,packClicks:1,total:2,views:0},
   {id:'old-model',name:'Old Model',mdxClicks:1,packClicks:0,total:1,views:0},
   {id:'retired-model',name:'retired-model',mdxClicks:1,packClicks:0,total:1,views:0,unlisted:true},
+  {id:'krell',name:'Krell',mdxClicks:0,packClicks:0,total:0,views:0},
   {id:'unit-live',name:'Live Unit',mdxClicks:0,packClicks:0,total:0,views:0},
   {id:'new-model',name:'New Model',mdxClicks:0,packClicks:0,total:0,views:0},
  ]);
@@ -212,9 +214,9 @@ test("Shredder's play arrives as one batched count per session and its counts li
  const blobs=[],collect=createEventsHandler({writeBlob:async(pathname,data)=>blobs.push({pathname,uploadedAt:JSON.parse(data).recordedAt})});
  const send=async body=>{const res=response();await collect({method:'POST',headers:{origin:'https://www.lowpolyworks.com','x-vercel-ip-country':'NL'},body},res);return res.statusCode;};
  assert.equal(await send({id:randomUUID(),visitorId:id,kind:'shredder',counts:{peek:2,feed:1,attack:1}}),204);
- assert.match(blobs[0].pathname,/^live\/v3\/\d{4}-\d{2}-\d{2}\/shredder\/peek2\.grab0\.feed1\.crack0\.follow0\.attack1\/session\//);
+ assert.match(blobs[0].pathname,/^live\/v3\/\d{4}-\d{2}-\d{2}\/shredder\/peek2\.grab0\.feed1\.crack0\.follow0\.attack1\.chest0\/session\//);
  assert(blobs[0].pathname.includes('/session/'+id+'/NL/'));
- for(const counts of [{},{peek:0},{peek:-1},{peek:1.5},{peek:1000},{peek:'1'},{scratch:1},[1],null])
+ for(const counts of [{},{peek:0},{peek:-1},{peek:1.5},{peek:1000},{chest:1},{peek:'1'},{scratch:1},[1],null])
   assert.equal(await send({id:randomUUID(),visitorId:id,kind:'shredder',counts}),400,JSON.stringify(counts));
  assert.equal(blobs.length,1);
 });
@@ -225,14 +227,14 @@ test("Shredder's Stash counts people and interactions apart from the site totals
   {pathname:eventPath({...validateEvent({id:randomUUID(),visitorId:id,kind:'visit'}),country:'NL'},now),uploadedAt:at},
   play('peek2.grab1.feed1.crack0.follow0',id),play('peek1.grab0.feed2.crack1.follow0',id,'2026-10-06'),
   play('peek0.grab0.feed1.crack0.follow1',other),play('peek3.grab0.feed0.crack0.follow0','anonymous'),
-  play('peek0.grab0.feed0.crack0.follow0.attack2',other),play('peek0.grab0.feed0.crack0.follow0.attack1',id),
+  play('peek0.grab0.feed0.crack0.follow0.attack2',other),play('peek0.grab0.feed0.crack0.follow0.attack1.chest1',id),
   play('peek0.grab0.feed0.crack0.follow0.attack1.extra9',other),
   play('peek9.grab9.feed9.crack9.follow9',other,'2026-10-05','testing'),play('nonsense',other),
  ];
  const report=summarize(blobs);
  assert.deepEqual(report.totals,{pageLoads:1,downloadClicks:0,modelViews:0,uniqueVisitors:1},'site totals are unchanged by play');
  assert.equal(report.shredder.people,2);
- assert.deepEqual(report.shredder.interactions,{peek:{count:6,people:1},grab:{count:1,people:1},feed:{count:4,people:2},crack:{count:1,people:1},follow:{count:1,people:1},attack:{count:3,people:2}},'paths from before Bird Attack read as attack0');
+ assert.deepEqual(report.shredder.interactions,{peek:{count:6,people:1},grab:{count:1,people:1},feed:{count:4,people:2},crack:{count:1,people:1},follow:{count:1,people:1},attack:{count:3,people:2},chest:{count:1,people:1}},'paths from before Bird Attack read as attack0');
  assert.equal(summarize(blobs,{from:'2026-10-06'}).shredder.interactions.feed.count,2);
  assert(!JSON.stringify(report.shredder).includes(id),'no browser IDs leave the report');
 });

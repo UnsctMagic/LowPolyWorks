@@ -15,7 +15,7 @@ export function createModelFollows({store,env,sendEmail,mailConfigured,now,loadM
  }
  async function modelOf(id){
   if(typeof id!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))fail(400,'Choose a model.');
-  const model=(await loadModels()).find(row=>row.id===id);
+  const model=(await loadModels({includeChest:false})).find(row=>row.id===id);
   if(!model)fail(404,'This model is not in the catalogue.');
   return model;
  }

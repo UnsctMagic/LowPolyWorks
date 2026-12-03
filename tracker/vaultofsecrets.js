@@ -1,3 +1,4 @@
+import {stashMetrics} from './shredder-stash.js';
 import {put} from './vendor/blob-client.js';
 import {postBody} from './post-format.js';
 import {uploadImage} from './upload-workflow.js';
@@ -211,16 +212,14 @@ const activityFamilyNames=new Map([
 function unitIndex(report){
  const name=(row,title=row.name)=>{const variant=variantLabels.get(row.id);if(!variant)return title;const base=activityFamilyNames.get(variant.groupId)??title;return base+' · '+variant.label;};
  const index=new Map(units().map(row=>[row.id,{id:row.id,name:name(row,row.id==='nurgle'?'Knight of Nurgle - Old':row.name),army:row.army,group:row.group||'Other projects',tag:row.removeAt?'Removing':row.hidden?'Hidden':row.kind==='vault'?'Vault':''}])),removed=new Set(account.removedModels||[]);
- for(const row of report.models)if(!index.has(row.id))index.set(row.id,{id:row.id,name:name(row),army:'',group:'Removed or unlisted',tag:removed.has(row.id)||row.id.startsWith('unit-')?'Removed':'Unlisted'});
+ for(const row of report.models)if(!index.has(row.id))index.set(row.id,{id:row.id,name:name(row),army:row.id==='krell'?'vampire-counts':'',group:row.id==='krell'?'Vampire Counts':'Removed or unlisted',tag:removed.has(row.id)||row.id.startsWith('unit-')?'Removed':'Unlisted'});
  return index;
 }
 // Shredder's Stash: how other people play with Shredder. Counts come batched from the site and never include opted-out browsers.
 async function stash(){
  const panel=app.querySelector('#stash-panel');panel.textContent='Opening the stash…';
- const report=await api('analytics'),stats=report.shredder,number=value=>new Intl.NumberFormat().format(value||0);
- const rows=[['peek','Played with his peeking','Times they made him duck while he peeked'],['grab','Caught a falling peanut','Peanuts grabbed out of the air'],['feed','Fed him peanuts','Peanuts they threw that he caught'],['crack','Cracked a shell','Hard throws that broke the shell'],['follow','Led him across menus','Menu changes with a peanut in hand'],['attack','Sent him on a Bird Attack','Units he dived through in a model preview']];
- const metric=(value,label)=>`<div class="metric"><strong>${number(value)}</strong><span>${label}</span></div>`;
- panel.innerHTML=`<h2>Shredder's Stash</h2><div class="metrics">${metric(stats.people,'People who played with him')}${metric(stats.interactions.feed.count,'Peanuts fed')}${metric(stats.interactions.feed.people,'People who fed him')}</div><table><thead><tr><th scope="col">What they did</th><th scope="col">People</th><th scope="col">Times</th></tr></thead><tbody>${rows.map(([kind,label,detail])=>`<tr><td>${label}<br><span class="hint">${detail}</span></td><td>${number(stats.interactions[kind].people)}</td><td>${number(stats.interactions[kind].count)}</td></tr>`).join('')}</tbody></table><p class="hint" style="margin-top:12px">People are anonymous browsers. Your own play is never counted: browsers that opened the site with the opt-out link, the peanut test view and localhost send nothing. ${optOutSaved===false?'<strong>This browser blocks site storage, so it could not be excluded automatically.</strong> ':'This browser is excluded again every time you log in to the Vault. '}On a device where you don\'t open the Vault, use <a href="https://www.lowpolyworks.com/?tracking-opt-out" target="_blank" rel="noopener">Exclude this browser</a>. ${stats.lastPlayedAt?'Last play recorded '+escape(new Date(stats.lastPlayedAt).toLocaleString())+'.':'No play recorded yet.'} Updated ${escape(new Date(report.asOf).toLocaleString())}.</p>`;
+ const report=await api('analytics'),stats=report.shredder;
+ panel.innerHTML=`<h2>Shredder's Stash</h2>${stashMetrics(stats)}<p class="hint" style="margin-top:12px">People are anonymous browsers. Your own play is never counted: browsers that opened the site with the opt-out link, the peanut test view and localhost send nothing. ${optOutSaved===false?'<strong>This browser blocks site storage, so it could not be excluded automatically.</strong> ':'This browser is excluded again every time you log in to the Vault. '}On a device where you don\'t open the Vault, use <a href="https://www.lowpolyworks.com/?tracking-opt-out" target="_blank" rel="noopener">Exclude this browser</a>. ${stats.lastPlayedAt?'Last play recorded '+escape(new Date(stats.lastPlayedAt).toLocaleString())+'.':'No play recorded yet.'} Updated ${escape(new Date(report.asOf).toLocaleString())}.</p>`;
 }
 // Problem reports sent from the MDLxL app. Messages are untrusted text, so they are only ever set as textContent.
 let showReviewed=false;

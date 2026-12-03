@@ -7,6 +7,7 @@ import {createFeedback} from './lib/feedback.js';
 import {createHandler as createNotificationsHandler} from './api/model-notifications.js';
 import {createPublishing} from './lib/publishing.js';
 import {mailConfigured,sendEmail} from './lib/publishing-mail.js';
+import {chestRequest} from './lib/chest.js';
 import {trackedModels,unitsOf} from './lib/events.js';
 import {createD1State,createD1Events} from './lib/d1.js';
 import {runVercelHandler} from './cloudflare/adapter.js';
@@ -27,7 +28,9 @@ function servicesFor(env){
  return services={db:env.DB,store,events,loadModels,eventModels,publishing,feedback:createFeedback(env.DB,env)};
 }
 export default {async fetch(request,env,ctx){
- const {pathname}=new URL(request.url),{events,loadModels,eventModels,publishing,feedback}=servicesFor(env);
+ const {pathname}=new URL(request.url);
+ if(pathname.startsWith('/api/chest/'))return chestRequest(request,env);
+ const {events,loadModels,eventModels,publishing,feedback}=servicesFor(env);
  const handler={
   '/api/publishing':()=>createPublishingHandler(publishing,{summary:events.summary,loadModels,env,feedback}),
   '/api/events':()=>createEventsHandler({writeBlob:events.write,loadModels:eventModels}),
