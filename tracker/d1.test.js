@@ -8,6 +8,7 @@ import {summarize} from './lib/events.js';
 // A small stand-in for the D1 binding, backed by Node's built-in SQLite.
 export function sqliteD1(){
  const sqlite=new DatabaseSync(':memory:');sqlite.exec(readFileSync(new URL('./migrations/0001_init.sql',import.meta.url),'utf8'));
+ sqlite.exec(readFileSync(new URL('./migrations/0005_special_events_index.sql',import.meta.url),'utf8'));
  const statement=(sql,params=[])=>({bind:(...values)=>statement(sql,values),async first(){return sqlite.prepare(sql).get(...params)??null;},async all(){return {results:sqlite.prepare(sql).all(...params)};},async run(){const info=sqlite.prepare(sql).run(...params);return {meta:{changes:Number(info.changes)}};}});
  return {prepare:sql=>statement(sql),batch:statements=>Promise.all(statements.map(s=>s.all())),sqlite};
 }
@@ -38,6 +39,10 @@ function sampleBlobs(){
   add(`testing/v3/${date}/tutorial/anchor/en/${visitor}/NL/${id(++n)}.json`,at);
   add(`live/v3/${date}/tutorial/Bad..id/en/${visitor}/NL/${id(++n)}.json`,at);
  }
+ // The first known country wins; equal timestamps resolve by country code, independent of insertion order.
+ const tiedVisitor=id(99),sameInstant='2026-10-06T11:00:00.000Z';
+ for(const [country,at] of [['ZZ','2026-10-06T10:00:00.000Z'],['US',sameInstant],['DE',sameInstant],['CA','2026-10-06T12:00:00.000Z']])
+  add(`live/v3/2026-10-06/visit/site/none/${tiedVisitor}/${country}/${id(++n)}.json`,at);
  return blobs;
 }
 const sorted=report=>({...report,timeline:[...report.timeline].sort((a,b)=>a.slice(0,4).join('|').localeCompare(b.slice(0,4).join('|')))});

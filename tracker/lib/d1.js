@@ -29,23 +29,23 @@ export const insertEvent=(db,row)=>db.prepare(insert).bind(row.pathname,row.reco
 export function createD1Events(db){
  // The events handler stores each event under its Blob pathname with a JSON body.
  const write=async(pathname,body)=>{await insertEvent(db,eventRow(pathname,JSON.parse(body).recordedAt)).run();};
- // Aggregates in SQL, so the CPU cost stays flat as events accumulate.
  async function summary({from='',to='',models=[]}={}){
-  const where='WHERE valid=1 AND (?1=\'\' OR date>=?1) AND (?2=\'\' OR date<=?2)',q=sql=>db.prepare(sql).bind(from,to);
-  const [totalsRows,dailyRows,timelineRows,countryRows,shredderRows,updateRows,tutorialRows]=(await db.batch([
+  const dateFilters=[],dates=[];
+  if(from){dateFilters.push('date>=?');dates.push(from);}
+  if(to){dateFilters.push('date<=?');dates.push(to);}
+  const range=dateFilters.length?' AND '+dateFilters.join(' AND '):'';
+  const where='WHERE valid=1'+range;
+  const q=sql=>dates.length?db.prepare(sql).bind(...dates):db.prepare(sql);
+  const [totalsRows,dailyRows,timelineRows,countryRows,specialRows]=(await db.batch([
    q(`SELECT SUM(kind='visit') pageLoads,SUM(kind='download') downloadClicks,SUM(kind='view') modelViews,COUNT(DISTINCT visitor) uniqueVisitors,SUM(kind='visit' AND visitor IS NOT NULL) identifiedPageLoads,SUM(kind='visit' AND visitor IS NULL) unidentifiedPageLoads,MAX(recorded_at) lastRecordedAt FROM events ${where}`),
    q(`SELECT date,SUM(kind='visit') pageLoads,SUM(kind='download') downloadClicks,COUNT(DISTINCT visitor) uniqueVisitors FROM events ${where} GROUP BY date ORDER BY date`),
    q(`SELECT date,kind,model,format,COUNT(*) count FROM events ${where} AND kind<>'visit' GROUP BY date,kind,model,format ORDER BY date,kind,model,format`),
-   // Each browser counts once, in the first known country of the period.
-   q(`SELECT country code,COUNT(*) uniqueVisitors FROM (SELECT country,ROW_NUMBER() OVER (PARTITION BY visitor ORDER BY recorded_at,country) rank FROM events ${where} AND visitor IS NOT NULL AND country<>'ZZ') WHERE rank=1 GROUP BY country`),
-   // Shredder sessions are few (batched, a handful per browser a day), so summarize() reads them from their pathnames.
-   q(`SELECT pathname,recorded_at uploadedAt FROM events WHERE kind='shredder' AND (?1='' OR date>=?1) AND (?2='' OR date<=?2)`),
-   // MDLxL updates are one per downloaded release, so they are read the same way.
-   // The date column already limits both to the period; older pathnames carry UTC dates.
-   q(`SELECT pathname,recorded_at uploadedAt FROM events WHERE kind='update' AND (?1='' OR date>=?1) AND (?2='' OR date<=?2)`),
-   // Tutorial opens are at most one per tutorial per browser a day.
-   q(`SELECT pathname,recorded_at uploadedAt FROM events WHERE kind='tutorial' AND (?1='' OR date>=?1) AND (?2='' OR date<=?2)`),
+   // ISO timestamps sort chronologically, and the two-letter country breaks ties at the same instant.
+   q(`SELECT code,COUNT(*) uniqueVisitors FROM (SELECT SUBSTR(MIN(recorded_at||' '||country),-2) code FROM events ${where} AND visitor IS NOT NULL AND country<>'ZZ' GROUP BY visitor) GROUP BY code`),
+   // Filter by the stored Amsterdam date. Older pathnames still carry the original UTC date.
+   q(`SELECT pathname,recorded_at uploadedAt FROM events WHERE kind IN ('shredder','update','tutorial')${range}`),
   ])).map(result=>result.results);
+  const {shredder,updates,tutorials}=summarize(specialRows);
   const row=totalsRows[0]||{},totals={pageLoads:row.pageLoads||0,downloadClicks:row.downloadClicks||0,modelViews:row.modelViews||0,uniqueVisitors:row.uniqueVisitors||0};
   const applications=[{id:'mdlxl',name:'MDLxL',zipClicks:0,total:0}],byModel=new Map();
   for(const model of models)byModel.set(model.id,{id:model.id,name:model.name,mdxClicks:0,packClicks:0,total:0,views:0});
@@ -58,7 +58,7 @@ export function createD1Events(db){
   const known=countryRows.reduce((sum,row)=>sum+row.uniqueVisitors,0),countries=[...countryRows,...totals.uniqueVisitors>known?[{code:'ZZ',uniqueVisitors:totals.uniqueVisitors-known}]:[]]
    .map(({code,uniqueVisitors})=>({code,name:code==='ZZ'?'Unknown':regionNames.of(code),uniqueVisitors,share:uniqueVisitors/totals.uniqueVisitors}))
    .sort((a,b)=>(a.code==='ZZ')-(b.code==='ZZ')||b.uniqueVisitors-a.uniqueVisitors||a.name.localeCompare(b.name));
-  return {totals,coverage:{identifiedPageLoads:row.identifiedPageLoads||0,unidentifiedPageLoads:row.unidentifiedPageLoads||0},lastRecordedAt:row.lastRecordedAt||null,countries,shredder:summarize(shredderRows).shredder,updates:summarize(updateRows).updates,tutorials:summarize(tutorialRows).tutorials,daily:dailyRows.map(({date,pageLoads,downloadClicks,uniqueVisitors})=>({date,pageLoads,downloadClicks,uniqueVisitors})),
+  return {totals,coverage:{identifiedPageLoads:row.identifiedPageLoads||0,unidentifiedPageLoads:row.unidentifiedPageLoads||0},lastRecordedAt:row.lastRecordedAt||null,countries,shredder,updates,tutorials,daily:dailyRows.map(({date,pageLoads,downloadClicks,uniqueVisitors})=>({date,pageLoads,downloadClicks,uniqueVisitors})),
    models:[...byModel.values()].sort((a,b)=>b.total-a.total||b.views-a.views||a.name.localeCompare(b.name)),applications,timeline:timelineRows.map(({date,kind,model,format,count})=>[date,kind,model,format,count]),measurement};
  }
  return {write,summary};
