@@ -109,7 +109,7 @@ function moveFood(nut, seconds, width, height) {
 // A 'lowpolyworks:bird-attack' window event ({element, onHit}) sends him diving through element;
 // he cancels the event when he takes it, and calls onHit as he passes through.
 // onInteraction(kind) hears how a visitor plays with him: 'peek', 'grab', 'feed', 'crack' or 'follow'.
-export function startMenuVisitor({onInteraction} = {}) {
+export function startMenuVisitor({onInteraction,chestTracking} = {}) {
   const css = document.createElement('link');
   css.rel = 'stylesheet'; css.href = new URL('./menu-visitor.css' + new URL(import.meta.url).search, import.meta.url).href; // Shares the script's cache key.
   document.head.append(css);
@@ -145,6 +145,8 @@ export function startMenuVisitor({onInteraction} = {}) {
   const food = document.createElement('div'); food.className = 'menu-peanut';
   foodLayer.append(food); document.body.append(foodLayer);
   const peanutTest = new URLSearchParams(location.search).has('peanut-test');
+  const localReview = ['localhost','127.0.0.1'].includes(new URL(location.href).hostname);
+  const offlinePlay = peanutTest && localReview;
   // The test view is the owner's own playground, so it never counts.
   const played = kind => { if (!peanutTest) onInteraction?.(kind); };
   // He arrives seconds after the page opens, so his art yields bandwidth to the page itself.
@@ -197,6 +199,249 @@ export function startMenuVisitor({onInteraction} = {}) {
   const visitModes = [], regionVisits = new Map();
   const pictureSurfaces = () => [...new Set([...document.querySelectorAll('#app img, #app canvas, #app video, #app iframe')]
     .map(media => media.closest('.army-picture, .card-portrait, .model-stage, .post-media, .post-inline-image, .post-video') || media))];
+
+  // A session cookie follows the visitor across pages and tabs. A reload during
+  // the flight resumes the delivery, and opening the same chest counts once.
+  const chestKey = 'lpwKrellChest';
+  const chestState = () => (document.cookie || '').match(/(?:^|; )lpwKrellChest=(earned|landed|opened)(?:;|$)/)?.[1];
+  let gift = chestState(), delivery = null, landing = null, landingChosen = false;
+  let aimX = .5, chestRoute = '', chestWidth = 0, chestHeight = 0, chestPage = null;
+  const chest = document.createElement('a');
+  chest.className = 'menu-buried-chest';
+  chest.href = offlinePlay ? '/model/krell/?peanut-test' : '/model/krell/' + (new URLSearchParams(location.search).has('tracking-test') ? '?tracking-test' : '');
+  chest.setAttribute('aria-label', "Open Shredder's buried chest");
+  chest.title = "Open Shredder's buried chest";
+  chest.hidden = true;
+  document.body.append(chest);
+
+  let chestArt, landingSpot, chestResize, chestChanges;
+  const chestChannel = typeof BroadcastChannel === 'function' ? new BroadcastChannel(chestKey) : null;
+  if (chestChannel) chestChannel.onmessage = syncGift;
+
+  function invalidateChestPosition() { landingSpot = null; }
+
+  function loadChest() {
+    if (chestArt) return;
+    chestArt = new Image();
+    chestArt.alt = '';
+    chestArt.src = new URL('./ui/visitor/buried-chest-closed.webp', import.meta.url).href;
+    chest.append(chestArt);
+    window.addEventListener('scroll', invalidateChestPosition, true);
+    window.addEventListener('resize', invalidateChestPosition);
+    chestResize = new ResizeObserver(invalidateChestPosition);
+    chestResize.observe(document.body);
+    const app = document.querySelector('#app');
+    if (app) {
+      chestChanges = new MutationObserver(invalidateChestPosition);
+      chestChanges.observe(app, {childList:true});
+    }
+  }
+
+  function hideChest() {
+    chest.hidden = true;
+    chestResize?.disconnect(); chestChanges?.disconnect();
+    window.removeEventListener('scroll', invalidateChestPosition, true);
+    window.removeEventListener('resize', invalidateChestPosition);
+  }
+
+  function saveGift(state) {
+    gift = state;
+    document.cookie = chestKey + '=' + state + '; Path=/; SameSite=Lax';
+  }
+
+  let requestingGift = false, openingChest = false;
+  async function rollGift(kind) {
+    if (!gift) gift = chestState();
+    if (gift || requestingGift) return;
+    if (localReview) {
+      if (Math.random() < {peek:.20,feed:.75,attack:.25}[kind]) beginDelivery();
+      return;
+    }
+    if (peanutTest) return;
+    requestingGift = true;
+    try {
+      const result = await fetch('/shredder/chest/' + kind, {method:'POST'});
+      if (result.status === 200 && !chestState()) beginDelivery();
+      if (result.status === 409) saveGift('opened');
+    } catch { /* The next eligible interaction can try again. */ }
+    finally { requestingGift = false; }
+  }
+
+  function beginDelivery() {
+    saveGift('earned');
+    delivery = {stage:'leave'};
+    aimX = between(.36, .64);
+  }
+
+  let testButton;
+  if (offlinePlay) {
+    testButton = document.createElement('button');
+    testButton.type = 'button';
+    testButton.className = 'iron-button menu-chest-test';
+    testButton.textContent = 'Test chest drop';
+    testButton.onclick = testChestDrop;
+    document.body.append(testButton);
+  }
+
+  function testChestDrop() {
+    if (delivery) return;
+    if (chestArt) {
+      hideChest();
+      chestArt.remove();
+      chestArt = null;
+    }
+    landing = null; landingChosen = false; invalidateChestPosition();
+    beginDelivery();
+    if (phase === 'rest' || !paintedPoint) {
+      direction = -1;
+      takeOff({x:layer.clientWidth * .32, y:layer.clientHeight * .48 + footOffset}, performance.now(), true);
+      delivery.stage = 'departing';
+    }
+  }
+
+  async function openChest(event) {
+    if (gift !== 'landed' || chestState() === 'opened') {
+      event?.preventDefault();
+      syncGift();
+      return;
+    }
+    if (!localReview) {
+      event.preventDefault();
+      if (openingChest) return;
+      openingChest = true;
+      try {
+        const response = await fetch('/shredder/chest/open', {method:'POST', headers:chestTracking?.()});
+        if (!response.ok) return;
+      } catch { return; }
+      finally { openingChest = false; }
+    }
+    saveGift('opened');
+    hideChest();
+    if (localReview) played('chest');
+    chestChannel?.postMessage('opened');
+    if (!localReview) location.assign(chest.href);
+  }
+  chest.onclick = openChest;
+  chest.onauxclick = event => { if (event.button === 1) openChest(event); };
+
+  function syncGift() {
+    const saved = chestState();
+    invalidateChestPosition();
+    if (saved && saved !== gift) {
+      if (saved === 'opened') hideChest();
+      if (delivery) rest(performance.now());
+      gift = saved; delivery = null; landing = null; landingChosen = false;
+    }
+  }
+
+  function chooseLanding() {
+    const width = layer.clientWidth, height = layer.clientHeight;
+    const targetX = width * aimX, targetY = height * .53;
+    let best = null, score = Infinity;
+    for (const choice of perches(scene())) {
+      // The top edge and the inner bottom lip can support a dropped object.
+      if (choice.side !== 'top' && !choice.inward) continue;
+      const rect = rectFor(choice.element);
+      if (!rect) continue;
+      const left = (choice.inward ? rect.inner : rect).left;
+      const position = clamp(targetX - left, choice.min, choice.max);
+      const point = pointFor(choice, rect, position);
+      if (point.y < 60 || point.y > height - 3 || point.x < 34 || point.x > width - 34) continue;
+      const distance = Math.hypot((point.x-targetX) / width, (point.y-targetY) / height);
+      if (distance < score) { best = {choice, position}; score = distance; }
+    }
+    return best;
+  }
+
+  function landingPoint() {
+    if (landingSpot && (!landing || landing.choice.element.isConnected)) return landingSpot;
+    const width = layer.clientWidth, height = layer.clientHeight;
+    const page = document.querySelector('#app')?.firstElementChild;
+    if (chestRoute !== location.href || chestPage !== page || chestWidth !== width || chestHeight !== height || landing && !landing.choice.element.isConnected) {
+      if (landing) chestResize.unobserve(landing.choice.element);
+      landing = null; landingChosen = false; chestPage = page;
+      chestRoute = location.href; chestWidth = width; chestHeight = height;
+    }
+    if (!landingChosen) {
+      landing = chooseLanding();
+      if (landing) chestResize.observe(landing.choice.element);
+      landingChosen = true;
+    }
+    if (landing) {
+      const rect = rectFor(landing.choice.element);
+      if (rect) return landingSpot = pointFor(landing.choice, rect, landing.position);
+      chestResize.unobserve(landing.choice.element);
+      landing = null; landingChosen = false;
+    }
+    return landingSpot = {x:Math.round(width * aimX), y:height - 3};
+  }
+
+  function placeChest(x, bottom, ready) {
+    chest.hidden = false;
+    chest.dataset.state = ready ? 'landed' : 'carried';
+    chest.tabIndex = ready ? 0 : -1;
+    chest.style.transform = 'translate(' + Math.round(x-32) + 'px,' + Math.round(bottom-54) + 'px)';
+  }
+
+  function tickGift(now) {
+    if (!gift || gift === 'opened') return false;
+    loadChest();
+    if (gift === 'landed') {
+      if (!chest.hidden && landingSpot && (!landing || landing.choice.element.isConnected)) return false;
+      const point = landingPoint();
+      placeChest(point.x, point.y, true);
+      return false;
+    }
+    if (!delivery) delivery = {stage:'away', since:now};
+    // Let an accepted Bird Attack strike the unit before he goes for the chest.
+    if (phase === 'attack') return false;
+    if (delivery.stage === 'leave') {
+      const point = paintedPoint;
+      if (peanut?.state === 'carried') peanut = null;
+      beakPeanut.style.display = 'none';
+      follow = resumeFrom = null;
+      if (point && phase !== 'rest') {
+        takeOff({x:point.x, y:point.y+footOffset}, now, true);
+        delivery.stage = 'departing';
+      } else { delivery.stage = 'away'; delivery.since = now; }
+    }
+    if (delivery.stage === 'departing') {
+      paintFlight(now);
+      if (phase === 'rest') { delivery.stage = 'away'; delivery.since = now; }
+      return true;
+    }
+    if (delivery.stage === 'away') {
+      bird.style.visibility = 'hidden';
+      if (!chestArt.complete || !chestArt.naturalWidth || now - delivery.since < 650 || !flightArt.complete || !flightArt.naturalWidth) return true;
+      const point = landingPoint();
+      direction = point.x >= layer.clientWidth/2 ? 1 : -1;
+      delivery = {stage:'return', since:now, x:direction > 0 ? -flightSize : layer.clientWidth+flightSize, y:Math.max(-55,point.y-235)};
+      phase = 'gift';
+    }
+    const point = landingPoint(), age = now - delivery.since;
+    const standOff = Math.min(115, Math.max(50, point.y * .28));
+    if (delivery.stage === 'return') {
+      const t = Math.min(1, age/1450);
+      const x = mix(delivery.x,point.x,t), y = mix(delivery.y,point.y-standOff-54,t)-40*Math.sin(Math.PI*t);
+      const wing = Math.floor(age/95)%8;
+      layer.style.clipPath = 'none';
+      paint(x, y, wing>=4?1:0, wing%4, 0, true);
+      placeChest(x, y+54, false);
+      if (t===1) {
+        delivery = {stage:'drop', since:now, release:{x, y:y+54}};
+        takeOff({x,y:y+footOffset},now);
+      }
+    } else {
+      const t = Math.min(1, age/480);
+      placeChest(mix(delivery.release.x,point.x,t), delivery.release.y+(point.y-delivery.release.y)*t*t, false);
+      if (phase==='fly') paintFlight(now);
+      if (t===1) {
+        if (chestState() === 'opened') syncGift();
+        else { saveGift('landed'); delivery=null; placeChest(point.x,point.y,true); }
+      }
+    }
+    return true;
+  }
 
   function rectFor(element) {
     if (!element?.isConnected) return null;
@@ -520,7 +765,9 @@ export function startMenuVisitor({onInteraction} = {}) {
   function birdAttack(event) {
     const {element, onHit} = event.detail || {};
     if (!element?.isConnected || !art.complete || !flightArt.complete || !diveImage.complete) return;
+    if (delivery && delivery.stage !== 'leave') return;
     event.preventDefault();
+    rollGift('attack');
     const now = performance.now(), heading = between(-Math.PI, Math.PI);
     const visible = phase !== 'rest' && bird.style.visibility === 'visible' && paintedPoint;
     if (peanut?.state === 'carried') peanut = null;
@@ -624,6 +871,7 @@ export function startMenuVisitor({onInteraction} = {}) {
   }
 
   function grabOrDrop(event) {
+    if (event.target === chest || event.target === testButton) return;
     track(event);
     swallowClickUntil = 0;
     if (event.button !== 0 || event.pointerType === 'touch' || !peanut) return;
@@ -646,6 +894,7 @@ export function startMenuVisitor({onInteraction} = {}) {
   }
 
   function consumeFoodClick(event) {
+    if (event.target === chest || event.target === testButton) return;
     if (performance.now() < swallowClickUntil) {
       swallowClickUntil = 0; event.preventDefault(); event.stopImmediatePropagation();
       return;
@@ -672,6 +921,7 @@ export function startMenuVisitor({onInteraction} = {}) {
   }
 
   function followMenu() {
+    invalidateChestPosition();
     if (!holding()) return;
     played('follow');
     follow = {from:bird.style.visibility === 'visible' && paintedPoint ? {...paintedPoint} : null};
@@ -757,7 +1007,7 @@ export function startMenuVisitor({onInteraction} = {}) {
     if (distance - movement <= 12) {
       if (carrying) { phase = 'carry'; started = now; steps = 0; direction = chasePoint.x < layer.clientWidth / 2 ? -1 : 1; }
       else {
-        if (peanut.state === 'dropped') played('feed');
+        if (peanut.state === 'dropped') { played('feed'); rollGift('feed'); }
         peanut.state = 'carried'; phase = 'carry-land'; started = now;
       }
     }
@@ -957,6 +1207,7 @@ export function startMenuVisitor({onInteraction} = {}) {
     const hatShown = !costumeActive() || directionalHats;
     if (!hatShown) loadHats();
     const canAppear = !document.hidden && now >= next && hatShown && art.complete && art.naturalWidth && flightArt.complete && flightArt.naturalWidth;
+    if (tickGift(now)) { bird.dataset.phase = 'gift-' + (delivery?.stage || 'landed'); frame = requestAnimationFrame(tick); return; }
     if (follow && !holding()) follow = null;
     // Following food into a new view: fly there from wherever he is, retrying until it has a perch.
     if (follow && canAppear && phase !== 'attack') {
@@ -1060,7 +1311,7 @@ export function startMenuVisitor({onInteraction} = {}) {
             }
           }
         } else {
-          if (phase === 'peek' && near && !heldPeanut) { change('duck', now); played('peek'); }
+          if (phase === 'peek' && near && !heldPeanut) { change('duck', now); played('peek'); rollGift('peek'); }
           if (now >= deadline && phase !== 'duck' && !freePeanut) change('duck', now);
           const age = now - started;
           if (phase === 'peek') {
@@ -1128,7 +1379,7 @@ export function startMenuVisitor({onInteraction} = {}) {
       restIn:phase === 'rest' ? Math.max(0, next - performance.now()) : null};
     try { sessionStorage.setItem(CARRY_OVER, JSON.stringify(saved)); } catch {}
   }
-  function forgetVisit(event) { if (event.persisted) try { sessionStorage.removeItem(CARRY_OVER); } catch {} }
+  function forgetVisit(event) { syncGift(); if (event.persisted) try { sessionStorage.removeItem(CARRY_OVER); } catch {} }
   function restoreVisit(now) {
     let saved;
     try { saved = JSON.parse(sessionStorage.getItem(CARRY_OVER) || 'null'); sessionStorage.removeItem(CARRY_OVER); } catch { return; }
@@ -1146,24 +1397,36 @@ export function startMenuVisitor({onInteraction} = {}) {
     // Away, hiding, or leaving: keep his remaining wait.
     next = now + (saved.phase === 'rest' && saved.restIn !== null ? saved.restIn : between(3000, 6000));
   }
+  document.addEventListener('visibilitychange', syncGift);
   window.addEventListener('pagehide', saveVisit);
   window.addEventListener('pageshow', forgetVisit);
+  // A direct offline test link plays once. Refresh and Back still exercise the saved chest state.
+  function startVisit(now) {
+    restoreVisit(now);
+    if (!offlinePlay) return;
+    const url = new URL(location.href);
+    if (!url.searchParams.has('chest-drop')) return;
+    url.searchParams.delete('chest-drop');
+    history.replaceState(history.state, '', url);
+    testChestDrop();
+  }
   // Resume on the first animation timestamp after the selected hat is decoded.
   // Using performance.now() here can start a carried-food pose after that frame's timestamp.
   if (hatReady) hatReady.then(() => {
     if (disposed) return;
     frame = requestAnimationFrame(now => {
       last = now;
-      restoreVisit(now);
+      startVisit(now);
       tick(now);
     });
   });
   else {
-    restoreVisit(performance.now());
+    startVisit(performance.now());
     frame = requestAnimationFrame(tick);
   }
   return () => {
-    cancelAnimationFrame(frame);
+    testButton?.remove();
+    cancelAnimationFrame(frame); hideChest(); chestChannel?.close(); chest.remove(); document.removeEventListener('visibilitychange',syncGift);
     window.removeEventListener('pagehide', saveVisit); window.removeEventListener('pageshow', forgetVisit);
     window.removeEventListener('pointermove', track); window.removeEventListener('pointerdown', grabOrDrop, true);
     window.removeEventListener('click', consumeFoodClick, true);
