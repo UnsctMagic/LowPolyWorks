@@ -1,5 +1,51 @@
 <!doctype html>
-<html lang="en"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Knight of Nurgle · Champion — Warcraft III Model — LowPolyWorks</title><meta name="description" content="Preview and download the Knight of Nurgle · Champion model for Warcraft 3. Add a plague-themed Warhammer Fantasy champion to your Warriors of Chaos army."><link rel="icon" type="image/png" sizes="192x192" href="/ui/mdlxl-icon-192.png"><link rel="preconnect" href="https://lowpolyworks-vault.lowpolyworks-internal-tracker.workers.dev" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=IM+Fell+English:ital@0;1&display=swap"><link rel="stylesheet" href="style.css?v=20261202-side-menus"><link rel="stylesheet" href="journal.css?v=20261115-site-perf"><link rel="stylesheet" href="mdlxl.css?v=20261104-fr-de-fx"><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js"}}</script><link rel="canonical" href="https://www.lowpolyworks.com/model/nurgle-champion/">
+<html lang="en"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Knight of Nurgle · Champion — Warcraft III Model — LowPolyWorks</title><meta name="description" content="Preview and download the Knight of Nurgle · Champion model for Warcraft 3. Add a plague-themed Warhammer Fantasy champion to your Warriors of Chaos army."><link rel="icon" type="image/png" sizes="192x192" href="/ui/mdlxl-icon-192.png"><link rel="preconnect" href="https://lowpolyworks-vault.lowpolyworks-internal-tracker.workers.dev" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=IM+Fell+English:ital@0;1&display=swap"><link rel="stylesheet" href="style.css?v=20261202-side-menus"><link rel="stylesheet" href="journal.css?v=20261115-site-perf"><link rel="stylesheet" href="mdlxl.css?v=20261104-fr-de-fx"><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js"}}</script><link rel="modulepreload" href="viewer.js?v=20261204-model-loading">
+<link rel="modulepreload" href="vendor/three.core.js">
+<link rel="modulepreload" href="vendor/three.module.js">
+<link rel="modulepreload" href="vendor/war3-model.mjs">
+<link rel="modulepreload" href="whiteout/whiteout-paint-blp.js">
+<link rel="preload" as="fetch" crossorigin href="whiteout/whiteout-paint-blp.wasm">
+<template id="model-preview-assets" data-id="nurgle-champion" data-file="WH_WOC_KnightNurgleChampionHero01.mdx" data-revision="29d2902599b8c47965e8f83470789cdfca9a2fc795319b2d0b673777823f83c5">
+<link rel="preload" as="fetch" crossorigin href="models/WH_WOC_KnightNurgleChampionHero01.mdx?v=29d2902599b8c47965e8f83470789cdfca9a2fc795319b2d0b673777823f83c5">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\skeletonarcher.blp" href="textures/73.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\gutz.blp" href="textures/64.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="buildings\demon\corruptedancientprotector\corruptedancientprotector.blp" href="textures/native-bank/d17fd3d33dc949b0d9b8c7ad4e59ba82725cad36afe496005835b8fb4dc088ec.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="buildings\undead\undeadshipyard\undeadshipyard.blp" href="textures/63.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\critters\marine\spacemarine.blp" href="textures/76.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\undead\skeletonmage\skeletonmage.blp" href="textures/50.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\singleplayer\humancampaign3d\humancampaignfootman.blp" href="textures/3.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\infernalcannon.blp" href="textures/1.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\demon\chaoswarlord\chaoswarlord.blp" href="textures/51.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\orc\spiritwolf\feralspirit.blp" href="textures/44.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\gnoll.blp" href="textures/79.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\singleplayer\orccampaign3d\campaignorc.blp" href="textures/81.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\heroblademaster.blp" href="textures/82.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\human\heropaladinboss2\heropaladinboss2.blp" href="textures/85.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\herotinker\herotinkertank.blp" href="textures/87.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\undead\ghoul\ghoul.blp" href="textures/80.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\singleplayer\undeadcampaign3d\ghoulskinwhitehands.blp" href="textures/88.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="replaceabletextures\ashenvaletree\felwoodtreeblight.blp" href="textures/89.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\abomination.blp" href="textures/90.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\skeleton.blp" href="textures/2.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\demon\mannoroth\mannoroth.blp" href="textures/native-3a94b8f0aee85180.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\revenantofthewaves\revenantofthe waves.blp" href="textures/native-bank/4782ede74969aaee149f21999d25ddf4aa8ef331223d71465ec70baab1e865e3.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="buildings\nightelf\ancientofwar\ancientofwar1.blp" href="textures/native-bank/233ae67a7b029b4092a1ab2eeaf24ccbe8d03fe0478954fad18e696d6cfab867.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\undeadairbarge.blp" href="textures/8.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\gluescreen-panel-metalpieces.blp" href="textures/native-bank/a3cce8c84b0a763783b590d4c1637d01325179336557ba54d0a7811cefb1137d.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="terrainart\felwood\felwood_poison.blp" href="textures/native-bank/3576e0ddf11e532bf0a8db99649092d23a07f9956b07daca55d9d4e9fdbc5875.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\undead\cryptfiend\cryptfiend.blp" href="textures/10.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetloginglue\battlenet-login-leftdoor04.blp" href="textures/native-bank/49332ff25117a404aa931b503fdffe3e9a16e42aee284678d6123c0dab651292.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\slaughterhouse.blp" href="textures/16.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\darkportal03.blp" href="textures/native-bank/6b7ee32c1dfbd7fdeb8802ab000e17e6e2b04b3014a11447b8ad3347ac2560f2.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\undeadtransportship.blp" href="textures/undeadtransportship.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\undead\skeleton\skeleton.blp" href="textures/native-bank/459465de175f9f743b9a1f9e102f64f6e24f6c809ad3cf557f21c2fb661d9df4.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="buildings\human\humantower\tower.blp" href="textures/native-bank/6a27746362568e873f25ddc5ff07b9fa2b7367a980b9ddd9ac9a7268eea2bcff.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="doodads\cinematic\glowingrunes\glowcolors.blp" href="textures/native-bank/16154dc39f334b2d84e10e46859a800f3af8b5b7911e646ee1f68cb0dd09664c.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\timberwolf.blp" href="textures/61.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\dust3x.blp" href="textures/65.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="replaceabletextures\weather\clouds8x8.blp" href="textures/6.blp">
+</template>
+<link rel="canonical" href="https://www.lowpolyworks.com/model/nurgle-champion/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LowPolyWorks">
 <meta property="og:title" content="Knight of Nurgle · Champion">
@@ -51,4 +97,4 @@
 <p>Are you?...</p>
 </div>
 </div></section>
-</div></main><aside class="side-menu side-right" id="catalogue-summary" aria-label="Catalogue information"></aside></div><footer><span>LOWPOLYWORKS</span><div><a href="#subscribe">Model notifications</a><a href="#acknowledgements">Acknowledgements</a></div></footer><script type="module" src="app.js?v=20261204-loading"></script></body></html>
+</div></main><aside class="side-menu side-right" id="catalogue-summary" aria-label="Catalogue information"></aside></div><footer><span>LOWPOLYWORKS</span><div><a href="#subscribe">Model notifications</a><a href="#acknowledgements">Acknowledgements</a></div></footer><script type="module" src="app.js?v=20261204-model-loading"></script></body></html>

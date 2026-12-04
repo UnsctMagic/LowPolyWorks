@@ -6,7 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {tutorialLanguages} from '../dist/mdlxl/tutorials/languages.js';
 import {TEAM_COLORS} from '../dist/vendor/mdlxl/src/team-colors.js';
-import {cataloguePage,modelPage,mdlxlPage} from './model-pages.mjs';
+import {cataloguePage,modelPage,mdlxlPage,previewTextureFiles} from './model-pages.mjs';
 import {parseMDX} from '../dist/vendor/war3-model.mjs';
 import {parseCompatibleMdx} from '../dist/warcraft-mdx-compatibility.js';
 import {siteAssetProblems} from './site-assets.mjs';
@@ -24,6 +24,12 @@ const rows = read('catalogue.json');
 const armies = read('armies.json');
 const textures = read('textures.json');
 const ids = new Set(rows.map(row => row.id));
+for (const group of read('variants.json')) {
+  for (const {id} of group.variants) if (ids.has(id)) exists(`thumbs/tabs/${id}.webp`);
+}
+const firstModelPage = fs.readFileSync(path.join(root, 'model', rows[0].slug || rows[0].id, 'index.html'), 'utf8');
+const viewerPreload = firstModelPage.match(/<link rel="modulepreload" href="(viewer\.js[^"]*)">/);
+assert.ok(viewerPreload && fs.readFileSync(path.join(root, 'app.js'), 'utf8').includes(`import('./${viewerPreload[1]}')`), 'Model pages must preload the same viewer module that the app imports.');
 const slugs = new Set(rows.map(row => row.slug || row.id));
 const modelHashes = JSON.parse(fs.readFileSync(path.join(project, 'tools/model-hashes.json'), 'utf8'));
 assert.equal(fs.readFileSync(path.join(root, 'mdlxl/index.html'), 'utf8'), mdlxlPage(template), 'Stale MDLxL page. Run npm run build:model-pages.');
@@ -55,7 +61,7 @@ for (const row of rows) {
   exists('thumbs/unit-' + row.id + '.png');
   const page = `model/${row.slug || row.id}/index.html`;
   exists(page);
-  assert.equal(fs.readFileSync(path.join(root, page), 'utf8'), modelPage(template, row, fs.readFileSync(path.join(root, 'thumbs', `unit-${row.id}.png`)), army), `Stale model preview page: ${row.id}. Run npm run build:model-pages.`);
+  assert.equal(fs.readFileSync(path.join(root, page), 'utf8'), modelPage(template, row, fs.readFileSync(path.join(root, 'thumbs', `unit-${row.id}.png`)), army, previewTextureFiles(row,model,textures)), `Stale model preview page: ${row.id}. Run npm run build:model-pages.`);
   for (const file of Object.values(row.textureFiles || {})) exists(file);
   if (row.downloadPack) exists(row.downloadPack);
   const expected = row.sha256 || row.sourceModelSha256;

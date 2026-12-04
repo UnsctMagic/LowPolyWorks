@@ -1,5 +1,7 @@
 import {mdlxlSections,tutorialSlugs} from '../dist/mdlxl-routes.js';
 import {syncModelUpdates} from './model-updates.mjs';
+import {parseMDX} from '../dist/vendor/war3-model.mjs';
+import {parseCompatibleMdx} from '../dist/warcraft-mdx-compatibility.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -38,12 +40,36 @@ export function cataloguePage(template, armies, rows, army) {
   return pageContent(pageHead(template, title, description, `<link rel="canonical" href="${url}">`), content);
 }
 
-export function modelPage(template, row, thumbnail, army) {
+export function previewTextureFiles(row, model, textures) {
+  const files = {};
+  for (const texture of model.Textures) {
+    if (!texture.Image || [1, 2].includes(texture.ReplaceableId)) continue;
+    const key = texture.Image.toLowerCase();
+    const file = row.textureFiles?.[key] || row.textureFiles?.[key.replaceAll('\\', '/')] || textures[key];
+    if (!file) throw Error(`Unresolved preview texture: ${row.id}: ${texture.Image}`);
+    files[key] = file;
+  }
+  return files;
+}
+
+export function modelPage(template, row, thumbnail, army, textureFiles = {}) {
   const url = site + modelPath(row);
   const image = `${site}/thumbs/unit-${row.id}.png${row.imageVersion ? '?v=' + encodeURIComponent(row.imageVersion) : ''}`;
   const description = (row.searchDescription ?? row.description).replace(/\s+/g, ' ').trim();
   const width = thumbnail.readUInt32BE(16), height = thumbnail.readUInt32BE(20);
   const metadata = [
+    '<link rel="modulepreload" href="viewer.js?v=20261204-model-loading">',
+    '<link rel="modulepreload" href="vendor/three.core.js">',
+    '<link rel="modulepreload" href="vendor/three.module.js">',
+    '<link rel="modulepreload" href="vendor/war3-model.mjs">',
+    ...(Object.values(textureFiles).some(file => /\.blp(?:\?|$)/i.test(file)) ? [
+      '<link rel="modulepreload" href="whiteout/whiteout-paint-blp.js">',
+      '<link rel="preload" as="fetch" crossorigin href="whiteout/whiteout-paint-blp.wasm">',
+    ] : []),
+    `<template id="model-preview-assets" data-id="${escape(row.id)}" data-file="${escape(row.file)}" data-revision="${escape(row.sha256 || '')}">`,
+    `<link rel="preload" as="fetch" crossorigin href="${escape('models/' + row.file + (row.sha256 ? '?v=' + row.sha256 : ''))}">`,
+    ...Object.entries(textureFiles).map(([name, file]) => `<link rel="preload" as="fetch" crossorigin data-texture="${escape(name)}" href="${escape(file)}">`),
+    '</template>',
     ...(row.unlisted ? ['<meta name="robots" content="noindex, nofollow">'] : []),
     `<link rel="canonical" href="${url}">`,
     `<meta property="og:type" content="website">`,
@@ -120,11 +146,14 @@ export function generateModelPages(root) {
   writePage(cataloguePath, cataloguePage(template, armies, rows));
   for (const army of armies) writePage(armyPath(army), cataloguePage(template, armies, rows, army));
   const secret = path.join(root, 'model/krell/unit.json');
+  const textures = JSON.parse(fs.readFileSync(path.join(root, 'textures.json'), 'utf8'));
   const modelPages = fs.existsSync(secret) ? [...rows, JSON.parse(fs.readFileSync(secret, 'utf8'))] : rows;
   for (const row of modelPages) {
     const army = armies.find(entry => entry.id === row.army);
     const thumbnail = fs.readFileSync(path.join(root, 'thumbs', `unit-${row.id}.png`));
-    writePage(modelPath(row), modelPage(template, row, thumbnail, army));
+    const bytes = fs.readFileSync(path.join(root, 'models', row.file));
+    const model = row.mdxCompatibility === 'ribbon-color' ? parseCompatibleMdx(bytes) : parseMDX(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
+    writePage(modelPath(row), modelPage(template, row, thumbnail, army, previewTextureFiles(row, model, textures)));
   }
   fs.mkdirSync(path.join(root, 'mdlxl'), {recursive:true});
   fs.writeFileSync(path.join(root, 'mdlxl', 'index.html'), mdlxlPage(template));
@@ -135,5 +164,16 @@ export function generateModelPages(root) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  console.log(`Generated preview pages for ${generateModelPages(path.resolve('dist'))} models.`);
+  const root = path.resolve('dist');
+  const {default: sharp} = await import('sharp');
+  const variants = JSON.parse(fs.readFileSync(path.join(root, 'variants.json'), 'utf8'));
+  const publishedIds = new Set(JSON.parse(fs.readFileSync(path.join(root, 'catalogue.json'), 'utf8')).map(row => row.id));
+  const directory = path.join(root, 'thumbs', 'tabs');
+  fs.mkdirSync(directory, {recursive: true});
+  for (const id of new Set(variants.flatMap(group => group.variants.map(variant => variant.id)))) {
+    if (!publishedIds.has(id)) continue;
+    const source = path.join(root, 'thumbs', `unit-${id}.png`);
+    await sharp(source).resize({width: 136, height: 136, fit: 'inside'}).webp({lossless: true}).toFile(path.join(directory, `${id}.webp`));
+  }
+  console.log(`Generated preview pages for ${generateModelPages(root)} models.`);
 }

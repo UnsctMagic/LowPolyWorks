@@ -22,8 +22,15 @@ import {SHOWCASE_QUALITY} from './vendor/mdlxl/app/showcase-director.js';
 import {installWarcraftTeamTextures} from './warcraft-team-textures.js?v=20261020-particle-alpha';
 const graphics=SHOWCASE_QUALITY.high;
 const preferences={graphics:{...graphics,textures:true,lighting:true,particles:true,maxFps:60,pauseWhenHidden:false},lighting:{preset:'legacy'}};
-const textureIndex=fetch('textures.json?v=20261027-slaanesh-gw').then(r=>r.json()),textureCache=new Map();
-async function textureData(name,row){const index=await textureIndex,key=name.toLowerCase(),file=row.textureFiles?.[key]||row.textureFiles?.[key.replaceAll('\\','/')]||index[key];if(!file)throw Error('Missing texture: '+name);if(!textureCache.has(file))textureCache.set(file,(async()=>{const response=await fetch(file);if(!response.ok)throw Error('Texture unavailable: '+name);const b=await response.arrayBuffer(),signature=new TextDecoder().decode(b.slice(0,4));if(/^BLP[12]$/.test(signature)){const pixels=await decodePaintBlp(b);return new ImageData(pixels.data,pixels.width,pixels.height);}if(/\.tga$/i.test(name))return decodeTga(new Uint8Array(b));const bitmap=await createImageBitmap(new Blob([b])),canvas=document.createElement('canvas');canvas.width=bitmap.width;canvas.height=bitmap.height;const context=canvas.getContext('2d');context.drawImage(bitmap,0,0);bitmap.close();return context.getImageData(0,0,canvas.width,canvas.height);})().catch(error=>{textureCache.delete(file);throw error;}));return textureCache.get(file);}
+const textureCache=new Map();
+let textureIndex;
+function allTexturePaths(){
+ return textureIndex??=fetch('textures.json?v=20261027-slaanesh-gw').then(response=>{
+  if(!response.ok)throw Error('Texture index unavailable.');
+  return response.json();
+ }).catch(error=>{textureIndex=undefined;throw error;});
+}
+async function textureData(name,row){const key=name.toLowerCase(),file=row.textureFiles?.[key]||row.textureFiles?.[key.replaceAll('\\','/')]||row.previewTextureFiles?.[key]||(await allTexturePaths())[key];if(!file)throw Error('Missing texture: '+name);if(!textureCache.has(file))textureCache.set(file,(async()=>{const response=await fetch(file);if(!response.ok)throw Error('Texture unavailable: '+name);const b=await response.arrayBuffer(),signature=new TextDecoder().decode(b.slice(0,4));if(/^BLP[12]$/.test(signature)){const pixels=await decodePaintBlp(b);return new ImageData(pixels.data,pixels.width,pixels.height);}if(/\.tga$/i.test(name))return decodeTga(new Uint8Array(b));const bitmap=await createImageBitmap(new Blob([b])),canvas=document.createElement('canvas');canvas.width=bitmap.width;canvas.height=bitmap.height;const context=canvas.getContext('2d');context.drawImage(bitmap,0,0);bitmap.close();return context.getImageData(0,0,canvas.width,canvas.height);})().catch(error=>{textureCache.delete(file);throw error;}));return textureCache.get(file);}
 export async function createViewer(canvas,row,{thumbnail=false,portrait=false,formation=false,formationYaw=0,cutout=false,teamColor=TEAM_COLORS[0].rgbHex,onPortraitModeChange,onPlayingChange,onLightingChange,onTimeChange}={}){
  const transparent=formation||cutout;
  const bytes=row.modelBytes||await fetch(row.fileUrl||'models/'+row.file+(row.sha256?'?v='+row.sha256:'')).then(r=>{if(!r.ok)throw Error('Model unavailable');return r.arrayBuffer();});const model=/\.mdl$/i.test(row.file||row.name||'')?parseMDL(new TextDecoder().decode(bytes)):row.mdxCompatibility==='ribbon-color'?(await import('./warcraft-mdx-compatibility.js?v=20261020-gluma')).parseCompatibleMdx(new Uint8Array(bytes)):parseMDX(bytes),gl=canvas.getContext('webgl2',{alpha:transparent,premultipliedAlpha:transparent,antialias:graphics.antialias,preserveDrawingBuffer:true});if(!gl)throw Error('This browser could not start WebGL2.');
@@ -63,15 +70,16 @@ export async function createViewer(canvas,row,{thumbnail=false,portrait=false,fo
   controller.updateEmitter=function(...args){if(effects.emitters)return update.apply(this,args);};
   controller.render=function(...args){if(effects.emitters)return draw.apply(this,args);};
  }
- await Promise.all([teamTextures.colour(native,teamColor),...model.Textures.filter(t=>t.Image&&!teamTextures.textures.has(t)).map(async t=>{native.setTextureImageData(t.Image,[await textureData(t.Image,row)]);improveNativeTexture(gl,native,t.Image,graphics);})]);
  const eventPreview=thumbnail?null:createViewerEvents({gl,model,row,textureData,graphics,teamColor,getSettings:()=>effects,onChange:invalidate});
+ try{
+  await Promise.all([eventPreview?.ready,teamTextures.colour(native,teamColor),...model.Textures.filter(t=>t.Image&&!teamTextures.textures.has(t)).map(async t=>{native.setTextureImageData(t.Image,[await textureData(t.Image,row)]);improveNativeTexture(gl,native,t.Image,graphics);})]);
+ }catch(error){eventPreview?.dispose();throw error;}
  const unlockSound=()=>eventPreview?.unlockSound();
  if(!thumbnail)canvas.addEventListener('pointerdown',unlockSound);
  const captureOrthographic=thumbnail&&row.captureOrthographic;
  const camera=captureOrthographic?new THREE.OrthographicCamera(-200,200,200,-200,.1,3000):new THREE.PerspectiveCamera(thumbnail?32:42,1,.1,3000);camera.up.set(0,0,1);
  const turntableCamera=thumbnail?null:camera.clone();
  let renderCamera=camera;
- await eventPreview?.ready;
  native.setSequence(sequence);native.setLightColor([1,1,1]);
  previous=advanceShowcaseModel(native,model,{frame:model.Sequences[sequence].Interval[0],sequenceIndex:sequence,globalTime:0,revision,segment:sequence},previous);
  // Frame the drawn pose, excluding portrait scenery and invisible variants.

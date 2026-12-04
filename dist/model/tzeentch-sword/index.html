@@ -1,5 +1,73 @@
 <!doctype html>
-<html lang="en"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Knight of Tzeentch · Sword — Warcraft III Model — LowPolyWorks</title><meta name="description" content="Download the sword variant of the Knight of Tzeentch for Warcraft 3. Preview this Warhammer Fantasy Warriors of Chaos model and its animations."><link rel="icon" type="image/png" sizes="192x192" href="/ui/mdlxl-icon-192.png"><link rel="preconnect" href="https://lowpolyworks-vault.lowpolyworks-internal-tracker.workers.dev" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=IM+Fell+English:ital@0;1&display=swap"><link rel="stylesheet" href="style.css?v=20261202-side-menus"><link rel="stylesheet" href="journal.css?v=20261115-site-perf"><link rel="stylesheet" href="mdlxl.css?v=20261104-fr-de-fx"><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js"}}</script><link rel="canonical" href="https://www.lowpolyworks.com/model/tzeentch-sword/">
+<html lang="en"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Knight of Tzeentch · Sword — Warcraft III Model — LowPolyWorks</title><meta name="description" content="Download the sword variant of the Knight of Tzeentch for Warcraft 3. Preview this Warhammer Fantasy Warriors of Chaos model and its animations."><link rel="icon" type="image/png" sizes="192x192" href="/ui/mdlxl-icon-192.png"><link rel="preconnect" href="https://lowpolyworks-vault.lowpolyworks-internal-tracker.workers.dev" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=IM+Fell+English:ital@0;1&display=swap"><link rel="stylesheet" href="style.css?v=20261202-side-menus"><link rel="stylesheet" href="journal.css?v=20261115-site-perf"><link rel="stylesheet" href="mdlxl.css?v=20261104-fr-de-fx"><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js"}}</script><link rel="modulepreload" href="viewer.js?v=20261204-model-loading">
+<link rel="modulepreload" href="vendor/three.core.js">
+<link rel="modulepreload" href="vendor/three.module.js">
+<link rel="modulepreload" href="vendor/war3-model.mjs">
+<link rel="modulepreload" href="whiteout/whiteout-paint-blp.js">
+<link rel="preload" as="fetch" crossorigin href="whiteout/whiteout-paint-blp.wasm">
+<template id="model-preview-assets" data-id="tzeentch-sword" data-file="WH_WOC_KnightTzeentchSword07.mdx" data-revision="9a7a863ecd2faf554e856c3512c21ead4d4a12d74f92ccdaa281dc24ea273f99">
+<link rel="preload" as="fetch" crossorigin href="models/WH_WOC_KnightTzeentchSword07.mdx?v=9a7a863ecd2faf554e856c3512c21ead4d4a12d74f92ccdaa281dc24ea273f99">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\undeadairbarge.blp" href="textures/8.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="buildings\human\blacksmith\newblacksmith.blp" href="textures/9.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\gutz.blp" href="textures/64.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="abilities\spells\undead\vampiricaura\aurarune6.blp" href="textures/native-cf05c5f387400fb1.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="doodads\cinematic\rockinarthas\arthascloakcredits.blp" href="textures/native-5cd25fbbcdd3a532.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\infernalcannon.blp" href="textures/1.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\magnataur\magnataur.blp" href="textures/13.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\singleplayer\humancampaign3d\humancampaignfootman.blp" href="textures/3.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\demon\chaoswarlord\chaoswarlord.blp" href="textures/51.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\orc\spiritwolf\feralspirit.blp" href="textures/44.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\arrowmissile.blp" href="textures/native-88b1b925fed739e1.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\unbroken\facelessoneunbroken.blp" href="textures/native-2d9d3467be87b5ec.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\facelessone\facelessone.blp" href="textures/17.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\undead\evilarthas\undeadarthas.blp" href="textures/native-51ba76c4463d2a6d.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\lordgarithos\lordgarithos.blp" href="textures/113.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\skeletonorc\skeletonorc.blp" href="textures/24.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\undead\herodeathknight\herodeathknight.blp" href="textures/35.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\critters\vulture\carrionswarm.blp" href="textures/native-33069e7deeeb5277.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0010.blp" href="textures/native-4bcdb084a4b8b604.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0011.blp" href="textures/native-95f7a11ce8613358.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0012.blp" href="textures/native-48b054d87ea785fe.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0013.blp" href="textures/native-8951250d43a97bd4.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0014.blp" href="textures/native-7cee4f3c27200bef.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0015.blp" href="textures/native-ac22427c13cf74bd.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0016.blp" href="textures/native-d7c5a3c8749195c4.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0017.blp" href="textures/native-539891b6cc10ed7b.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0018.blp" href="textures/native-cda7900aa2cf023c.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0019.blp" href="textures/native-551952497fac6941.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0020.blp" href="textures/native-c3bd6b80df52155d.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0021.blp" href="textures/native-b08f7d093b949cbb.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0022.blp" href="textures/native-7510175fe86881dd.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0023.blp" href="textures/native-ff3c8d89e3026c74.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0024.blp" href="textures/native-904e46e54a3e68ad.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0025.blp" href="textures/native-a61d4bc7e88763dc.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0026.blp" href="textures/native-59e3c2b37b28ec05.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0027.blp" href="textures/native-6da413951117e110.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0028.blp" href="textures/native-08dd5b7d86e55878.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0029.blp" href="textures/native-115a6d9436b33dc1.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0000.blp" href="textures/native-6505d0a3a1b8d24f.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0001.blp" href="textures/native-d5c4c94cb0df7ef1.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0002.blp" href="textures/native-b7430d37c1f9166f.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0003.blp" href="textures/native-3ccfcd3a18a12cd4.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0004.blp" href="textures/native-d4099fa182727aae.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0005.blp" href="textures/native-f15f2b1dbd71c217.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0006.blp" href="textures/native-bf4da2313c221304.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0007.blp" href="textures/native-7b07b1403ecd5a69.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0008.blp" href="textures/native-abef00ba68c50221.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0009.blp" href="textures/native-19e0e576856cad20.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\gnoll.blp" href="textures/79.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\bloodelf-spellthief.blp" href="textures/112.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\undead\ghoul\ghoul.blp" href="textures/80.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\timberwolf\timberwolf.blp" href="textures/native-986ff464aef386fd.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="replaceabletextures\passivebuttons\pasbtnmagicalsentry.blp" href="textures/native-0027da21952f9648.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\harpywitch\harpywitch.blp" href="textures/105.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\lobstrokkblue\lobstrokkblue.blp" href="textures/native-f80a234f40b28d2b.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\demon\mannoroth\mannoroth.blp" href="textures/native-3a94b8f0aee85180.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="replaceabletextures\commandbuttons\btnicecolddiamond.blp" href="textures/native-d295cab6b70b35de.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\dust3x.blp" href="textures/65.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\lightningball.blp" href="textures/native-49278a455ea2e033.blp">
+</template>
+<link rel="canonical" href="https://www.lowpolyworks.com/model/tzeentch-sword/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LowPolyWorks">
 <meta property="og:title" content="Knight of Tzeentch · Sword">
@@ -50,4 +118,4 @@
 <p>But always... When we shut our eyes... A burning eye, staring, reaching deep into my soul.</p>
 </div>
 </div></section>
-</div></main><aside class="side-menu side-right" id="catalogue-summary" aria-label="Catalogue information"></aside></div><footer><span>LOWPOLYWORKS</span><div><a href="#subscribe">Model notifications</a><a href="#acknowledgements">Acknowledgements</a></div></footer><script type="module" src="app.js?v=20261204-loading"></script></body></html>
+</div></main><aside class="side-menu side-right" id="catalogue-summary" aria-label="Catalogue information"></aside></div><footer><span>LOWPOLYWORKS</span><div><a href="#subscribe">Model notifications</a><a href="#acknowledgements">Acknowledgements</a></div></footer><script type="module" src="app.js?v=20261204-model-loading"></script></body></html>

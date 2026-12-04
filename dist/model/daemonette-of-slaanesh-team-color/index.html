@@ -1,5 +1,38 @@
 <!doctype html>
-<html lang="en"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daemonette of Slaanesh — Warcraft III Model — LowPolyWorks</title><meta name="description" content="Team Color variation of Daemonette of Slaanesh, a Daemons of Chaos model for Warcraft III Classic."><link rel="icon" type="image/png" sizes="192x192" href="/ui/mdlxl-icon-192.png"><link rel="preconnect" href="https://lowpolyworks-vault.lowpolyworks-internal-tracker.workers.dev" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=IM+Fell+English:ital@0;1&display=swap"><link rel="stylesheet" href="style.css?v=20261202-side-menus"><link rel="stylesheet" href="journal.css?v=20261115-site-perf"><link rel="stylesheet" href="mdlxl.css?v=20261104-fr-de-fx"><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js"}}</script><link rel="canonical" href="https://www.lowpolyworks.com/model/daemonette-of-slaanesh-team-color/">
+<html lang="en"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daemonette of Slaanesh — Warcraft III Model — LowPolyWorks</title><meta name="description" content="Team Color variation of Daemonette of Slaanesh, a Daemons of Chaos model for Warcraft III Classic."><link rel="icon" type="image/png" sizes="192x192" href="/ui/mdlxl-icon-192.png"><link rel="preconnect" href="https://lowpolyworks-vault.lowpolyworks-internal-tracker.workers.dev" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=IM+Fell+English:ital@0;1&display=swap"><link rel="stylesheet" href="style.css?v=20261202-side-menus"><link rel="stylesheet" href="journal.css?v=20261115-site-perf"><link rel="stylesheet" href="mdlxl.css?v=20261104-fr-de-fx"><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js"}}</script><link rel="modulepreload" href="viewer.js?v=20261204-model-loading">
+<link rel="modulepreload" href="vendor/three.core.js">
+<link rel="modulepreload" href="vendor/three.module.js">
+<link rel="modulepreload" href="vendor/war3-model.mjs">
+<link rel="modulepreload" href="whiteout/whiteout-paint-blp.js">
+<link rel="preload" as="fetch" crossorigin href="whiteout/whiteout-paint-blp.wasm">
+<template id="model-preview-assets" data-id="daemonette-of-slaanesh-team-color" data-file="WH_DOC_DaemonetteTC01.mdx" data-revision="c8b91458038c23fb751427c455f8f22f486a7a61fd2a8162d3604b32fa4d7857">
+<link rel="preload" as="fetch" crossorigin href="models/WH_DOC_DaemonetteTC01.mdx?v=c8b91458038c23fb751427c455f8f22f486a7a61fd2a8162d3604b32fa4d7857">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\skeleton.blp" href="textures/2.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="doodads\cinematic\arthasillidanfight\hair02_00.blp" href="textures/native-bank/1c18df7af5d520a0ef92488087e4b30f2301dbb8a6d9f1a63c8a53263a57c231.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\lavalump2.blp" href="textures/native-bank/172a49889b2470415c5e571d3ac21d7adca19756703aff6f02f71d481bf32e58.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\harpywitch\harpywitch.blp" href="textures/105.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="doodads\cinematic\illidanvictorycinematic\illidanbody.blp" href="textures/native-bank/6d630570f7ecc2f80cf3ae31bc450cf73aa87a881b123a0578756d9df0b3719a.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\gutz.blp" href="textures/64.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\human\sorceress\bloodelfsorceress.blp" href="textures/native-bank/5ec158d4ce8f46dd4f8ecdfb3416af45212089a574c8c21aec3f8cc1cd382313.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\singleplayer\nightelfcampaign3d\nightelffemaleskin.blp" href="textures/native-bank/83f667833994a786aa14bce20fbec2c5886379157286dc83589d79638c3ff1e1.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\human\sorceress\sorceress.blp" href="textures/native-bank/6607749eab891fa5eed87a1966f9facea1be9d8458dc569035944bb41501465a.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\infernalcannon.blp" href="textures/1.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="doodads\cinematic\arthasillidanfight\illidancinestuff.blp" href="textures/100.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\lobstrokkblue\lobstrokkblue.blp" href="textures/native-f80a234f40b28d2b.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="doodads\cinematic\rockinarthas\arthascloakcredits.blp" href="textures/native-5cd25fbbcdd3a532.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\goldcoin.blp" href="textures/native-51e69fbacc4ade8f.png">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\lobstrokkgreen\lobstrokkgreen.blp" href="textures/native-bank/3e79d41e6a7c848591b4b11a9e7a2be135b56e7835f20a4d6ade2e9183fc93de.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\lobstrokkred\lobstrokk.blp" href="textures/native-bank/7d9f7169b8e7e6172c1c3041719a361850fe710c83175c6b0564760332380aa6.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\demon\heropitlord\heropitlord.blp" href="textures/110.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\nightelf\faeriedragon\faeriedragon.blp" href="textures/101.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\purple_glow.blp" href="textures/5.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\minimap\minimap-gold-haunted.blp" href="textures/native-04da013287e68f51.png">
+<link rel="preload" as="fetch" crossorigin data-texture="units\demon\chaoswarlock\chaoswarlock.blp" href="textures/42.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\shockwavewater1.blp" href="textures/91.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\human\phoenix\teleporttarget.blp" href="textures/93.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\revenant\revenant.blp" href="textures/20.blp">
+</template>
+<link rel="canonical" href="https://www.lowpolyworks.com/model/daemonette-of-slaanesh-team-color/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LowPolyWorks">
 <meta property="og:title" content="Daemonette of Slaanesh">
@@ -43,4 +76,4 @@
 <p>Daemonettes are known to mortals as the handmaidens of Slaanesh. They are a mixture of the beautiful and the monstrous, made all the more disturbing by the visceral clash of both. They delight in the carnage of battle, weaving around the clumsy blows of their enemies as they shrill and sigh their delight amidst swift-taloned slaughter.</p>
 </div>
 </div></section>
-</div></main><aside class="side-menu side-right" id="catalogue-summary" aria-label="Catalogue information"></aside></div><footer><span>LOWPOLYWORKS</span><div><a href="#subscribe">Model notifications</a><a href="#acknowledgements">Acknowledgements</a></div></footer><script type="module" src="app.js?v=20261204-loading"></script></body></html>
+</div></main><aside class="side-menu side-right" id="catalogue-summary" aria-label="Catalogue information"></aside></div><footer><span>LOWPOLYWORKS</span><div><a href="#subscribe">Model notifications</a><a href="#acknowledgements">Acknowledgements</a></div></footer><script type="module" src="app.js?v=20261204-model-loading"></script></body></html>
