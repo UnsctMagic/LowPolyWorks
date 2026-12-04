@@ -1,5 +1,56 @@
 <!doctype html>
-<html lang="en"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zombie Dragon - Von Carstein — Warcraft III Model — LowPolyWorks</title><meta name="description" content="Preview and download Zombie Dragon - Von Carstein, a Vampire Counts model for Warcraft III and WarhammerCraft."><link rel="icon" type="image/png" sizes="192x192" href="/ui/mdlxl-icon-192.png"><link rel="preconnect" href="https://lowpolyworks-vault.lowpolyworks-internal-tracker.workers.dev" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=IM+Fell+English:ital@0;1&display=swap"><link rel="stylesheet" href="style.css?v=20261202-side-menus"><link rel="stylesheet" href="journal.css?v=20261115-site-perf"><link rel="stylesheet" href="mdlxl.css?v=20261104-fr-de-fx"><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js"}}</script><link rel="canonical" href="https://www.lowpolyworks.com/model/zombie-dragon-von-carstein/">
+<html lang="en"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zombie Dragon - Von Carstein — Warcraft III Model — LowPolyWorks</title><meta name="description" content="Preview and download Zombie Dragon - Von Carstein, a Vampire Counts model for Warcraft III and WarhammerCraft."><link rel="icon" type="image/png" sizes="192x192" href="/ui/mdlxl-icon-192.png"><link rel="preconnect" href="https://lowpolyworks-vault.lowpolyworks-internal-tracker.workers.dev" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=IM+Fell+English:ital@0;1&display=swap"><link rel="stylesheet" href="style.css?v=20261202-side-menus"><link rel="stylesheet" href="journal.css?v=20261115-site-perf"><link rel="stylesheet" href="mdlxl.css?v=20261104-fr-de-fx"><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js"}}</script><link rel="modulepreload" href="viewer.js?v=20261204-model-loading">
+<link rel="modulepreload" href="vendor/three.core.js">
+<link rel="modulepreload" href="vendor/three.module.js">
+<link rel="modulepreload" href="vendor/war3-model.mjs">
+<link rel="modulepreload" href="whiteout/whiteout-paint-blp.js">
+<link rel="preload" as="fetch" crossorigin href="whiteout/whiteout-paint-blp.wasm">
+<template id="model-preview-assets" data-id="zombie-dragon-von-carstein" data-file="WH_VC_ZombieDragonVCarstein02.mdx" data-revision="c4b87d7b89c9092bf77b2b043c9cb265242f44da4669aa4a87d72c4c856983e9">
+<link rel="preload" as="fetch" crossorigin href="models/WH_VC_ZombieDragonVCarstein02.mdx?v=c4b87d7b89c9092bf77b2b043c9cb265242f44da4669aa4a87d72c4c856983e9">
+<link rel="preload" as="fetch" crossorigin data-texture="replaceabletextures\weather\clouds8x8.blp" href="textures/6.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\skeleton.blp" href="textures/2.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\undead\frostwyrm\frostwyrm.blp" href="textures/native-bank/9ab49a806d639a0521166917a72cd22ccd6403176d8bdb31c7f1b64feccd9d41.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="buildings\undead\undeadshipyard\undeadshipyard.blp" href="textures/63.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\undeadtransportship.blp" href="textures/undeadtransportship.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="buildings\other\dragonbuildingblack\dragonroostblack.blp" href="textures/native-bank/3470b419291b810eafe1272bfd63b86554de29bc087b2f545e431bf79dc9576c.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\abomination.blp" href="textures/90.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="doodads\ashenvale\props\scorchedremains\demonized.blp" href="textures/native-bank/21c486f87f673e291f256eac4e23616efbff730c0a1529f0c38428ac1f687585.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\boneyardcreepy.blp" href="textures/native-bank/c0cf852e23f86f8ed1c55f2d84e9fcaab97f8f50edf969546ead983359823e2b.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\blackdragon.blp" href="textures/native-bank/5ec5d2de2e3d2a580d1de4657e8dc707e3faf59ab5280da5aab9a11078496515.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\giantseaturtle.blp" href="textures/74.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\undead\ghoul\ghoul.blp" href="textures/80.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\singleplayer\humancampaign3d\humancampaigntree.blp" href="textures/11.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\purple_glow.blp" href="textures/5.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\human\heroarchmage\heroarchmage.blp" href="textures/19.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\revenant\revenant.blp" href="textures/20.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="abilities\spells\undead\carrionswarm\herodreadlord.blp" href="textures/21.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="buildings\undead\templeofthedamned\newtempleofthedamned.blp" href="textures/7.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\nightelf\malfurion\newstag.blp" href="textures/30.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\undead\tichondrius\tichondrius.blp" href="textures/36.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="buildings\undead\altarofdarkness\creepyaltarofdark.blp" href="textures/15.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\console\undead\undeaduitile-inventorycover.blp" href="textures/12.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\undead\herodreadlord\herodreadlord.blp" href="textures/69.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\shockwave1.blp" href="textures/32.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\genericglowx.blp" href="textures/33.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\nightelf\evilillidan\shadow.blp" href="textures/34.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\frostmmourne.blp" href="textures/native-b5a86685f313fd9f.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\spritelayers\expansion\gluescreen-panel-metalpieces-expansion.blp" href="textures/67.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\eyes.blp" href="textures/native-1014c3d0b6ebe98b.png">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\creepynecropolis.blp" href="textures/native-fbdb9d2a8a1c03d8.png">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\deathscream.blp" href="textures/native-bank/6576960a376c83e93ce94a96329d6cb0c1351d9cd6affde9d04f0eb6340f5e84.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\other\dalaranmutant\zombieb.blp" href="textures/native-bank/cc6301279b44eb9fcec8a4cde51bb48df5d3a2b52799ff8d358a1e4347788be4.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\arthas1.blp" href="textures/native-8395fb41d4d931c4.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\undeadairbarge.blp" href="textures/8.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\singleplayer\undead3d_exp\furboots2.blp" href="textures/native-bank/7273e961bf85ef46da46ed7fcdd60c4eedaf06f3b48276fb2529d94edca7db27.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\singleplayer\humancampaign3d\humancampaignfootman.blp" href="textures/3.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\shadow.blp" href="textures/native-bank/25c09333782be211d1ae36bc27edbf73eada9e5619ff0d3110524220f7320297.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\clouds8x8mod.blp" href="textures/native-bank/03026ad2ef7ff5287c926fb44e97aae9fd9ab298cfc9ae1c509c35cc461a3ac1.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\gutz.blp" href="textures/64.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\dust3.blp" href="textures/native-bank/339c746aa6d54a4ea901ce3eb47aa717e1170a97d91b0c6ed4ec28facca6be39.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\shockwave1white.blp" href="textures/native-bank/1baf9ca67571b9358ef40bfcab37052f718c2f2dcdc884b3e6fed35837650566.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\genericglow64.blp" href="textures/native-bank/e2d02637d2505a9486877fb96a1b0a427d6d21726b4353e0483f1452da791fef.blp">
+</template>
+<link rel="canonical" href="https://www.lowpolyworks.com/model/zombie-dragon-von-carstein/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LowPolyWorks">
 <meta property="og:title" content="Zombie Dragon - Von Carstein">
@@ -46,4 +97,4 @@
 <p>— Warhammer Armies: Vampire Counts (8th Edition), p. 49</p>
 </div>
 </div></section>
-</div></main><aside class="side-menu side-right" id="catalogue-summary" aria-label="Catalogue information"></aside></div><footer><span>LOWPOLYWORKS</span><div><a href="#subscribe">Model notifications</a><a href="#acknowledgements">Acknowledgements</a></div></footer><script type="module" src="app.js?v=20261204-loading"></script></body></html>
+</div></main><aside class="side-menu side-right" id="catalogue-summary" aria-label="Catalogue information"></aside></div><footer><span>LOWPOLYWORKS</span><div><a href="#subscribe">Model notifications</a><a href="#acknowledgements">Acknowledgements</a></div></footer><script type="module" src="app.js?v=20261204-model-loading"></script></body></html>

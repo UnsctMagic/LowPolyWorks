@@ -1,5 +1,62 @@
 <!doctype html>
-<html lang="en"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chaos Dragon - Chaos Lord — Warcraft III Model — LowPolyWorks</title><meta name="description" content="Preview and download Chaos Dragon - Chaos Lord, a Warriors of Chaos model for Warcraft III Classic."><link rel="icon" type="image/png" sizes="192x192" href="/ui/mdlxl-icon-192.png"><link rel="preconnect" href="https://lowpolyworks-vault.lowpolyworks-internal-tracker.workers.dev" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=IM+Fell+English:ital@0;1&display=swap"><link rel="stylesheet" href="style.css?v=20261202-side-menus"><link rel="stylesheet" href="journal.css?v=20261115-site-perf"><link rel="stylesheet" href="mdlxl.css?v=20261104-fr-de-fx"><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js"}}</script><link rel="canonical" href="https://www.lowpolyworks.com/model/chaos-dragon-with-chaos-lord-hero/">
+<html lang="en"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chaos Dragon - Chaos Lord — Warcraft III Model — LowPolyWorks</title><meta name="description" content="Preview and download Chaos Dragon - Chaos Lord, a Warriors of Chaos model for Warcraft III Classic."><link rel="icon" type="image/png" sizes="192x192" href="/ui/mdlxl-icon-192.png"><link rel="preconnect" href="https://lowpolyworks-vault.lowpolyworks-internal-tracker.workers.dev" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=IM+Fell+English:ital@0;1&display=swap"><link rel="stylesheet" href="style.css?v=20261202-side-menus"><link rel="stylesheet" href="journal.css?v=20261115-site-perf"><link rel="stylesheet" href="mdlxl.css?v=20261104-fr-de-fx"><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js"}}</script><link rel="modulepreload" href="viewer.js?v=20261204-model-loading">
+<link rel="modulepreload" href="vendor/three.core.js">
+<link rel="modulepreload" href="vendor/three.module.js">
+<link rel="modulepreload" href="vendor/war3-model.mjs">
+<link rel="modulepreload" href="whiteout/whiteout-paint-blp.js">
+<link rel="preload" as="fetch" crossorigin href="whiteout/whiteout-paint-blp.wasm">
+<template id="model-preview-assets" data-id="chaos-dragon-with-chaos-lord-hero" data-file="WH_WOC_ChaosDragonLord01HeroOptimized.mdx" data-revision="1ff5abc42e4364392ad37a6a11637ad40200dd6e9b414cdf9d8ceab7ba5bf65f">
+<link rel="preload" as="fetch" crossorigin href="models/WH_WOC_ChaosDragonLord01HeroOptimized.mdx?v=1ff5abc42e4364392ad37a6a11637ad40200dd6e9b414cdf9d8ceab7ba5bf65f">
+<link rel="preload" as="fetch" crossorigin data-texture="replaceabletextures\weather\clouds8x8.blp" href="textures/6.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\skeleton.blp" href="textures/2.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\undead\frostwyrm\frostwyrm.blp" href="textures/native-bank/9ab49a806d639a0521166917a72cd22ccd6403176d8bdb31c7f1b64feccd9d41.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\undeadtransportship.blp" href="textures/undeadtransportship.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\blackdragon.blp" href="textures/native-bank/5ec5d2de2e3d2a580d1de4657e8dc707e3faf59ab5280da5aab9a11078496515.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\undead\ghoul\ghoul.blp" href="textures/80.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\genericglowx.blp" href="textures/33.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\abomination.blp" href="textures/90.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\deathscream.blp" href="textures/native-bank/6576960a376c83e93ce94a96329d6cb0c1351d9cd6affde9d04f0eb6340f5e84.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\undeadairbarge.blp" href="textures/8.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\gutz.blp" href="textures/64.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\dust3.blp" href="textures/native-bank/339c746aa6d54a4ea901ce3eb47aa717e1170a97d91b0c6ed4ec28facca6be39.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\shockwave1white.blp" href="textures/native-bank/1baf9ca67571b9358ef40bfcab37052f718c2f2dcdc884b3e6fed35837650566.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\genericglow64.blp" href="textures/native-bank/e2d02637d2505a9486877fb96a1b0a427d6d21726b4353e0483f1452da791fef.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\reddragon.blp" href="textures/49.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\lightningball.blp" href="textures/native-49278a455ea2e033.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="replaceabletextures\splats\thunderclapubersplat.blp" href="textures/native-bank/0499a000dd13df302db42e57f69dd782ddbc471e011b7fd9da175903b3510b66.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\acidsplash1.blp" href="textures/native-bank/95153f0d4c4675dbc07fd0d9878d8911d2b12bfbb29aee6ed4f1483907437d64.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\waterblobs1.blp" href="textures/native-bank/fb0acad78855abd89efb880a268383a81fce971fd92bd3f5362b5eb8550297a7.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\chaoswarlockgreen\chaosgreenwarlock.blp" href="textures/46.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\red_glow3.blp" href="textures/59.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\naga\snapdragon\snapdragon.blp" href="textures/native-bank/2594e21463d68cfd5c4b3178b0a8fa132fded13f3ad18c94622192b5d96aadf8.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="terrainart\dungeon\cave_greystones.blp" href="textures/native-bank/8828aaeb3b3ca3275b725afb134544a5b44cd6a957e98a2f88e7583e905eaaa4.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="terrainart\dungeon\cave_darkrocks.blp" href="textures/native-bank/3f342dd03b20eac045b80feacaa335ecbf5404e9341519787d6fa51d184fc430.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="doodads\cinematic\icecrownobelisk\glow_runes.blp" href="textures/native-bank/7df19e5d8c2f485450ba1cc73f91285df7c3a95f0348c6e1019937f901de1862.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\greendragon.blp" href="textures/native-bank/5e40f1399d4f3eb5eeac45273532552d2f9fe090aaa2937e6d2df8a1e84ca3cb.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\undead\skeleton\skeleton.blp" href="textures/native-bank/459465de175f9f743b9a1f9e102f64f6e24f6c809ad3cf557f21c2fb661d9df4.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\blue_glow2.blp" href="textures/native-bank/dcbf0770aa792883d3d7ad0b93052d5a9a1b264ac841dae43b7876f26cbfd793.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\outlanddoodads.blp" href="textures/52.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\infernalcannon.blp" href="textures/1.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\azuredragon.blp" href="textures/native-bank/59fe6e086685b27e84fb50cc1c85ba88b98c78b819d85fd60bd6025e522d76e5.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="doodads\cinematic\eyeofsargeras\demon_rune_cracks.blp" href="textures/native-bank/dd217024aed48985096297dce619dbb4e1fb87c0941fcecd5a3cf9ea067e2964.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\other\diablocar\diablocar.blp" href="textures/native-diablocar.png">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\ballista.blp" href="textures/native-bank/ee0f8987b619f4616abb137bf80739607f6a6af7951a14b9baabf063997cfc78.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\axebladebluesteel.blp" href="textures/118.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="replaceabletextures\commandbuttons\btnfire.blp" href="textures/native-bank/2ac14854de3de5a9dc56c0c3b9a01c31ea2c8dcee8ef134d7ad89fa621dce249.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="terrainart\dungeon\cave_lava.blp" href="textures/native-bank/4b5d209adc39c98169afd4f309c11f71352d7a6fd3f02deb975817ec61b2cf7e.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\flame4.blp" href="textures/native-8c6ff44c7db8d6ce.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\cloudstile1.blp" href="textures/native-bank/45291541c3216ce8a04999c6656070d02bbe364d412b203fbd03cb00d9a09f26.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\magnataur\magnataur.blp" href="textures/13.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\orc\spiritwolf\feralspirit.blp" href="textures/44.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\bandit.blp" href="textures/28.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\banditlord\banditlord.blp" href="textures/native-56f3480145800685.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\other\bloodelflieutenant\bloodelflieutenant.blp" href="textures/109.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\lordgarithos\lordgarithos.blp" href="textures/113.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\facelessone\facelessone.blp" href="textures/17.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\doodads0.blp" href="textures/95.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\lavalump.blp" href="textures/41.blp">
+</template>
+<link rel="canonical" href="https://www.lowpolyworks.com/model/chaos-dragon-with-chaos-lord-hero/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LowPolyWorks">
 <meta property="og:title" content="Chaos Dragon - Chaos Lord">
@@ -44,4 +101,4 @@
 <p>—Reinholt Schent, Scholar of the Fantastic<br>Warhammer Fantasy Roleplay 2nd Edition: Tome of Corruption (RPG)<br>pg. 114</p>
 </div>
 </div></section>
-</div></main><aside class="side-menu side-right" id="catalogue-summary" aria-label="Catalogue information"></aside></div><footer><span>LOWPOLYWORKS</span><div><a href="#subscribe">Model notifications</a><a href="#acknowledgements">Acknowledgements</a></div></footer><script type="module" src="app.js?v=20261204-loading"></script></body></html>
+</div></main><aside class="side-menu side-right" id="catalogue-summary" aria-label="Catalogue information"></aside></div><footer><span>LOWPOLYWORKS</span><div><a href="#subscribe">Model notifications</a><a href="#acknowledgements">Acknowledgements</a></div></footer><script type="module" src="app.js?v=20261204-model-loading"></script></body></html>

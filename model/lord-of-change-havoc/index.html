@@ -1,5 +1,46 @@
 <!doctype html>
-<html lang="en"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lord of Change of Tzeentch — Warcraft III Model — LowPolyWorks</title><meta name="description" content="Lord of Change of Tzeentch – Havoc, a Daemons of Chaos model for Warcraft III Classic."><link rel="icon" type="image/png" sizes="192x192" href="/ui/mdlxl-icon-192.png"><link rel="preconnect" href="https://lowpolyworks-vault.lowpolyworks-internal-tracker.workers.dev" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=IM+Fell+English:ital@0;1&display=swap"><link rel="stylesheet" href="style.css?v=20261202-side-menus"><link rel="stylesheet" href="journal.css?v=20261115-site-perf"><link rel="stylesheet" href="mdlxl.css?v=20261104-fr-de-fx"><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js"}}</script><link rel="canonical" href="https://www.lowpolyworks.com/model/lord-of-change-havoc/">
+<html lang="en"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lord of Change of Tzeentch — Warcraft III Model — LowPolyWorks</title><meta name="description" content="Lord of Change of Tzeentch – Havoc, a Daemons of Chaos model for Warcraft III Classic."><link rel="icon" type="image/png" sizes="192x192" href="/ui/mdlxl-icon-192.png"><link rel="preconnect" href="https://lowpolyworks-vault.lowpolyworks-internal-tracker.workers.dev" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=IM+Fell+English:ital@0;1&display=swap"><link rel="stylesheet" href="style.css?v=20261202-side-menus"><link rel="stylesheet" href="journal.css?v=20261115-site-perf"><link rel="stylesheet" href="mdlxl.css?v=20261104-fr-de-fx"><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js"}}</script><link rel="modulepreload" href="viewer.js?v=20261204-model-loading">
+<link rel="modulepreload" href="vendor/three.core.js">
+<link rel="modulepreload" href="vendor/three.module.js">
+<link rel="modulepreload" href="vendor/war3-model.mjs">
+<link rel="modulepreload" href="whiteout/whiteout-paint-blp.js">
+<link rel="preload" as="fetch" crossorigin href="whiteout/whiteout-paint-blp.wasm">
+<template id="model-preview-assets" data-id="lord-of-change-havoc" data-file="WH_DOC_LordofChangeV201.mdx" data-revision="72dc83414c6f527b58b521554f9f09c56cbc9ed00624325c19bc344bdfbc9701">
+<link rel="preload" as="fetch" crossorigin href="models/WH_DOC_LordofChangeV201.mdx?v=72dc83414c6f527b58b521554f9f09c56cbc9ed00624325c19bc344bdfbc9701">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\hippogryph.blp" href="textures/native-bank/e28fecf22ccd510f04f776de4ee8630e64d4ac8f440c33ea856fa5f01c2a12ea.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\priest.blp" href="textures/117.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="replaceabletextures\weather\clouds8x8.blp" href="textures/6.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\battlenet\battlenetworkingexpansion\bnetworkingexp0000.blp" href="textures/native-6505d0a3a1b8d24f.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="abilities\spells\undead\vampiricaura\aurarune6.blp" href="textures/native-cf05c5f387400fb1.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\infernalcannon.blp" href="textures/1.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="buildings\undead\altarofdarkness\creepyaltarofdark.blp" href="textures/15.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="doodads\cinematic\rockinarthas\arthascloakcredits.blp" href="textures/native-5cd25fbbcdd3a532.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="abilities\spells\human\devotionaura\aurarunearrow1.blp" href="textures/native-bank/b9aadeb5d509ab9434ba3e7694b6b134b465513b0e6023bdc3d89cd315a4a9d6.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\windserpent\dragonhawk.blp" href="textures/native-bank/ed1f0457818741cb54cc7e07f6abb820c1f3cea7af361af42a7c4e82b17e20b5.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\harpywitch\harpywitch.blp" href="textures/105.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="ui\glues\singleplayer\nightelfcampaign3d\cape.blp" href="textures/native-bank/ac36c30f25d50a81b40c46c03e4d4a521aef323eb0ad9e0481384cd186180b69.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="replaceabletextures\teamcolor\teamcolor16.blp" href="textures/team/teamcolor16.png">
+<link rel="preload" as="fetch" crossorigin data-texture="replaceabletextures\commandbuttons\btnmagicalsentry.blp" href="textures/native-bank/a84455d4b35f531c3d3ae80ac0df5682ce0ff21636da58647b75e4785819faf2.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="doodads\cinematic\icecrownobelisk\glow_runes.blp" href="textures/native-bank/7df19e5d8c2f485450ba1cc73f91285df7c3a95f0348c6e1019937f901de1862.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\citystructures.blp" href="textures/native-bank/5063ea00262c50d96dd9e5ef935195bd88cf2d3db4dd2ad90685c4bdb5463332.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="doodads\icecrown\structures\icecrown_rubble\ice_strucures.blp" href="textures/native-bank/0b96c11999ef659085cb42f45464af5580a82d467f0bdbba31271197963e1044.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\frostmmourne.blp" href="textures/native-b5a86685f313fd9f.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="objects\inventoryitems\tomebrown\tomebrown.blp" href="textures/native-bank/f2f1854f0bfee5a0a5b12a581e9e95e834b38dc132432804bc1415d927674c13.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="units\creeps\humanbattleship\humanbattleship.blp" href="textures/native-bank/85d3531d2bdb816a39ab7f68c5bf71cac56c56b3ce75a1011ed75e9b7bd496f3.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\ballista.blp" href="textures/native-bank/ee0f8987b619f4616abb137bf80739607f6a6af7951a14b9baabf063997cfc78.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\lightningball.blp" href="textures/native-49278a455ea2e033.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\acidsplash1.blp" href="textures/native-bank/95153f0d4c4675dbc07fd0d9878d8911d2b12bfbb29aee6ed4f1483907437d64.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\genericglowx.blp" href="textures/33.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\dust3.blp" href="textures/native-bank/339c746aa6d54a4ea901ce3eb47aa717e1170a97d91b0c6ed4ec28facca6be39.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\shockwave1white.blp" href="textures/native-bank/1baf9ca67571b9358ef40bfcab37052f718c2f2dcdc884b3e6fed35837650566.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="buildings\other\dragonbuildingblack\dragonroostblack.blp" href="textures/native-bank/3470b419291b810eafe1272bfd63b86554de29bc087b2f545e431bf79dc9576c.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\blackdragon.blp" href="textures/native-bank/5ec5d2de2e3d2a580d1de4657e8dc707e3faf59ab5280da5aab9a11078496515.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\undeadairbarge.blp" href="textures/8.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\genericglow64.blp" href="textures/native-bank/e2d02637d2505a9486877fb96a1b0a427d6d21726b4353e0483f1452da791fef.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="replaceabletextures\weather\lightning.blp" href="textures/native-bank/671549a9993e188ab63c735fddb75ea4a5825da5fdb23bea47c5f0791da52909.blp">
+<link rel="preload" as="fetch" crossorigin data-texture="textures\ribbonblur1.blp" href="textures/native-675f198dd4a60055.blp">
+</template>
+<link rel="canonical" href="https://www.lowpolyworks.com/model/lord-of-change-havoc/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LowPolyWorks">
 <meta property="og:title" content="Lord of Change of Tzeentch">
@@ -49,4 +90,4 @@
 <p>— Warhammer Armies: Daemons of Chaos (8th Edition), p. 37</p>
 </div>
 </div></section>
-</div></main><aside class="side-menu side-right" id="catalogue-summary" aria-label="Catalogue information"></aside></div><footer><span>LOWPOLYWORKS</span><div><a href="#subscribe">Model notifications</a><a href="#acknowledgements">Acknowledgements</a></div></footer><script type="module" src="app.js?v=20261204-loading"></script></body></html>
+</div></main><aside class="side-menu side-right" id="catalogue-summary" aria-label="Catalogue information"></aside></div><footer><span>LOWPOLYWORKS</span><div><a href="#subscribe">Model notifications</a><a href="#acknowledgements">Acknowledgements</a></div></footer><script type="module" src="app.js?v=20261204-model-loading"></script></body></html>
