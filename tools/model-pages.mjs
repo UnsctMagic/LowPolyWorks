@@ -58,7 +58,7 @@ export function modelPage(template, row, thumbnail, army, textureFiles = {}) {
   const description = (row.searchDescription ?? row.description).replace(/\s+/g, ' ').trim();
   const width = thumbnail.readUInt32BE(16), height = thumbnail.readUInt32BE(20);
   const metadata = [
-    '<link rel="modulepreload" href="/viewer.js?v=20261204-model-loading">',
+    // HTTP Link headers can reach the browser before the import map. Only hint standalone vendor modules here.
     '<link rel="modulepreload" href="/vendor/three.core.js">',
     '<link rel="modulepreload" href="/vendor/three.module.js">',
     '<link rel="modulepreload" href="/vendor/war3-model.mjs">',
