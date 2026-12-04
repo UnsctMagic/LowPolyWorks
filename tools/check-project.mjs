@@ -28,7 +28,9 @@ for (const group of read('variants.json')) {
   for (const {id} of group.variants) if (ids.has(id)) exists(`thumbs/tabs/${id}.webp`);
 }
 const firstModelPage = fs.readFileSync(path.join(root, 'model', rows[0].slug || rows[0].id, 'index.html'), 'utf8');
-const viewerPreload = firstModelPage.match(/<link rel="modulepreload" href="(viewer\.js[^"]*)">/);
+// Cloudflare also emits module preloads in HTTP Link headers, before the document base applies.
+assert.doesNotMatch(firstModelPage, /<link rel="modulepreload" href="(?!\/)/, 'Model module preloads need site-root paths for nested page URLs.');
+const viewerPreload = firstModelPage.match(/<link rel="modulepreload" href="\/(viewer\.js[^"]*)">/);
 assert.ok(viewerPreload && fs.readFileSync(path.join(root, 'app.js'), 'utf8').includes(`import('./${viewerPreload[1]}')`), 'Model pages must preload the same viewer module that the app imports.');
 const slugs = new Set(rows.map(row => row.slug || row.id));
 const modelHashes = JSON.parse(fs.readFileSync(path.join(project, 'tools/model-hashes.json'), 'utf8'));

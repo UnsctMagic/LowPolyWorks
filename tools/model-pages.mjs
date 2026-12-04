@@ -58,13 +58,13 @@ export function modelPage(template, row, thumbnail, army, textureFiles = {}) {
   const description = (row.searchDescription ?? row.description).replace(/\s+/g, ' ').trim();
   const width = thumbnail.readUInt32BE(16), height = thumbnail.readUInt32BE(20);
   const metadata = [
-    '<link rel="modulepreload" href="viewer.js?v=20261204-model-loading">',
-    '<link rel="modulepreload" href="vendor/three.core.js">',
-    '<link rel="modulepreload" href="vendor/three.module.js">',
-    '<link rel="modulepreload" href="vendor/war3-model.mjs">',
+    '<link rel="modulepreload" href="/viewer.js?v=20261204-model-loading">',
+    '<link rel="modulepreload" href="/vendor/three.core.js">',
+    '<link rel="modulepreload" href="/vendor/three.module.js">',
+    '<link rel="modulepreload" href="/vendor/war3-model.mjs">',
     ...(Object.values(textureFiles).some(file => /\.blp(?:\?|$)/i.test(file)) ? [
-      '<link rel="modulepreload" href="whiteout/whiteout-paint-blp.js">',
-      '<link rel="preload" as="fetch" crossorigin href="whiteout/whiteout-paint-blp.wasm">',
+      '<link rel="modulepreload" href="/whiteout/whiteout-paint-blp.js">',
+      '<link rel="preload" as="fetch" crossorigin href="/whiteout/whiteout-paint-blp.wasm">',
     ] : []),
     `<template id="model-preview-assets" data-id="${escape(row.id)}" data-file="${escape(row.file)}" data-revision="${escape(row.sha256 || '')}">`,
     `<link rel="preload" as="fetch" crossorigin href="${escape('models/' + row.file + (row.sha256 ? '?v=' + row.sha256 : ''))}">`,
