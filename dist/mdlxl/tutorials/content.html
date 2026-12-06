@@ -102,6 +102,15 @@
             <span class="tutorial-card-footer"><span>10 steps</span><span class="tutorial-card-open">Open tutorial →</span></span>
           </span>
         </a>
+<a class="tutorial-card" id="tab-tune" aria-controls="tutorial-tune" data-tutorial="tune" href="/mdlxl/tutorials/xfer-tune/?lang=en">
+          <span class="tutorial-card-media" aria-hidden="true"><img src="/mdlxl/tutorials/tune-card.png?v=a2f4037317431d2d" width="960" height="504" alt=""></span>
+          <span class="tutorial-card-copy">
+            <span class="tutorial-card-category">Animation</span>
+            <span class="tutorial-card-title">XFER Tune: edit an animation</span>
+            <span class="tutorial-card-description">Change an animation the model already has, one part at a time.</span>
+            <span class="tutorial-card-footer"><span>6 steps</span><span class="tutorial-card-open">Open tutorial →</span></span>
+          </span>
+        </a>
 </nav>
     </div>
     <a class="tutorial-back" id="tutorial-back" hidden><span aria-hidden="true">←</span> All tutorials</a>
@@ -357,5 +366,40 @@
         <h4 id="xfer-retarget-finish-title">Retarget: finish</h4>
         <figure class="gif-player" data-animation="xfer-retarget-finish"><video class="player-frame" data-tutorial-video="/mdlxl/tutorials/xfer-retarget-finish.mp4?v=ce3af5028442a5a7" muted loop playsinline controls width="1600" height="900" preload="metadata" aria-label="Retarget: finish. Type a Name and click Add animation: it joins the model's animations. Add all adds the donor's whole set; Keep own animations adds only the ones the model does not have. Save as… keeps the setup, Load from… uses it again."></video></figure>
         <p>Type a <strong>Name</strong> and click <strong>Add animation</strong>: it joins the model's animations. <strong>Add all</strong> adds the donor's whole set; <strong>Keep own animations</strong> adds only the ones the model does not have. <strong>Save as…</strong> keeps the setup, <strong>Load from…</strong> uses it again.</p>
+      </section>
+    </article>
+<article class="tutorial-panel" role="region" id="tutorial-tune" aria-labelledby="tab-tune" hidden>
+      <p class="sample-note">Animation</p>
+      <h3 id="tune-title">XFER Tune: edit an animation</h3>
+      <p><strong>Tune</strong> in <strong>XFER</strong> changes the open model's own animations part by part, with the animation as it was next to the result.</p>
+      <section class="demo-step" aria-labelledby="tune-open-title">
+        <h4 id="tune-open-title">Open Tune</h4>
+        <figure class="gif-player" data-animation="tune-open"><video class="player-frame" data-tutorial-video="/mdlxl/tutorials/tune-open.mp4?v=58377a4a4c1a8da3" muted loop playsinline controls width="1600" height="840" preload="metadata" aria-label="Open Tune. Click XFER, then Tune. The dropdown under the right view picks the animation to change."></video></figure>
+        <p>Click <strong>XFER</strong>, then <strong>Tune</strong>. The dropdown under the right view picks the animation to change.</p>
+      </section>
+      <section class="demo-step" aria-labelledby="tune-limb-title">
+        <h4 id="tune-limb-title">Right arm: Elbow, Turn, Roll, Raise</h4>
+        <figure class="gif-player" data-animation="tune-limb"><video class="player-frame" data-tutorial-video="/mdlxl/tutorials/tune-limb.mp4?v=426221b0a09837b1" muted loop playsinline controls width="1600" height="840" preload="metadata" aria-label="Right arm: Elbow, Turn, Roll, Raise. Click a part under All parts. Elbow folds or opens the elbow, Turn turns the arm's movement around the vertical, Roll around its own length, Raise up or down. The part now shows Edited."></video></figure>
+        <p>Click a part under <strong>All parts</strong>. <strong>Elbow</strong> folds or opens the elbow, <strong>Turn</strong> turns the arm's movement around the vertical, <strong>Roll</strong> around its own length, <strong>Raise</strong> up or down. The part now shows <strong>Edited</strong>.</p>
+      </section>
+      <section class="demo-step" aria-labelledby="tune-body-title">
+        <h4 id="tune-body-title">Chest and Head</h4>
+        <figure class="gif-player" data-animation="tune-body"><video class="player-frame" data-tutorial-video="/mdlxl/tutorials/tune-body.mp4?v=af5f6084a4d45193" muted loop playsinline controls width="1600" height="840" preload="metadata" aria-label="Chest and Head. Chest and Head have Lean, Tilt and Turn. Each slider changes the whole animation, and the right view plays the change at once."></video></figure>
+        <p><strong>Chest</strong> and <strong>Head</strong> have <strong>Lean</strong>, <strong>Tilt</strong> and <strong>Turn</strong>. Each slider changes the whole animation, and the right view plays the change at once.</p>
+      </section>
+      <section class="demo-step" aria-labelledby="tune-other-arm-title">
+        <h4 id="tune-other-arm-title">Left arm</h4>
+        <figure class="gif-player" data-animation="tune-other-arm"><video class="player-frame" data-tutorial-video="/mdlxl/tutorials/tune-other-arm.mp4?v=6c4cb42febb71e30" muted loop playsinline controls width="1600" height="840" preload="metadata" aria-label="Left arm. Click Left arm and set it the same way with Roll, Elbow and Turn."></video></figure>
+        <p>Click <strong>Left arm</strong> and set it the same way with <strong>Roll</strong>, <strong>Elbow</strong> and <strong>Turn</strong>.</p>
+      </section>
+      <section class="demo-step" aria-labelledby="tune-motion-title">
+        <h4 id="tune-motion-title">Motion</h4>
+        <figure class="gif-player" data-animation="tune-motion"><video class="player-frame" data-tutorial-video="/mdlxl/tutorials/tune-motion.mp4?v=854df4adfe64fc6e" muted loop playsinline controls width="1600" height="840" preload="metadata" aria-label="Motion. Motion scales the part's own movement: above 100% it moves more, below 100% less, at 0% it holds the average pose."></video></figure>
+        <p><strong>Motion</strong> scales the part's own movement: above 100% it moves more, below 100% less, at 0% it holds the average pose.</p>
+      </section>
+      <section class="demo-step" aria-labelledby="tune-save-title">
+        <h4 id="tune-save-title">Compare and save</h4>
+        <figure class="gif-player" data-animation="tune-save"><video class="player-frame" data-tutorial-video="/mdlxl/tutorials/tune-save.mp4?v=b37abe69fbff6e60" muted loop playsinline controls width="1600" height="840" preload="metadata" aria-label="Compare and save. The left view plays the animation as it was, the right view with the changes, at the same moment. Save writes the changes into the animation."></video></figure>
+        <p>The left view plays the animation as it was, the right view with the changes, at the same moment. <strong>Save</strong> writes the changes into the animation.</p>
       </section>
     </article>
