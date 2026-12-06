@@ -5,7 +5,7 @@
 import fs from 'node:fs'; import crypto from 'node:crypto';
 const SITE = process.env.LPW_SITE || 'D:/Claude/LowPolyWorks-tune-tutorial/dist/mdlxl/tutorials';
 const APP = process.env.LPW_APP || 'D:/Claude/MDLxL';
-const KEY = 'tune', SLUG = 'xfer-tune', CARD = 'tune-card.png', W = 1600, H = 840;
+const KEY = 'tune', SLUG = 'xfer-tune', CARD = 'tune-card.png', W = 1600, H = 934;
 const CLIPS = ['tune-open', 'tune-limb', 'tune-body', 'tune-other-arm', 'tune-motion', 'tune-save'];
 const LANGS = ['en', 'es', 'ru', 'zh', 'fr', 'de'], PAGES = process.env.LPW_PAGES ? process.env.LPW_PAGES.split(',') : [...LANGS, 'mordor'];
 const TEXT = JSON.parse(fs.readFileSync(new URL('./guide-text.json', import.meta.url), 'utf8'));

@@ -13,7 +13,7 @@ The six clips of the XFER Tune guide (`tune`, route `/mdlxl/tutorials/xfer-tune/
 
 Left out: hovering over the sliders, zooming and turning the camera, the Chest Lean that was set and put back, Raise going back and forth (28, 14, 28, 42), the Raise nudge on the left arm, Handles on and off, the head's second Lean/Tilt pass.
 
-1600x840 (the whole window, scaled), 25 fps H.264 2500k, muted loops. The recording's own cursor is kept. The standard green ring + crosshair (same drawing and size as `recorder.cjs` `s.ping`) is drawn on each control as it is introduced. The clips have no keyboard captions (only the mouse is used). The card (`tune-card.png`, 960x504, 256 colours) is the two views at 3.4 s of `tune-save`.
+1600x934 (the window without the From / Animations list on the left and the file tabs at the bottom, scaled up so the controls read bigger), 25 fps H.264 2500k, muted loops. The recording's own cursor is kept. The standard green ring + crosshair (same drawing and size as `recorder.cjs` `s.ping`) is drawn on each control as it is introduced. The clips have no keyboard captions (only the mouse is used). The card (`tune-card.png`, 960x504, 256 colours) is the two views at 3.4 s of `tune-save`.
 
 In Tune the animation to edit is chosen in the result view's dropdown; From and Animations only choose what Take from borrows, so the guide does not point at them.
 
@@ -21,6 +21,6 @@ There is only an English recording: `integrate.mjs` copies the English clips int
 
 ## Run
 
-`python -I build.py [clip ...]` (MP4s and card into `dist/mdlxl/tutorials`, timings into `LPW_WORK/manifest.json`), `node integrate.mjs` (index entries, card and article in all six languages and Mordor). Registration: `tutorialSlugs` in `dist/mdlxl-routes.js`, `guideSorting` in `dist/mdlxl-tutorials.js`, `guideNames` in `tools/model-pages.mjs`, the `#tutorial-tune` selectors and `aspect-ratio:1600/840` in `dist/mdlxl-tutorials.css`, `version` in `dist/mdlxl-tutorials.js` (`20261206-xfer-tune-tutorial`), the share page `dist/mdlxl/tutorials/xfer-tune/index.html` (what `node tools/model-pages.mjs` writes), `node tools/check-project.mjs`, `node --test tools/tutorial-loading.test.mjs tools/tutorial-hotkeys.test.mjs`.
+`python -I build.py [clip ...]` (MP4s and card into `dist/mdlxl/tutorials`, timings into `LPW_WORK/manifest.json`), `node integrate.mjs` (index entries, card and article in all six languages and Mordor). Registration: `tutorialSlugs` in `dist/mdlxl-routes.js`, `guideSorting` in `dist/mdlxl-tutorials.js`, `guideNames` in `tools/model-pages.mjs`, the `#tutorial-tune` selectors and `aspect-ratio:1600/934` in `dist/mdlxl-tutorials.css`, `version` in `dist/mdlxl-tutorials.js` (`20261206-xfer-tune-tutorial`), the share page `dist/mdlxl/tutorials/xfer-tune/index.html` (what `node tools/model-pages.mjs` writes), `node tools/check-project.mjs`, `node --test tools/tutorial-loading.test.mjs tools/tutorial-hotkeys.test.mjs`.
 
 The recording shows the Handles button above the result view, which arrived after MDLxL 0.41.0.

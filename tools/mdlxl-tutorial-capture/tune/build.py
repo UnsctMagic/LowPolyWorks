@@ -1,6 +1,6 @@
 # Cuts the owner's own screen recording of XFER > Tune into the guide's six clips.
 # Only the parts where a control is used well are kept; the rest is left out (see README.md).
-# Each clip: the kept pieces of the recording, scaled to 1600x840, 25 fps, the standard green ring +
+# Each clip: the kept pieces of the recording, the From/Animations list cropped off, scaled to 1600x934, 25 fps, the standard green ring +
 # crosshair drawn on each control when it is introduced, muted H.264. Writes the MP4s and the card into
 # the site's tutorials folder and the clip timings into <work>/manifest.json for encode.mjs-style indexing.
 # Usage: python -I build.py [clip ...]
@@ -11,8 +11,11 @@ SRC = os.environ.get('LPW_SOURCE', r'D:/Codex/sharex-recording-mod-20261111/Shar
 WORK = os.environ.get('LPW_WORK', 'D:/Claude/tmp/tune-tut/work')
 SITE = os.environ.get('LPW_SITE', 'D:/Claude/LowPolyWorks-tune-tutorial/dist/mdlxl/tutorials')
 FFMPEG = 'D:/Claude/MDLxL/electron/ffmpeg/ffmpeg.exe'
-FPS, W, H, SW = 25, 1600, 840, 1920
-K = W / SW  # recording pixels -> clip pixels
+FPS, W, H = 25, 1600, 934
+# The From / Animations list on the left (x < 226) and the file tabs at the bottom (y > 988) are cropped off so the
+# controls show bigger; Tune does not use that list (it only feeds Take from).
+CX, CW, CH = 226, 1694, 988
+K = W / CW  # recording pixels -> clip pixels
 
 # Control centres in the recording (1920x1008).
 # List rows are wide; their ring sits on the row's name.
@@ -68,7 +71,7 @@ def build(name, spec):
   for i, (a, b) in enumerate(spec['keep']):
     raw = os.path.join(work, f'raw{i}'); os.makedirs(raw)
     subprocess.run([FFMPEG, '-hide_banner', '-loglevel', 'error', '-ss', f'{a:.3f}', '-i', SRC, '-t', f'{b - a:.3f}', '-an',
-                    '-vf', f'fps={FPS},scale={W}:{H}:flags=lanczos', '-q:v', '1', raw + '/%05d.jpg'], check=True)
+                    '-vf', f'fps={FPS},crop={CW}:{CH}:{CX}:0,scale={W}:{H}:flags=lanczos', '-q:v', '1', raw + '/%05d.jpg'], check=True)
     files = sorted(os.listdir(raw))
     for n, f in enumerate(files):
       out_frames.append((os.path.join(raw, f), a + n / FPS))
@@ -77,20 +80,22 @@ def build(name, spec):
     im = Image.open(f).convert('RGBA')
     for (p0, p1, (x, y), label) in spec['pings']:
       if p0 <= t < p1:
-        layer, pos = ping_layer(x * K, y * K, (t - p0) * 1000)
-        im.alpha_composite(layer, pos)
+        layer, (px, py) = ping_layer((x - CX) * K, y * K, (t - p0) * 1000)
+        # A ring near the frame edge is clipped there.
+        layer = layer.crop((max(0, -px), max(0, -py), layer.width, layer.height))
+        im.alpha_composite(layer, (max(0, px), max(0, py)))
     im.convert('RGB').save(os.path.join(enc, f'{n:05d}.jpg'), quality=97)
   # Ping frames in clip time (for the record and the playback review).
   for (p0, p1, (x, y), label) in spec['pings']:
     fr = [n for n, (_, t) in enumerate(out_frames) if p0 <= t < p1]
-    pings_out.append({'label': label, 'startFrame': fr[0], 'endFrame': fr[-1] + 1, 'x': round(x * K, 1), 'y': round(y * K, 1)})
+    pings_out.append({'label': label, 'startFrame': fr[0], 'endFrame': fr[-1] + 1, 'x': round((x - CX) * K, 1), 'y': round(y * K, 1)})
   mp4 = os.path.join(SITE, name + '.mp4')
   subprocess.run([FFMPEG, '-hide_banner', '-loglevel', 'error', '-y', '-framerate', str(FPS), '-i', enc + '/%05d.jpg',
                   '-vf', 'format=yuv420p', '-c:v', 'libopenh264', '-b:v', '2500k', '-g', '50', '-movflags', '+faststart', '-an', mp4], check=True)
   card = None
   if CARD[0] == name:
     n = round(CARD[1] * FPS); card = os.path.join(SITE, 'tune-card.png')
-    Image.open(os.path.join(enc, f'{n:05d}.jpg')).crop((191, 142, 1358, 755)).resize((960, 504), Image.LANCZOS).convert('RGB') \
+    Image.open(os.path.join(enc, f'{n:05d}.jpg')).crop((3, 165, 1326, 859)).resize((960, 504), Image.LANCZOS).convert('RGB') \
       .quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save(card, optimize=True)
   shutil.rmtree(work)
   return {'frames': len(out_frames), 'keep': spec['keep'], 'pings': pings_out, 'bytes': os.path.getsize(mp4),
