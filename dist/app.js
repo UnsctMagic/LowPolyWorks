@@ -108,7 +108,7 @@ function modelCard(row,index=0){if(row.models)return uploadedModelCard(row,armie
 
 const modelFileSize=bytes=>(bytes/1024).toFixed(1)+' KB';
 const modelDownloadOptions=row=>row.downloadOptions.map(file=>`<div><a class="iron-button" href="${escape(file.path)}" data-model="${escape(row.id)}" data-download="${file.path.endsWith('.zip')?'pack':'mdx'}" download>${escape(file.label)}</a></div>`).join('');
-const modelFileSizes=row=>row.downloadOptions?.length>1?row.downloadOptions.map((file,i)=>`<div>${i===0?'Full':escape(file.label)} <strong>${modelFileSize(file.bytes)}</strong></div>`).join('')+(row.projectileBytes?`<div>Lance projectile <strong>${modelFileSize(row.projectileBytes)}</strong></div>`:''):`<strong>${modelFileSize(row.bytes)}</strong>`;
+const modelFileSizes=row=>row.downloadOptions?.filter(file=>file.bytes).length>1?row.downloadOptions.filter(file=>file.bytes).map((file,i)=>`<div>${i===0?'Full':escape(file.label)} <strong>${modelFileSize(file.bytes)}</strong></div>`).join('')+(row.projectileBytes?`<div>Lance projectile <strong>${modelFileSize(row.projectileBytes)}</strong></div>`:''):`<strong>${modelFileSize(row.bytes)}</strong>`;
 const modelNotes=row=>(row.settings?.length?`<div style="color:#98ce77"><strong>Suggested Settings:</strong><ul>${row.settings.map(text=>`<li>${escape(text)}</li>`).join('')}</ul></div>`:'')+(row.optimizedNote?`<p style="color:#e9ac73"><strong>Optimized version:</strong> ${escape(row.optimizedNote)}</p>`:'');
 
 function sideMenus(army,row,confirmation=''){

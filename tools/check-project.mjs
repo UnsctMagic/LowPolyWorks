@@ -10,7 +10,7 @@ import {cataloguePage,modelPage,mdlxlPage,previewTextureFiles} from './model-pag
 import {parseMDX} from '../dist/vendor/war3-model.mjs';
 import {parseCompatibleMdx} from '../dist/warcraft-mdx-compatibility.js';
 import {siteAssetProblems} from './site-assets.mjs';
-import {updateCredits} from './zip-credits.mjs';
+import {addMissingZips,updateCredits} from './zip-credits.mjs';
 
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const root = path.join(project, 'dist');
@@ -90,6 +90,6 @@ const siteFiles = fs.readdirSync(root, {recursive: true}).map(name => name.split
   .filter(name => !/^(?:models|textures|thumbs|downloads|event-resources|model|army)\//.test(name));
 const siteProblems = siteAssetProblems(name => fs.existsSync(path.join(root, name)) ? fs.readFileSync(path.join(root, name)) : null, siteFiles);
 assert.deepEqual(siteProblems, [], 'Site art and script loading (AGENTS.md):\n' + siteProblems.join('\n'));
-const staleCredits = updateCredits(root, {check: true});
-assert.deepEqual(staleCredits, [], 'Credits.txt missing or stale in your model ZIPs. Run node tools/zip-credits.mjs:\n' + staleCredits.join('\n'));
+const staleCredits = [...addMissingZips(root, {check: true}), ...updateCredits(root, {check: true})];
+assert.deepEqual(staleCredits, [], 'Model ZIP or Credits.txt missing or stale for your models. Run node tools/zip-credits.mjs:\n' + staleCredits.join('\n'));
 console.log(`${rows.length} models, ${armies.length} armies, textures, downloads, unit cards, formation assets, site art sizes, single script loads, and application syntax verified.`);
