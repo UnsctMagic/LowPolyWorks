@@ -1209,7 +1209,17 @@
     ],
     "formationBodyHeight": 0.76,
     "searchDescription": "Preview and download a Warhammer Fantasy Graveguard model for Warcraft 3. Build Vampire Counts armies with animated undead infantry.",
-    "sha256": "514126ee78cbf1a50a4245eecc6da49402b5f04664a1b4ae02c0ca24cfd13bda"
+    "sha256": "514126ee78cbf1a50a4245eecc6da49402b5f04664a1b4ae02c0ca24cfd13bda",
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_VC_Graveguard03.mdx?v=514126ee78cbf1a50a4245eecc6da49402b5f04664a1b4ae02c0ca24cfd13bda"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/graveguard.zip"
+      }
+    ]
   },
   {
     "id": "von-carstein",
@@ -2213,7 +2223,17 @@
         "text": "Cleaned up animations · Optimized file size"
       }
     ],
-    "searchDescription": "Preview and download a Strigoi Vampire model for Warcraft 3. Bring Warhammer Fantasy's feral Vampire Counts bloodline to your custom maps."
+    "searchDescription": "Preview and download a Strigoi Vampire model for Warcraft 3. Bring Warhammer Fantasy's feral Vampire Counts bloodline to your custom maps.",
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_VC_StrigoiLord_04.mdx?v=bd806b238eab59f28a9b0c6a2eddf907c342ed7e6d16dbd9e1e6602e4028d120"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/strigoi-vampire.zip"
+      }
+    ]
   },
   {
     "id": "necrarch-vampire",
@@ -2521,7 +2541,17 @@
         "url": "https://www.hiveworkshop.com/members/maximal.251852/"
       }
     ],
-    "sha256": "c15bd66ab015bce1a63838ccc4f6f0f6b784e3fa2b6a90bcccf7bdc5c774ca3a"
+    "sha256": "c15bd66ab015bce1a63838ccc4f6f0f6b784e3fa2b6a90bcccf7bdc5c774ca3a",
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_VC_NecrarchLord02.mdx?v=c15bd66ab015bce1a63838ccc4f6f0f6b784e3fa2b6a90bcccf7bdc5c774ca3a"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/necrarch-vampire.zip"
+      }
+    ]
   },
   {
     "id": "khorne-axe",
@@ -3098,7 +3128,17 @@
         "text": "Glowing eyes are now unshaded"
       }
     ],
-    "imageVersion": "20261104-axe04"
+    "imageVersion": "20261104-axe04",
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_WOC_KnightKhorneAxe05.mdx?v=2254047a655788efda6b465e2e7688344b0d8fb6c16090173dbd6eeab3682db7"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/khorne-axe.zip"
+      }
+    ]
   },
   {
     "id": "khorne-standard-bearer",
@@ -3585,7 +3625,17 @@
     "captureFitAlpha": 200,
     "captureOrthographic": true,
     "captureSequence": "Stand",
-    "captureTime": 0
+    "captureTime": 0,
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_WOC_KnightKhroneBStandard02.mdx?v=9c5d0b142a73a2eeafda7e16602e02016c223461117ad0d40f3db439a6dfa28c"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/khorne-standard-bearer.zip"
+      }
+    ]
   },
   {
     "id": "khorne-standard-bearer-hero",
@@ -4090,7 +4140,17 @@
     "captureFitAlpha": 200,
     "captureOrthographic": true,
     "captureSequence": "Stand",
-    "captureTime": 0
+    "captureTime": 0,
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_WOC_KnightKhroneBStandardHero01.mdx?v=aaded5ca3ff6e7321187f9a1da63fd90bbfcf343d2bce3854b6b4679e6ae086b"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/khorne-standard-bearer-hero.zip"
+      }
+    ]
   },
   {
     "id": "khorne-flail",
@@ -10415,7 +10475,17 @@
     "sourceUrl": "https://www.hiveworkshop.com/threads/warhammer-greenskins-1h.321022/#resource-87376",
     "sourcePack": "Warhammer - Greenskins (1H)",
     "creditPolicy": "Model by HerrDave. Reproduced with permission. Credit the original author when using this model.",
-    "imageVersion": "df3425ed994d"
+    "imageVersion": "df3425ed994d",
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_GS_BlackOrc01.mdx?v=040d415fd72953961016ce590ef0d02eddcd42752a3e14a9cca6c2c1df8062ff"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/greenskin-black-orc-native-reskin.zip"
+      }
+    ]
   },
   {
     "id": "herrdave-87377",
@@ -11037,7 +11107,17 @@
     "author": "HerrDave",
     "sourceUrl": "https://www.hiveworkshop.com/threads/warhammer-greenskins-1h.321022/#resource-87375",
     "sourcePack": "Warhammer - Greenskins (1H)",
-    "creditPolicy": "Model by HerrDave. Reproduced with permission. Credit the original author when using this model."
+    "creditPolicy": "Model by HerrDave. Reproduced with permission. Credit the original author when using this model.",
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_OG_OrcBoy01.mdx?v=8fa997c36e42d4b22f4d4ed43a6d53bef5ecdf1e628baf197d021850af924d8e"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/greenskin-orc-boy-native-reskin.zip"
+      }
+    ]
   },
   {
     "id": "herrdave-103868",
@@ -14935,7 +15015,17 @@
     ],
     "sourceUrl": "https://xgm.guru/p/wc3/chaos-ogre",
     "sha256": "56898367cf154666b21dcd72dbcec8cc6471077a651f79e24bb08c7acb90eb2a",
-    "searchDescription": "Preview and download Chaos Ogre for Warcraft III Classic. A Warhammer Fantasy model for your Warriors of Chaos army."
+    "searchDescription": "Preview and download Chaos Ogre for Warcraft III Classic. A Warhammer Fantasy model for your Warriors of Chaos army.",
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_WOC_Ogre10.mdx?v=56898367cf154666b21dcd72dbcec8cc6471077a651f79e24bb08c7acb90eb2a"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/chaos-ogre.zip"
+      }
+    ]
   },
   {
     "id": "warrior-of-tzeentch",
@@ -15350,6 +15440,16 @@
         "date": "23 October 2026",
         "text": "Fixed corpse decay"
       }
+    ],
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_WOC_WarriorTzeentch02.mdx?v=67d71609888e655b7562eb54496a2f4cd80df6987ea5cb05f692cf8030599700"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/warrior-of-tzeentch.zip"
+      }
     ]
   },
   {
@@ -15743,6 +15843,16 @@
     "imageVersion": "20261027-slaanesh-gw",
     "portraitBackdropGeosets": [
       2
+    ],
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_WOC_WarriorSlaaneshGW02.mdx?v=6a02ca2a8f97747db2eb90821b0288571d4a7d73bfd0dfb1c896ef6cd190add7"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/warrior-of-slaanesh.zip"
+      }
     ]
   },
   {
@@ -16137,6 +16247,16 @@
     "publishedAt": "2026-10-31T19:48:08.624Z",
     "portraitBackdropGeosets": [
       2
+    ],
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_WOC_WarriorSlaaneshDual01.mdx?v=83b95e2541ff15c164402c0a0fd4e72366e77e9dbbdcbdbbd48136414205c594"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/warrior-of-slaanesh-slayer.zip"
+      }
     ]
   },
   {
@@ -16527,7 +16647,17 @@
         "text": "Fixed corpse decay"
       }
     ],
-    "imageVersion": "20261031-berserker-compact"
+    "imageVersion": "20261031-berserker-compact",
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_WOC_WarriorKhorneBerserker04.mdx?v=c846f4ceeb0c265468e8193b75f22c3307af613c6f398f53b1688920e8b24564"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/warrior-of-khorne-berserker.zip"
+      }
+    ]
   },
   {
     "id": "warrior-of-khorne-cleaver",
@@ -16981,7 +17111,17 @@
     "captureOrthographic": true,
     "captureSequence": "Stand - 1",
     "captureTime": 0,
-    "capturePadding": 1.32
+    "capturePadding": 1.32,
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_WOC_WarriorKhorneGW08.mdx?v=995497b6495c85da4f639d34fc5872664d48fe6ff532e7fdd2d3d36805118d0d"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/warrior-of-khorne-cleaver.zip"
+      }
+    ]
   },
   {
     "id": "warrior-of-khorne-cleaver-hero",
@@ -17450,7 +17590,17 @@
     "captureOrthographic": true,
     "captureSequence": "Stand - 1",
     "captureTime": 0,
-    "capturePadding": 1.32
+    "capturePadding": 1.32,
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_WOC_WarriorKhorneHeroGW02.mdx?v=fe8d085a55b7648dfa01597b3fb14799779a38c29000dc62feac04251e8aecba"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/warrior-of-khorne-cleaver-hero.zip"
+      }
+    ]
   },
   {
     "id": "warrior-of-khorne",
@@ -17801,7 +17951,17 @@
         "text": "Fixed hole in arm, optimized file size."
       }
     ],
-    "imageVersion": "20261031-bruiser-animations"
+    "imageVersion": "20261031-bruiser-animations",
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_WOC_WarriorKhorneBruiser01.mdx?v=6d0f76479c6695761c01b79bd03bd5eb803aadda1071b99f5dcccdb8b841c7fb"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/warrior-of-khorne.zip"
+      }
+    ]
   },
   {
     "id": "warrior-of-khorne-basher",
@@ -18116,7 +18276,17 @@
     ],
     "sha256": "38b05131b01d97c24119c3af2e056806e6e2b9317e8a7bc7c0c577bdd78e271f",
     "imageVersion": "20261031-basher02-as01",
-    "publishedAt": "2026-10-31T22:01:26.436Z"
+    "publishedAt": "2026-10-31T22:01:26.436Z",
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_WOC_WarriorKhorneBasher01.mdx?v=38b05131b01d97c24119c3af2e056806e6e2b9317e8a7bc7c0c577bdd78e271f"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/warrior-of-khorne-basher.zip"
+      }
+    ]
   },
   {
     "id": "chaos-warrior-of-nurgle",
@@ -18559,7 +18729,17 @@
         "text": "Fixed corpse decay"
       }
     ],
-    "captureFormationYaw": 0
+    "captureFormationYaw": 0,
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/chaos-warrior-of-nurgle/WH_WOC_WarriorNurgle02.mdx?v=6f3bf59ebfcee8beda63bc70b2058fc59a1a74f36c5fd14bb624af6c961312a7"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/chaos-warrior-of-nurgle.zip"
+      }
+    ]
   },
   {
     "id": "chaos-warrior-of-nurgle-heavy-flail",
@@ -18890,7 +19070,17 @@
     ],
     "sha256": "afe3b4908432d671d36e942daf23a2ecee7af106bbcfe138b8e5f8e84bb6a64b",
     "searchDescription": "An unbearable stench always heralds the approach of the Plague Lord’s warriors. Their helmets often bear great, withered horns and they are clad in rust-tarnished armour which conceal vile conditions or mutations – perhaps a slimy tentacle, or translucent, jelly-like flesh that reveals their decaying inner organs, or simply a body riddled with leprosy. Sometimes the corpulent meat of their bodies spills from the cracks of their armour. Whatever the case, they are deadly fighters who are near-impervious to pain and fight on despite receiving the most horrendous wounds imaginable.",
-    "imageVersion": "20261030-nurgle-heavy-flail-v2"
+    "imageVersion": "20261030-nurgle-heavy-flail-v2",
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/chaos-warrior-of-nurgle/WH_WOC_WarriorNurgleHeavy01.mdx?v=afe3b4908432d671d36e942daf23a2ecee7af106bbcfe138b8e5f8e84bb6a64b"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/chaos-warrior-of-nurgle-heavy-flail.zip"
+      }
+    ]
   },
   {
     "id": "blood-dragon",
@@ -19184,6 +19374,16 @@
       {
         "date": "22 November 2026",
         "text": "Reskinned and optimized"
+      }
+    ],
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_VC_BloodDragonAxe03.mdx?v=97ca3904d5939da827c2a897509f5c0ee76ea4592e462215228742f76cbf170c"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/blood-dragon.zip"
       }
     ]
   },
@@ -30758,7 +30958,17 @@
     "captureFitAlpha": 200,
     "captureOrthographic": true,
     "captureSequence": "Stand",
-    "captureTime": 0
+    "captureTime": 0,
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_WOC_KnightSlaaneshChampionUnit04.mdx?v=38d1146c0ed4dbdedd7e313665f413fd84111167d150735e3ffcd649029a89ff"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/slaanesh-champion.zip"
+      }
+    ]
   },
   {
     "id": "slaanesh-champion-hero",
@@ -31268,7 +31478,17 @@
     "captureFitAlpha": 200,
     "captureOrthographic": true,
     "captureSequence": "Stand",
-    "captureTime": 0
+    "captureTime": 0,
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_WOC_KnightSlaaneshChampionHero04.mdx?v=ff3025f3cdb1f5baa81206eded67e6e3fc8e8f96e1eff685db4dd16391b9e0b7"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/slaanesh-champion-hero.zip"
+      }
+    ]
   },
   {
     "id": "aspiring-champion-of-tzeentch",
@@ -31671,6 +31891,16 @@
         "date": "9 November 2026",
         "text": "Fixed unwanted emitter visibility during slam, made the eye on chest unshaded."
       }
+    ],
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_WOC_AspiringChampionTzeentch03.mdx?v=464e1531e474cc24ad0aa418ed154637ef24ba14b4d88ca757b1f23a74a0bbfe"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/aspiring-champion-of-tzeentch.zip"
+      }
     ]
   },
   {
@@ -32022,6 +32252,16 @@
       {
         "date": "9 November 2026",
         "text": "Fixed unwanted emitter visibility during slam, made the eye on chest unshaded."
+      }
+    ],
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_WOC_AspiringChampionTzeentchHero03.mdx?v=ee19c433e85759a034fc654c3ef7249dafcba734d65408517792265cf15b13d6"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/aspiring-champion-of-tzeentch-hero.zip"
       }
     ]
   },
@@ -33721,6 +33961,16 @@
         "date": "9 November 2026",
         "text": "Updated geometry and vertex bindings across five geosets."
       }
+    ],
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_VC_ZombieDragon02.mdx?v=8bd50ffe445289087aeba4465b899cce6c48bad24d2f5cc3de84c419e6185162"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/zombie-dragon-riderless.zip"
+      }
     ]
   },
   {
@@ -34231,6 +34481,16 @@
       {
         "date": "15 November 2026",
         "text": "Fixed clippings"
+      }
+    ],
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_DOC_GreatUncleanOneUnit04.mdx?v=ed4432a6a7ef72644ee5cd1fc3fb08b2689a092b46b9249c403101bf7c0b7c5a"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/great-unclean-one-of-nurgle.zip"
       }
     ]
   },
@@ -34752,6 +35012,16 @@
         "date": "15 November 2026",
         "text": "Fixed clippings"
       }
+    ],
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_DOC_GreatUncleanOneHero03.mdx?v=04b35b03f492b13d787e3346fabbb20d27d185eb705246b99fdf19a1642488a0"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/great-unclean-one-of-nurgle-hero.zip"
+      }
     ]
   },
   {
@@ -34964,6 +35234,16 @@
       {
         "date": "14 November 2026",
         "text": "Fixed sanity issues, added hero variation."
+      }
+    ],
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_VC_LahmianVampire02.mdx?v=040ee125f5c257768e316593fd75780021a86274a18697c4da0d8d4ff994b3a7"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/lahmian-vampire.zip"
       }
     ]
   },
@@ -35196,6 +35476,16 @@
         "date": "14 November 2026",
         "text": "Fixed sanity issues, added hero variation."
       }
+    ],
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_VC_LahmianVampire01TC.mdx?v=22dad1df7374ef013f8da6814246bfa0d3c8461fb08759cee5cb853edf8f6301"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/lahmian-vampire-hero.zip"
+      }
     ]
   },
   {
@@ -35424,7 +35714,17 @@
     "searchDescription": "Daemonette of Slaanesh, a Daemons of Chaos model for Warcraft III Classic.",
     "textureFiles": {
       "ui\\minimap\\minimap-gold-haunted.blp": "textures/native-04da013287e68f51.png"
-    }
+    },
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_DOC_Daemonette01.mdx?v=3647e4d4f4c929ad6daf745b405d8c5c9f411065182a76de5ee746e2d3e8c799"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/daemonette-of-slaanesh.zip"
+      }
+    ]
   },
   {
     "id": "daemonette-of-slaanesh-team-color",
@@ -35665,6 +35965,16 @@
       {
         "date": "2026-11-19",
         "text": "Updated Team Color model."
+      }
+    ],
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_DOC_DaemonetteTC01.mdx?v=c8b91458038c23fb751427c455f8f22f486a7a61fd2a8162d3604b32fa4d7857"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/daemonette-of-slaanesh-team-color.zip"
       }
     ]
   },
@@ -37276,6 +37586,10 @@
         "label": "Download MDX",
         "path": "downloads/chaos-dragon-with-chaos-lord/WH_WOC_ChaosLance02.mdx",
         "bytes": 34444
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/chaos-dragon-with-chaos-lord-lance.zip"
       }
     ],
     "viewerDirection": [
@@ -37809,7 +38123,17 @@
     "bytes": 120507,
     "sha256": "02e546e698a2433496f44242bac6100258bfff8a71b0f2c2029178011e251d81",
     "imageVersion": "20261128-spoon-gladiator-shared",
-    "searchDescription": "Little Unclean One, a Nurgling of Nurgle variation for Warcraft III Classic."
+    "searchDescription": "Little Unclean One, a Nurgling of Nurgle variation for Warcraft III Classic.",
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_DOC_NurglingV102.mdx?v=02e546e698a2433496f44242bac6100258bfff8a71b0f2c2029178011e251d81"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/nurgling-of-nurgle.zip"
+      }
+    ]
   },
   {
     "id": "nurgling-of-nurgle-one-eyed-knight",
@@ -37950,7 +38274,17 @@
     "bytes": 144375,
     "sha256": "6cb0e98b522d826ead64275fb0f2adca2c3dbddc67be5a5a10b512e68237615e",
     "imageVersion": "20261128-spoon-gladiator-shared",
-    "searchDescription": "One Eyed Knight, a Nurgling of Nurgle variation for Warcraft III Classic."
+    "searchDescription": "One Eyed Knight, a Nurgling of Nurgle variation for Warcraft III Classic.",
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_DOC_NurglingV201.mdx?v=6cb0e98b522d826ead64275fb0f2adca2c3dbddc67be5a5a10b512e68237615e"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/nurgling-of-nurgle-one-eyed-knight.zip"
+      }
+    ]
   },
   {
     "id": "nurgling-of-nurgle-spoon-gladiator",
@@ -38188,7 +38522,17 @@
     "bytes": 118928,
     "sha256": "1ad458050a47dd4e0c69af47e4e69351f5de6410eeac3da68acae4280bfbb0bb",
     "imageVersion": "20261128-spoon-gladiator-shared",
-    "searchDescription": "Spoon Gladiator, a Nurgling of Nurgle variation for Warcraft III Classic."
+    "searchDescription": "Spoon Gladiator, a Nurgling of Nurgle variation for Warcraft III Classic.",
+    "downloadOptions": [
+      {
+        "label": "Download MDX",
+        "path": "models/WH_DOC_NurglingV301.mdx?v=1ad458050a47dd4e0c69af47e4e69351f5de6410eeac3da68acae4280bfbb0bb"
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/nurgling-of-nurgle-spoon-gladiator.zip"
+      }
+    ]
   },
   {
     "id": "lord-of-change",
@@ -38552,6 +38896,10 @@
         "label": "Optimized MDX",
         "path": "models/WH_DOC_LordofChange01Optimized.mdx",
         "bytes": 417600
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/lord-of-change.zip"
       }
     ],
     "optimizedNote": "is about 20 KB smaller. It removes per-animation bounding boxes and reduces animation keyframes. Model editors may warn about missing extents, which is harmless. Use the full version if you want to edit the model.",
@@ -38922,6 +39270,10 @@
         "label": "Optimized MDX",
         "path": "models/WH_DOC_LordofChangeV201Optimized.mdx",
         "bytes": 417284
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/lord-of-change-havoc.zip"
       }
     ],
     "optimizedNote": "is about 20 KB smaller. It removes per-animation bounding boxes and reduces animation keyframes. Model editors may warn about missing extents, which is harmless. Use the full version if you want to edit the model.",
@@ -39310,6 +39662,10 @@
         "label": "Optimized MDX",
         "path": "models/WH_DOC_LordofChangeHero01Optimized.mdx",
         "bytes": 420860
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/lord-of-change-entropy-hero.zip"
       }
     ],
     "optimizedNote": "is about 21 KB smaller. It removes per-animation bounding boxes and reduces animation keyframes. Model editors may warn about missing extents, which is harmless. Use the full version if you want to edit the model.",
@@ -39698,6 +40054,10 @@
         "label": "Optimized MDX",
         "path": "models/WH_DOC_LordofChangeHeroV201Optimized.mdx",
         "bytes": 420544
+      },
+      {
+        "label": "Download ZIP",
+        "path": "downloads/lord-of-change-havoc-hero.zip"
       }
     ],
     "optimizedNote": "is about 21 KB smaller. It removes per-animation bounding boxes and reduces animation keyframes. Model editors may warn about missing extents, which is harmless. Use the full version if you want to edit the model.",
