@@ -151,6 +151,7 @@ footer{max-width:1740px;padding:20px 24px}
 .model-follow .iron-button{width:100%;padding:6px 3px;margin-top:8px;letter-spacing:0;font-size:.7rem}
 .model-follow .follow-status,.model-follow .follow-recipient{overflow-wrap:anywhere;color:var(--muted)}
 .model-follow [hidden]{display:none!important}
+.model-follow.follow-hint .model-follow-label,.model-follow.follow-hint .follow-status{color:var(--gold)}
 .side-right:has(.model-follow[data-confirmation-result]){position:static}
 @media(max-width:560px){.side-right:has(.model-follow){flex-wrap:wrap}.model-follow{flex-basis:100%;margin-top:0}.model-follow form{max-width:320px}}
 

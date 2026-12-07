@@ -2,15 +2,15 @@ import {timelineMarkup,mountTimeline} from './viewer-timeline.js?v=20261122-emit
 import {effectControlsMarkup,mountEffectControls} from './viewer-effect-controls.js?v=20261113-viewer-events';
 import {prepareMobileLayout} from './mobile-layout.js?v=20261018-mobile-layout';
 import {groupModelUpdate,modelUpdateTagMarkup,mountModelUpdateTags} from './model-update-tags.js?v=20261122-new-badge-priority';
-import {modelFollowMarkup,mountModelFollow} from './model-follows.js?v=20261012-cloudflare';
-import {uploadedModelCard,renderUnitCard} from './unit-card.js?v=20261204-model-loading';
+import {modelFollowMarkup,mountModelFollow} from './model-follows.js?v=20261207-signup-hint';
+import {uploadedModelCard,renderUnitCard} from './unit-card.js?v=20261207-signup-hint';
 import {browserVisitorId} from './visitor-id.js';
 import {startFrameSnap} from './frame-snap.js?v=20261202-army-card-gap';
 import {countShredder} from './shredder-stats.js?v=20261203-krell';
 import {wheelSelect} from './wheel-select.js?v=20261022-wheel-animations';
 import {TEAM_COLORS} from './vendor/mdlxl/src/team-colors.js';
 import {usageAllowed,recordUsage} from './usage.js?v=20261025-amsterdam-days';
-import {renderJournal} from './journal.js?v=20261204-model-loading';
+import {renderJournal} from './journal.js?v=20261207-signup-hint';
 import {readMdlxlRoute,mdlxlHref} from './mdlxl-routes.js?v=20261127-cut-tutorial';
 const initialMdlxl=readMdlxlRoute(location);if(initialMdlxl&&location.hash.startsWith('#project/mdlxl'))history.replaceState(null,'',mdlxlHref(initialMdlxl.section,initialMdlxl.tutorial,location.search));
 const app=document.querySelector('#app');
