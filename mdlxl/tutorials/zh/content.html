@@ -102,6 +102,15 @@
             <span class="tutorial-card-footer"><span>10 个步骤</span><span class="tutorial-card-open">打开教程 →</span></span>
           </span>
         </a>
+<a class="tutorial-card" id="tab-tune" aria-controls="tutorial-tune" data-tutorial="tune" href="/mdlxl/tutorials/xfer-tune/?lang=zh">
+          <span class="tutorial-card-media" aria-hidden="true"><img src="/mdlxl/tutorials/zh/tune-card.png?v=27ab235fed432209" width="960" height="504" alt=""></span>
+          <span class="tutorial-card-copy">
+            <span class="tutorial-card-category">动画</span>
+            <span class="tutorial-card-title">XFER 微调：编辑动画</span>
+            <span class="tutorial-card-description">逐个部位修改模型已有的动画。</span>
+            <span class="tutorial-card-footer"><span>6 个步骤</span><span class="tutorial-card-open">打开教程 →</span></span>
+          </span>
+        </a>
 </nav>
     </div>
     <a class="tutorial-back" id="tutorial-back" hidden><span aria-hidden="true">←</span> 全部教程</a>
@@ -357,5 +366,40 @@
         <h4 id="xfer-retarget-finish-title">重定向：完成</h4>
         <figure class="gif-player" data-animation="xfer-retarget-finish"><video class="player-frame" data-tutorial-video="/mdlxl/tutorials/zh/xfer-retarget-finish.mp4?v=5b475abd0012bdd4" muted loop playsinline controls width="1600" height="900" preload="metadata" aria-label="重定向：完成. 输入名称并点击添加动画：它会加入模型的动画列表。全部添加添加供体的全部动画；保留自身动画只添加模型还没有的动画。另存为…保存设置，加载自…再次使用。"></video></figure>
         <p>输入<strong>名称</strong>并点击<strong>添加动画</strong>：它会加入模型的动画列表。<strong>全部添加</strong>添加供体的全部动画；<strong>保留自身动画</strong>只添加模型还没有的动画。<strong>另存为…</strong>保存设置，<strong>加载自…</strong>再次使用。</p>
+      </section>
+    </article>
+<article class="tutorial-panel" role="region" id="tutorial-tune" aria-labelledby="tab-tune" hidden>
+      <p class="sample-note">动画</p>
+      <h3 id="tune-title">XFER 微调：编辑动画</h3>
+      <p><strong>XFER</strong>中的<strong>微调</strong>逐个部位修改所打开模型自己的动画，原来的动画显示在结果旁边。</p>
+      <section class="demo-step" aria-labelledby="tune-open-title">
+        <h4 id="tune-open-title">打开微调</h4>
+        <figure class="gif-player" data-animation="tune-open"><video class="player-frame" data-tutorial-video="/mdlxl/tutorials/zh/tune-open.mp4?v=1ea5a41041eeb7db" muted loop playsinline controls width="1600" height="934" preload="metadata" aria-label="打开微调. 点击XFER，再点击微调。右侧视图下方的下拉菜单选择要修改的动画。"></video></figure>
+        <p>点击<strong>XFER</strong>，再点击<strong>微调</strong>。右侧视图下方的下拉菜单选择要修改的动画。</p>
+      </section>
+      <section class="demo-step" aria-labelledby="tune-limb-title">
+        <h4 id="tune-limb-title">右臂：肘部、旋转、卷曲、抬高</h4>
+        <figure class="gif-player" data-animation="tune-limb"><video class="player-frame" data-tutorial-video="/mdlxl/tutorials/zh/tune-limb.mp4?v=703e1b30dda47440" muted loop playsinline controls width="1600" height="934" preload="metadata" aria-label="右臂：肘部、旋转、卷曲、抬高. 在全部部位下点击一个部位。肘部弯曲或伸直肘部，旋转让手臂的动作绕竖直方向转动，卷曲绕手臂自身的长轴转动，抬高向上或向下。该部位随后显示已编辑。"></video></figure>
+        <p>在<strong>全部部位</strong>下点击一个部位。<strong>肘部</strong>弯曲或伸直肘部，<strong>旋转</strong>让手臂的动作绕竖直方向转动，<strong>卷曲</strong>绕手臂自身的长轴转动，<strong>抬高</strong>向上或向下。该部位随后显示<strong>已编辑</strong>。</p>
+      </section>
+      <section class="demo-step" aria-labelledby="tune-body-title">
+        <h4 id="tune-body-title">胸部和头部</h4>
+        <figure class="gif-player" data-animation="tune-body"><video class="player-frame" data-tutorial-video="/mdlxl/tutorials/zh/tune-body.mp4?v=88919f73b70b0cfb" muted loop playsinline controls width="1600" height="934" preload="metadata" aria-label="胸部和头部. 胸部和头部使用前倾、倾斜和旋转。每个滑块都会改变整个动画，右侧视图会立即播放改动。"></video></figure>
+        <p><strong>胸部</strong>和<strong>头部</strong>使用<strong>前倾</strong>、<strong>倾斜</strong>和<strong>旋转</strong>。每个滑块都会改变整个动画，右侧视图会立即播放改动。</p>
+      </section>
+      <section class="demo-step" aria-labelledby="tune-other-arm-title">
+        <h4 id="tune-other-arm-title">左臂</h4>
+        <figure class="gif-player" data-animation="tune-other-arm"><video class="player-frame" data-tutorial-video="/mdlxl/tutorials/zh/tune-other-arm.mp4?v=2b133aa3c570aedf" muted loop playsinline controls width="1600" height="934" preload="metadata" aria-label="左臂. 点击左臂，用卷曲、肘部和旋转同样调整。"></video></figure>
+        <p>点击<strong>左臂</strong>，用<strong>卷曲</strong>、<strong>肘部</strong>和<strong>旋转</strong>同样调整。</p>
+      </section>
+      <section class="demo-step" aria-labelledby="tune-motion-title">
+        <h4 id="tune-motion-title">运动</h4>
+        <figure class="gif-player" data-animation="tune-motion"><video class="player-frame" data-tutorial-video="/mdlxl/tutorials/zh/tune-motion.mp4?v=50bde909a96c5679" muted loop playsinline controls width="1600" height="934" preload="metadata" aria-label="运动. 运动缩放该部位自身的动作：高于 100% 动作更大，低于 100% 动作更小，0% 时保持平均姿势。"></video></figure>
+        <p><strong>运动</strong>缩放该部位自身的动作：高于 100% 动作更大，低于 100% 动作更小，0% 时保持平均姿势。</p>
+      </section>
+      <section class="demo-step" aria-labelledby="tune-save-title">
+        <h4 id="tune-save-title">对比并保存</h4>
+        <figure class="gif-player" data-animation="tune-save"><video class="player-frame" data-tutorial-video="/mdlxl/tutorials/zh/tune-save.mp4?v=c890b8d3bb09d9d4" muted loop playsinline controls width="1600" height="934" preload="metadata" aria-label="对比并保存. 左侧视图播放原来的动画，右侧视图播放改动后的动画，两者处于同一时刻。保存将改动写入动画。"></video></figure>
+        <p>左侧视图播放原来的动画，右侧视图播放改动后的动画，两者处于同一时刻。<strong>保存</strong>将改动写入动画。</p>
       </section>
     </article>
