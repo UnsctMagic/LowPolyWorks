@@ -25,6 +25,16 @@ export async function mountModelFollow(element,row,{confirmation='',fetchApi=fet
   catch(error){status.textContent=error.message;}
   finally{busy=false;render();}
  };
+ // First Download click in this browser: point once at Update me, unless it already has a subscription.
+ const hintKey='lowpolyworks.signupHint',page=element.ownerDocument;
+ const hint=event=>{
+  if(!element.isConnected){page.removeEventListener('click',hint,true);return;}
+  if(!event.target.closest?.('a[data-download]'))return;
+  page.removeEventListener('click',hint,true);
+  try{if(!enabled||credential||confirmation||storage.getItem(hintKey))return;storage.setItem(hintKey,'1');}catch{return;}
+  element.classList.add('follow-hint');status.textContent='Get new models by email: check Update me.';
+ };
+ page?.addEventListener?.('click',hint,true);
  confirmButton.onclick=async()=>{if(busy||!confirmation)return;busy=true;render();status.textContent='Confirming…';try{save(await api('follow-confirm',{token:confirmation}));confirmation='';const url=new URL(location.href);url.searchParams.delete('follow-confirm');if(url.hash.startsWith('#follow-confirm='))url.hash='';history.replaceState(null,'',url.href);status.textContent='Email confirmed. Update me is on.';}catch(error){status.textContent=error.message;}finally{busy=false;render();}};
  try{
   const response=await fetchApi(API+'?action=feed');if(!response.ok)throw Error('Could not check Update me availability.');enabled=(await response.json()).modelFollowsEnabled===true;

@@ -2,15 +2,15 @@ import {timelineMarkup,mountTimeline} from './viewer-timeline.js?v=20261122-emit
 import {effectControlsMarkup,mountEffectControls} from './viewer-effect-controls.js?v=20261113-viewer-events';
 import {prepareMobileLayout} from './mobile-layout.js?v=20261018-mobile-layout';
 import {groupModelUpdate,modelUpdateTagMarkup,mountModelUpdateTags} from './model-update-tags.js?v=20261122-new-badge-priority';
-import {modelFollowMarkup,mountModelFollow} from './model-follows.js?v=20261012-cloudflare';
-import {uploadedModelCard,renderUnitCard} from './unit-card.js?v=20261204-model-loading';
+import {modelFollowMarkup,mountModelFollow} from './model-follows.js?v=20261207-signup-hint';
+import {uploadedModelCard,renderUnitCard} from './unit-card.js?v=20261207-signup-hint';
 import {browserVisitorId} from './visitor-id.js';
 import {startFrameSnap} from './frame-snap.js?v=20261202-army-card-gap';
 import {countShredder} from './shredder-stats.js?v=20261203-krell';
 import {wheelSelect} from './wheel-select.js?v=20261022-wheel-animations';
 import {TEAM_COLORS} from './vendor/mdlxl/src/team-colors.js';
 import {usageAllowed,recordUsage} from './usage.js?v=20261025-amsterdam-days';
-import {renderJournal} from './journal.js?v=20261204-model-loading';
+import {renderJournal} from './journal.js?v=20261207-signup-hint';
 import {readMdlxlRoute,mdlxlHref} from './mdlxl-routes.js?v=20261127-cut-tutorial';
 const initialMdlxl=readMdlxlRoute(location);if(initialMdlxl&&location.hash.startsWith('#project/mdlxl'))history.replaceState(null,'',mdlxlHref(initialMdlxl.section,initialMdlxl.tutorial,location.search));
 const app=document.querySelector('#app');
@@ -108,7 +108,7 @@ function modelCard(row,index=0){if(row.models)return uploadedModelCard(row,armie
 
 const modelFileSize=bytes=>(bytes/1024).toFixed(1)+' KB';
 const modelDownloadOptions=row=>row.downloadOptions.map(file=>`<div><a class="iron-button" href="${escape(file.path)}" data-model="${escape(row.id)}" data-download="${file.path.endsWith('.zip')?'pack':'mdx'}" download>${escape(file.label)}</a></div>`).join('');
-const modelFileSizes=row=>row.downloadOptions?.length>1?row.downloadOptions.map((file,i)=>`<div>${i===0?'Full':escape(file.label)} <strong>${modelFileSize(file.bytes)}</strong></div>`).join('')+(row.projectileBytes?`<div>Lance projectile <strong>${modelFileSize(row.projectileBytes)}</strong></div>`:''):`<strong>${modelFileSize(row.bytes)}</strong>`;
+const modelFileSizes=row=>row.downloadOptions?.filter(file=>file.bytes).length>1?row.downloadOptions.filter(file=>file.bytes).map((file,i)=>`<div>${i===0?'Full':escape(file.label)} <strong>${modelFileSize(file.bytes)}</strong></div>`).join('')+(row.projectileBytes?`<div>Lance projectile <strong>${modelFileSize(row.projectileBytes)}</strong></div>`:''):`<strong>${modelFileSize(row.bytes)}</strong>`;
 const modelNotes=row=>(row.settings?.length?`<div style="color:#98ce77"><strong>Suggested Settings:</strong><ul>${row.settings.map(text=>`<li>${escape(text)}</li>`).join('')}</ul></div>`:'')+(row.optimizedNote?`<p style="color:#e9ac73"><strong>Optimized version:</strong> ${escape(row.optimizedNote)}</p>`:'');
 
 function sideMenus(army,row,confirmation=''){
