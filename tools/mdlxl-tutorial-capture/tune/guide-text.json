@@ -1,0 +1,86 @@
+{
+ "en": {
+  "open": "Open tutorial", "category": "Animation", "steps": "6 steps",
+  "title": "XFER Tune: edit an animation",
+  "description": "Change an animation the model already has, one part at a time.",
+  "intro": "{Tune} in {XFER} changes the open model's own animations part by part, with the animation as it was next to the result.",
+  "list": [
+   ["Open {{Tune}}", "Click {XFER}, then {Tune}. The dropdown under the right view picks the animation to change."],
+   ["{{Right arm}}: {{Elbow}}, {{Turn}}, {{Roll}}, {{Raise}}", "Click a part under {All parts}. {Elbow} folds or opens the elbow, {Turn} turns the arm's movement around the vertical, {Roll} around its own length, {Raise} up or down. The part now shows {Edited}."],
+   ["{{Chest}} and {{Head}}", "{Chest} and {Head} have {Lean}, {Tilt} and {Turn}. Each slider changes the whole animation, and the right view plays the change at once."],
+   ["{{Left arm}}", "Click {Left arm} and set it the same way with {Roll}, {Elbow} and {Turn}."],
+   ["{{Motion}}", "{Motion} scales the part's own movement: above 100% it moves more, below 100% less, at 0% it holds the average pose."],
+   ["Compare and save", "The left view plays the animation as it was, the right view with the changes, at the same moment. {Save} writes the changes into the animation."]
+  ]
+ },
+ "es": {
+  "open": "Abrir tutorial", "category": "Animación", "steps": "6 pasos",
+  "title": "XFER Ajustar: editar una animación",
+  "description": "Cambia una animación que el modelo ya tiene, parte por parte.",
+  "intro": "{Tune} en {XFER} cambia las animaciones del propio modelo abierto parte por parte, con la animación tal como era junto al resultado.",
+  "list": [
+   ["Abrir {{Tune}}", "Haz clic en {XFER} y luego en {Tune}. El desplegable bajo la vista derecha elige la animación que se cambia."],
+   ["{{Right arm}}: {{Elbow}}, {{Turn}}, {{Roll}}, {{Raise}}", "Haz clic en una parte bajo {All parts}. {Elbow} dobla o abre el codo, {Turn} gira el movimiento del brazo alrededor de la vertical, {Roll} alrededor de su propio eje, {Raise} hacia arriba o hacia abajo. La parte muestra ahora {Edited}."],
+   ["{{Chest}} y {{Head}}", "{Chest} y {Head} tienen {Lean}, {Tilt} y {Turn}. Cada control deslizante cambia toda la animación, y la vista derecha reproduce el cambio al instante."],
+   ["{{Left arm}}", "Haz clic en {Left arm} y ajústalo igual con {Roll}, {Elbow} y {Turn}."],
+   ["{{Motion}}", "{Motion} escala el movimiento propio de la parte: por encima del 100 % se mueve más, por debajo del 100 % menos, y al 0 % mantiene la pose media."],
+   ["Comparar y guardar", "La vista izquierda reproduce la animación como era y la derecha con los cambios, en el mismo instante. {Save} escribe los cambios en la animación."]
+  ]
+ },
+ "ru": {
+  "open": "Открыть урок", "category": "Анимация", "steps": "6 шагов",
+  "title": "XFER Настройка: изменить анимацию",
+  "description": "Меняйте анимацию, которая уже есть у модели, по частям.",
+  "intro": "{Tune} в {XFER} меняет собственные анимации открытой модели по частям; рядом с результатом видна анимация, какой она была.",
+  "list": [
+   ["Открыть {{Tune}}", "Нажмите {XFER}, затем {Tune}. Список под правым видом выбирает анимацию, которую нужно изменить."],
+   ["{{Right arm}}: {{Elbow}}, {{Turn}}, {{Roll}}, {{Raise}}", "Выберите часть в списке {All parts}. {Elbow} сгибает или разгибает локоть, {Turn} поворачивает движение руки вокруг вертикали, {Roll} — вокруг её собственной оси, {Raise} — вверх или вниз. У части появляется отметка {Edited}."],
+   ["{{Chest}} и {{Head}}", "Для частей {Chest} и {Head} есть ползунки {Lean}, {Tilt} и {Turn}. Каждый ползунок меняет всю анимацию, и правый вид сразу показывает изменение."],
+   ["{{Left arm}}", "Выберите {Left arm} и настройте её так же: {Roll}, {Elbow} и {Turn}."],
+   ["{{Motion}}", "{Motion} масштабирует собственное движение части: выше 100 % она движется больше, ниже 100 % — меньше, при 0 % держит среднюю позу."],
+   ["Сравнить и сохранить", "Левый вид показывает анимацию, какой она была, правый — с изменениями, в один и тот же момент. {Save} записывает изменения в анимацию."]
+  ]
+ },
+ "zh": {
+  "open": "打开教程", "category": "动画", "steps": "6 个步骤",
+  "title": "XFER 微调：编辑动画",
+  "description": "逐个部位修改模型已有的动画。",
+  "intro": "{XFER}中的{Tune}逐个部位修改所打开模型自己的动画，原来的动画显示在结果旁边。",
+  "list": [
+   ["打开{{Tune}}", "点击{XFER}，再点击{Tune}。右侧视图下方的下拉菜单选择要修改的动画。"],
+   ["{{Right arm}}：{{Elbow}}、{{Turn}}、{{Roll}}、{{Raise}}", "在{All parts}下点击一个部位。{Elbow}弯曲或伸直肘部，{Turn}让手臂的动作绕竖直方向转动，{Roll}绕手臂自身的长轴转动，{Raise}向上或向下。该部位随后显示{Edited}。"],
+   ["{{Chest}}和{{Head}}", "{Chest}和{Head}使用{Lean}、{Tilt}和{Turn}。每个滑块都会改变整个动画，右侧视图会立即播放改动。"],
+   ["{{Left arm}}", "点击{Left arm}，用{Roll}、{Elbow}和{Turn}同样调整。"],
+   ["{{Motion}}", "{Motion}缩放该部位自身的动作：高于 100% 动作更大，低于 100% 动作更小，0% 时保持平均姿势。"],
+   ["对比并保存", "左侧视图播放原来的动画，右侧视图播放改动后的动画，两者处于同一时刻。{Save}将改动写入动画。"]
+  ]
+ },
+ "fr": {
+  "open": "Ouvrir le tutoriel", "category": "Animation", "steps": "6 étapes",
+  "title": "XFER Ajuster : modifier une animation",
+  "description": "Modifiez une animation que le modèle possède déjà, partie par partie.",
+  "intro": "{Tune} dans {XFER} modifie les animations du modèle ouvert partie par partie, avec l’animation d’origine à côté du résultat.",
+  "list": [
+   ["Ouvrir {{Tune}}", "Cliquez sur {XFER}, puis sur {Tune}. La liste sous la vue de droite choisit l’animation à modifier."],
+   ["{{Right arm}} : {{Elbow}}, {{Turn}}, {{Roll}}, {{Raise}}", "Cliquez sur une partie sous {All parts}. {Elbow} plie ou ouvre le coude, {Turn} tourne le mouvement du bras autour de la verticale, {Roll} autour de son propre axe, {Raise} vers le haut ou vers le bas. La partie affiche alors {Edited}."],
+   ["{{Chest}} et {{Head}}", "{Chest} et {Head} ont {Lean}, {Tilt} et {Turn}. Chaque curseur modifie toute l’animation, et la vue de droite joue le changement aussitôt."],
+   ["{{Left arm}}", "Cliquez sur {Left arm} et réglez-le de la même façon avec {Roll}, {Elbow} et {Turn}."],
+   ["{{Motion}}", "{Motion} amplifie le mouvement propre de la partie : au-dessus de 100 % elle bouge plus, en dessous de 100 % moins, à 0 % elle garde la pose moyenne."],
+   ["Comparer et enregistrer", "La vue de gauche joue l’animation d’origine, celle de droite avec les changements, au même moment. {Save} écrit les changements dans l’animation."]
+  ]
+ },
+ "de": {
+  "open": "Tutorial öffnen", "category": "Animation", "steps": "6 Schritte",
+  "title": "XFER Feinabstimmung: eine Animation bearbeiten",
+  "description": "Eine Animation, die das Modell schon hat, Teil für Teil ändern.",
+  "intro": "{Tune} in {XFER} ändert die eigenen Animationen des offenen Modells Teil für Teil, mit der ursprünglichen Animation neben dem Ergebnis.",
+  "list": [
+   ["{{Tune}} öffnen", "Klicke auf {XFER}, dann auf {Tune}. Die Auswahl unter der rechten Ansicht bestimmt die Animation, die geändert wird."],
+   ["{{Right arm}}: {{Elbow}}, {{Turn}}, {{Roll}}, {{Raise}}", "Klicke unter {All parts} auf einen Teil. {Elbow} beugt oder streckt den Ellbogen, {Turn} dreht die Bewegung des Arms um die Senkrechte, {Roll} um seine eigene Achse, {Raise} nach oben oder unten. Der Teil zeigt nun {Edited}."],
+   ["{{Chest}} und {{Head}}", "{Chest} und {Head} haben {Lean}, {Tilt} und {Turn}. Jeder Schieberegler ändert die ganze Animation, und die rechte Ansicht spielt die Änderung sofort ab."],
+   ["{{Left arm}}", "Klicke auf {Left arm} und stelle ihn genauso mit {Roll}, {Elbow} und {Turn} ein."],
+   ["{{Motion}}", "{Motion} skaliert die eigene Bewegung des Teils: über 100 % bewegt er sich mehr, unter 100 % weniger, bei 0 % hält er die mittlere Pose."],
+   ["Vergleichen und speichern", "Die linke Ansicht spielt die Animation wie vorher, die rechte mit den Änderungen, im selben Moment. {Save} schreibt die Änderungen in die Animation."]
+  ]
+ }
+}
