@@ -1,7 +1,12 @@
 import {pathToFileURL} from 'node:url';
 
 // The loop runs in GitHub Actions, never inside a Worker invocation.
-export async function deliverModelNotifications({token,publication,fetchApi=fetch,pause=ms=>new Promise(resolve=>setTimeout(resolve,ms)),now=()=>Date.now(),onProgress=()=>{}}={}){
+// Cloudflare occasionally answers with an HTML error page or drops the
+// connection. Wait longer between attempts so a short outage does not fail the
+// run; saved progress means each retry resumes the same batch.
+const RETRY_DELAYS_SECONDS=[5,15,30,60,120];
+
+export async function deliverModelNotifications({token,publication,fetchApi=fetch,pause=ms=>new Promise(resolve=>setTimeout(resolve,ms)),now=()=>Date.now(),onProgress=()=>{},onRetry=()=>{}}={}){
  if(!token)throw Error('MODEL_NOTIFICATIONS_TOKEN is not configured.');
  const url=new URL('https://lowpolyworks-vault.lowpolyworks-internal-tracker.workers.dev/api/model-notifications');
  if(publication)url.searchParams.set('publication',publication);
@@ -12,10 +17,14 @@ export async function deliverModelNotifications({token,publication,fetchApi=fetc
   try{
    requests++;
    response=await fetchApi(url.href,{method:'POST',headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(90000)});
-   result=await response.json();
+   const body=await response.text();
+   try{result=JSON.parse(body);}
+   catch{throw Error('Model notification worker returned HTTP '+response.status+' without JSON: '+body.replace(/\s+/g,' ').trim().slice(0,200));}
   }catch(error){
-   if(++failures>3)throw error;
-   await pause(1000*failures);continue;
+   if(failures>=RETRY_DELAYS_SECONDS.length)throw error;
+   const seconds=RETRY_DELAYS_SECONDS[failures++];
+   onRetry({phase,attempt:failures,seconds,error:error.message});
+   await pause(seconds*1000);continue;
   }
   // Another request (including one whose response was lost) may still own the
   // short-lived scan/delivery lease. Its saved checkpoint is safe to resume.
@@ -40,6 +49,6 @@ export async function deliverModelNotifications({token,publication,fetchApi=fetc
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
- const result=await deliverModelNotifications({token:process.env.MODEL_NOTIFICATIONS_TOKEN,publication:process.env.MODEL_PUBLICATION,onProgress:result=>console.log(JSON.stringify(result))});
+ const result=await deliverModelNotifications({token:process.env.MODEL_NOTIFICATIONS_TOKEN,publication:process.env.MODEL_PUBLICATION,onProgress:result=>console.log(JSON.stringify(result)),onRetry:retry=>console.warn('Retrying '+retry.phase+' in '+retry.seconds+'s (attempt '+retry.attempt+'): '+retry.error)});
  console.log(JSON.stringify(result));
 }

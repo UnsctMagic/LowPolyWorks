@@ -120,3 +120,13 @@ test('the daily runner exits successfully with cooldown work retained, then send
  f.version=3;const waiting=await f.run();assert.equal(waiting.sent,0);assert.equal(waiting.remaining,3);assert.equal(waiting.deferred,3);assert.equal(waiting.requests,2);assert.equal(f.mail.length,3);
  f.time=100000+49*3600000;const resumed=await f.run();assert.equal(resumed.sent,3);assert.equal(resumed.remaining,0);assert.equal(f.mail.length,6);
 });
+
+test('Cloudflare HTML error pages are retried with longer waits and reported with their status',async t=>{
+ let time=0,pages=0;const waits=[],retries=[];
+ const page=()=>new Response('<!DOCTYPE html><title>Error 1102</title>',{status:503,headers:{'content-type':'text/html'}});
+ const result=await deliverModelNotifications({token:'test',now:()=>time,pause:async ms=>{waits.push(ms);time+=ms;},onRetry:r=>retries.push(r),
+  fetchApi:async()=>++pages<=4?page():Response.json({enabled:true,phase:'scan',more:false,models:1,remaining:0})});
+ assert.equal(result.models,1);assert.deepEqual(waits,[5000,15000,30000,60000]);
+ assert.match(retries[0].error,/HTTP 503 without JSON: <!DOCTYPE html>/);
+ await assert.rejects(deliverModelNotifications({token:'test',now:()=>time,pause:async ms=>{time+=ms;},fetchApi:async()=>page()}),/HTTP 503 without JSON/);
+});
